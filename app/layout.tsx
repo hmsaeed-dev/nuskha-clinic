@@ -23,15 +23,20 @@ const sourceCodePro = Source_Code_Pro({
   display: 'swap',
 });
 
+const SITE_URL = 'https://nuskha.hmsaeed.com';
+const SITE_NAME = 'Nuskha';
+const SITE_TITLE = 'Nuskha — Offline Homeopathic Clinic Software for Windows';
+const SITE_DESCRIPTION =
+  'Nuskha is a keyboard-driven homoeopathic OPD workspace for Windows. Instant patient recall, local SQL records, and zero internet required.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nuskha.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Nuskha — Offline Homeopathic Clinic Software for Windows',
-    template: '%s | Nuskha',
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Nuskha is a keyboard-driven homoeopathic OPD workspace for Windows. Instant patient recall, local SQL records, and zero internet required.',
-  applicationName: 'Nuskha',
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     'homeopathic clinic software',
     'homoeopathy OPD software',
@@ -41,35 +46,27 @@ export const metadata: Metadata = {
     'patient records software',
     'Nuskha',
   ],
-  authors: [{ name: 'Nuskha' }],
-  creator: 'Nuskha',
-  publisher: 'Nuskha',
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Nuskha — Offline Homeopathic Clinic Software for Windows',
-    description:
-      'Keyboard-driven homoeopathic OPD, instant patient recall, and local SQL records for Windows. Zero internet required.',
-    url: 'https://nuskha.com',
-    siteName: 'Nuskha',
-    locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/images/opd-screen.png',
-        width: 1400,
-        height: 875,
-        alt: 'Nuskha OPD workspace showing patient queue, visit history, and prescription panel',
-      },
-    ],
+    url: '/',
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    // Image intentionally omitted: app/opengraph-image.tsx generates the
+    // branded card automatically for every route that does not override it.
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nuskha — Offline Homeopathic Clinic Software for Windows',
-    description:
-      'Keyboard-driven homoeopathic OPD, instant patient recall, and local SQL records for Windows. Zero internet required.',
-    images: ['/images/opd-screen.png'],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    // Falls back to og:image produced by app/opengraph-image.tsx.
   },
   robots: {
     index: true,
