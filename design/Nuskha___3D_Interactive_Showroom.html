@@ -1,0 +1,1468 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuskha — 3D Interactive Product Showroom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c52718ac1d577bcf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#044a42',
+        'on-primary': '#ffffff',
+        'primary-hover': '#033a34',
+        'on-primary-hover': '#ffffff',
+        'ink-surface': '#05201c',
+        'on-ink-surface': '#ffffff',
+        'brand-accent': '#b9481f',
+        'on-brand-accent': '#ffffff',
+        'brand-accent-hover': '#9e3b17',
+        'on-brand-accent-hover': '#ffffff',
+        'bg-app': '#f0f5f3',
+        'on-bg-app': '#0c1a17',
+        'surface': '#ffffff',
+        'on-surface': '#0c1a17',
+        'surface-subtle': '#e9f1ee',
+        'on-surface-subtle': '#0c1a17',
+        'surface-tint-teal': '#d5e9e2',
+        'on-surface-tint-teal': '#044a42',
+        'surface-tint-mint': '#c8ebd8',
+        'on-surface-tint-mint': '#05201c',
+        'surface-tint-terracotta': '#fbeee8',
+        'on-surface-tint-terracotta': '#9e3b17',
+        'text-primary': '#0c1a17',
+        'text-secondary': '#4b5c58',
+        'text-muted': '#71847f',
+        'text-on-dark': '#ffffff',
+        'text-on-dark-muted': '#b2d3cb',
+        'border': '#d3deda',
+        'border-focus': '#044a42',
+        'status-improved': '#146c43',
+        'status-improved-bg': '#e6f4ec',
+        'on-status-improved-bg': '#146c43',
+        'status-neutral': '#9e6a24',
+        'status-neutral-bg': '#fdf4e7',
+        'on-status-neutral-bg': '#996623',
+        'status-decline': '#b24a44',
+        'status-decline-bg': '#fbeeee',
+        'on-status-decline-bg': '#b24a44',
+        'status-first-visit': '#4d7c7a',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '16': '64px',
+        '20': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'caption': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'control-switch': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'control-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'control-switch': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    /* 3D Perspective & Depth Stage */
+    .perspective-stage {
+      perspective: 1400px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .hero-tilt-card {
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+      will-change: transform;
+    }
+    .z-layer-mid {
+      transform: translateZ(34px);
+    }
+    .z-layer-front {
+      transform: translateZ(56px);
+    }
+
+    /* Subtle 3D Float Animation (transform + opacity only) */
+    @keyframes float3dSlow {
+      0%, 100% { transform: translate3d(0, 0, 20px) rotateX(18deg) rotateY(-12deg); }
+      50% { transform: translate3d(0, -10px, 32px) rotateX(22deg) rotateY(-6deg); }
+    }
+    @keyframes float3dReverse {
+      0%, 100% { transform: translate3d(0, 0, 16px) rotateX(-14deg) rotateY(14deg); }
+      50% { transform: translate3d(0, 10px, 28px) rotateX(-10deg) rotateY(8deg); }
+    }
+    @keyframes pulseFlow {
+      0% { transform: translateX(-100%); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateX(220%); opacity: 0; }
+    }
+    .animate-float-3d {
+      animation: float3dSlow 6s ease-in-out infinite;
+    }
+    .animate-float-3d-reverse {
+      animation: float3dReverse 7s ease-in-out infinite;
+    }
+    .animate-flow-pulse {
+      animation: pulseFlow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Tactile 3D Keycaps */
+    .keycap-3d {
+      box-shadow: 0 4px 0 rgba(5, 32, 28, 0.75);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .keycap-3d-accent {
+      box-shadow: 0 4px 0 #7a2d11;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .shortcut-btn:active .keycap-3d,
+    .shortcut-btn:active .keycap-3d-accent {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(5, 32, 28, 0.75);
+    }
+
+    /* 3D Card Lift on Hover */
+    .card-3d-lift {
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .card-3d-lift:hover {
+      transform: perspective(1000px) translateY(-6px) rotateX(2deg);
+    }
+
+    /* 3D Tab / Scroll Showroom Screen Transition */
+    @keyframes panelEnter3D {
+      0% { opacity: 0; transform: perspective(1200px) rotateX(4deg) translateY(18px) scale(0.98); }
+      100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); }
+    }
+    .panel-enter-3d {
+      animation: panelEnter3D 380ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    /* Scroll Story Chapter States */
+    .scroll-chapter {
+      transition: opacity 280ms ease-out, transform 280ms ease-out, border-color 280ms ease-out;
+    }
+
+    /* Scroll Reveal */
+    .reveal-3d {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(3deg) translateY(14px);
+      transition: transform 420ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0deg) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-3d,
+      .animate-float-3d-reverse,
+      .animate-flow-pulse,
+      .panel-enter-3d {
+        animation: none !important;
+      }
+      .hero-tilt-card,
+      .card-3d-lift,
+      .reveal-3d {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg-app text-text-primary font-body antialiased overflow-x-clip">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 01. DUAL-BRAND NAVIGATION -->
+    <header class="sticky top-0 z-30 bg-bg-app border-b border-border">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3">
+        <a href="#hero" class="flex items-center gap-2 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJudXNraGEgbG9nb21hcmsgbG9nbyAoZnVsbC1jb2xvcikiPgogIDx0aXRsZT5udXNraGEg4oCUIExvZ29tYXJrIExvZ28gKGZ1bGwtY29sb3IpPC90aXRsZT4KICA8ZyBpZD0ibG9nb21hcmsiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICA8cGF0aCBpZD0iYm90YW5pY2FsLWFyY2hlcyIgZD0iTTI5Ny4yNiwyOTMuMzYgQzI5Ni41MiwyODcuNzIgMjk2LjgxLDI5Ny4zNSAyOTYuNTQsMjkxLjk3IEMyOTYuNDgsMjkwLjY2IDI5Ny4yNiwyODkuMjIgMjk3LjUyLDI4Ny45NCBDMjk4LjQyLDI4My41OCAyOTkuMTksMjc5LjAzIDI5OS4zMCwyNzQuNTggQzI5OS42MywyNjEuNzEgMjk3LjUxLDI0OC41OSAyOTMuMjQsMjM2LjQ0IEMyODYuODQsMjE4LjIyIDI3NS41NiwyMDIuNDQgMjYyLjg3LDE4OC4xMiBDMjU5LjY4LDE4NC41MiAyNTYuMjYsMTgxLjE2IDI1Mi43NiwxNzcuODYgQzI1MS41NiwxNzYuNzMgMjQ5LjkxLDE3NC41MiAyNDguMzksMTczLjg5IEMyNDcuMzUsMTczLjQ2IDI0Ni42OCwxNzQuMTMgMjQ1LjY3LDE3My43MyBDMjQzLjUzLDE3Mi45MCAyMzkuOTAsMTY4Ljc4IDIzNy45MywxNjcuMjAgQzIzMS4zNCwxNjEuOTAgMjI0LjQ1LDE1Ny4wMCAyMTcuNDIsMTUyLjMyIEMyMTQuNDAsMTUwLjMxIDIxMC4wMywxNDguNDkgMjA3LjUxLDE0NS45MSBDMjA2LjMzLDE0NC43MCAyMDYuNDAsMTQzLjY1IDIwNC45MywxNDIuNTkgQzIwMC45MywxMzkuNzEgMTk1LjkyLDEzNy43MyAxOTEuNTAsMTM1LjU4IEMxNzguOTgsMTI5LjUwIDE2NS41MSwxMjQuMTkgMTUxLjc5LDEyMS42NCBDMTUzLjA5LDEyNC45MSAxNTUuMTUsMTI4LjQwIDE1Ni43MCwxMzEuODIgQzE1OS45MiwxMzguOTIgMTYyLjI1LDE0Ni43MSAxNjMuNjQsMTU0LjM4IEMxNjQuNDQsMTU4Ljc5IDE2NS4wMywxNjMuMzMgMTY1LjM2LDE2Ny44MCBDMTY1LjQ4LDE2OS40NCAxNjQuOTgsMTcyLjE4IDE2NS42MSwxNzMuNjggQzE2Ni4wMSwxNzQuNjUgMTY2LjQ2LDE3My44NCAxNjYuODYsMTc0LjQxIEMxNjcuMTIsMTc0Ljc5IDE2Ni43NywxNzUuNDEgMTY3LjA1LDE3NS43OCBDMTUyLjcxLDE4OC45NyAxMzguMDAsMjAxLjY5IDEyNC4wOCwyMTUuMzcgQzExOS42NiwyMTkuNzIgMTE1LjI5LDIyNC4xNyAxMTEuMDMsMjI4LjY4IEMxMDcuODksMjMyLjAxIDEwNS40MCwyMzUuNDkgMTAxLjM5LDIzNy43NCBDMTAxLjAxLDIyNi44MiAxMDMuMDYsMjE0LjMxIDEwNC4yNiwyMDMuMzEgQzEwNi4yOSwxODQuNzIgMTA2Ljc5LDE2NC4xOCAxMDEuMjksMTQ2LjE4IEM5NS44MCwxMjguMjEgODIuNTksMTE1LjIxIDYyLjY0LDExOS42NyBDNTQuMjAsMTIxLjU2IDQ3LjQ3LDEyNi42OCA0MC4wMCwxMzAuMTggQzQyLjcxLDEyMi40NCA0OC44NiwxMTUuNzMgNTQuOTYsMTEwLjE5IEM3Mi4zNCw5NC4zOSA5NS41NSw4Ny42OSAxMTguNDQsODUuNTMgQzEzNi40Nyw4My44MiAxNTQuNDksODMuMjEgMTcyLjQ4LDg1LjgxIEMyMjIuNjYsOTMuMDYgMjcwLjIwLDEyMC4zMSAzMDUuMDQsMTU2Ljc1IEMzMTcuOTUsMTcwLjI1IDMyOC44MSwxODUuMzggMzM3Ljg1LDIwMS43MiBDMzQwLjgzLDIwNy4xMSAzNDMuNTMsMjEyLjY5IDM0Ni4wMCwyMTguMzMgQzM0Ny4wMCwyMjAuNjIgMzQ3Ljg3LDIyNC44OCAzNDkuNjcsMjI2LjYxIEMzNDkuOTQsMjI2Ljg4IDM1MC43MCwyMjYuNjEgMzUxLjE0LDIyNi45NCBDMzUxLjM2LDIyNy4xMSAzNTEuMDAsMjI3LjYwIDM1MS4yMiwyMjcuNzYgQzM0OC41MSwyMzMuMjQgMzQ0LjQ3LDIzOC4wMyAzNDAuODAsMjQzLjAxIEMzMzQuMjYsMjUxLjg4IDMyNy4yNCwyNjAuMzIgMzIwLjIxLDI2OC43OSBDMzEzLjk2LDI3Ni4zMSAzMDUuMDYsMjg3Ljk4IDI5Ny4yNiwyOTMuMzYgWiBNMTM5LjM5LDI4MC4zOCBDMTQyLjE2LDI3NS44NSAxNDUuNjgsMjcxLjc1IDE0OS4wMSwyNjcuNTggQzE1OC41MiwyNTUuNjQgMTY4LjgxLDI0NC40NCAxNzkuMTgsMjMzLjI0IEMxODQuOTYsMjI3LjAwIDE5Mi4zOCwyMTcuMjkgMTk5Ljg4LDIxMy42NiBDMTk4LjYwLDIyNi45NyAxOTMuNzMsMjM5Ljc5IDE5NC40MSwyNTMuNTMgQzE5NS4zOSwyNzMuMzUgMjA1LjEwLDI5Mi42MiAyMTcuMDYsMzA4LjA3IEMyMjEuMjUsMzEzLjQ3IDIyNS42NywzMTkuNTUgMjMxLjI1LDMyMy4yNCBDMjQxLjM3LDMwMi4xNyAyNDcuNTEsMjc5LjIxIDI0OC41OCwyNTUuODIgQzI0OC45MCwyNDguODQgMjQ4Ljg1LDI0MS42MiAyNDguMjYsMjM0LjY1IEMyNDcuODUsMjI5LjkxIDI0Ni45MCwyMjUuMTUgMjQ3LjIwLDIyMC40OCBDMjU4LjgzLDI0MS44NCAyNjEuNDQsMjc4LjM5IDI1Ny43MywzMDIuMjEgQzI1NS45MywzMTMuODEgMjUxLjg2LDMyNS4wOCAyNDkuMzcsMzM2LjMxIEMyNDkuNTksMzM2LjYzIDI1MC4zOSwzMzYuMDQgMjUwLjUzLDMzNi40MCBDMjUwLjg5LDMzNy4zMyAyNDkuOTgsMzM4LjMxIDI1MC4zNywzMzkuMzMgQzI1MC42OSwzNDAuMTcgMjUxLjY0LDM0MC40MCAyNTIuMTMsMzQxLjA1IEMyNTkuMDksMzQ2Ljc4IDI2Ni4yNywzNTIuMjYgMjczLjY2LDM1Ny40MiBDMjc2LjgwLDM1OS42MiAyODUuNzQsMzY0LjMxIDI4Ny43NywzNjYuNjkgQzI4OC42NiwzNjcuNzQgMjg4LjQ2LDM2OC41NCAyODkuNjQsMzY5LjUxIEMyOTQuMDEsMzczLjA4IDMwMy4xMiwzNzYuNzcgMzA4LjQ0LDM3OS4xMiBDMzI1LjYzLDM4Ni43MyAzNDQuMTEsMzkyLjI5IDM2My4wMiwzOTIuNTEgQzM3MS42NCwzOTIuNjIgMzgwLjc0LDM5Mi45NyAzODguOTgsMzkwLjUzIEMzODMuMzcsMzg4LjYwIDM3Ni45MywzODcuMjYgMzcxLjI2LDM4NC42MyBDMzYwLjQ1LDM3OS42MSAzNTEuMTUsMzcxLjk0IDM0My44MSwzNjIuNjEgQzMzOS44MywzNTcuNTUgMzM2LjI5LDM1Mi4wMSAzMzMuNDcsMzQ2LjIyIEMzMzIuMTYsMzQzLjUzIDMzMC45NSwzMzguMzYgMzI5LjE5LDMzNi4yNyBDMzI4Ljk3LDMzNi4wMCAzMjcuODMsMzM1LjU4IDMyNy42NCwzMzUuNDQgQzMzMS4zNCwzMzAuMDggMzM3LjE3LDMyNS44NyAzNDEuOTgsMzIxLjMwIEMzNTEuMTcsMzEyLjU2IDM2MC4zMCwzMDMuNjIgMzY4Ljc3LDI5NC4xOCBDMzczLjExLDI4OS4zNCAzNzcuNTcsMjg0LjY0IDM4MS43OCwyNzkuNjggQzM4NC41MSwyNzYuNDcgMzg2LjgzLDI3My4wNiAzOTAuNTYsMjcxLjM0IEMzOTAuMjEsMjc2LjM1IDM4OS4yMywyODEuMzUgMzg4LjY4LDI4Ni4zOCBDMzg3LjY1LDI5NS44MSAzODguMDcsMzA1Ljc1IDM5MC4xMiwzMTUuMDAgQzM5Ni4wOCwzNDEuOTMgNDIyLjE5LDM2OC42NSA0NTEuNTgsMzU2LjU0IEM0NTkuNDEsMzUzLjMyIDQ2NS4xNiwzNDcuOTMgNDcxLjU3LDM0Mi42NyBDNDcxLjU2LDM0Mi44NyA0NzIuMDEsMzQyLjg5IDQ3Mi4wMCwzNDMuMDkgQzQ3MS44OSwzNDYuMjcgNDcwLjMxLDM0OS44MCA0NjkuMjUsMzUyLjc2IEM0NjUuOTMsMzYyLjA3IDQ2MC45NiwzNzAuNjYgNDU0Ljc2LDM3OC4zNiBDNDMxLjc5LDQwNi44OCAzOTUuNjAsNDIyLjM1IDM1OS44OCw0MjYuNDcgQzMzMC42NCw0MjkuODUgMzAxLjAxLDQyNS41MyAyNzMuNzcsNDE0LjMzIEMyNjYuMjQsNDExLjI0IDI1OC44MCw0MDcuODUgMjUxLjU5LDQwNC4wNyBDMjQ4LjE4LDQwMi4yOCAyNDQuODgsMzk5LjY1IDI0MS4zMiwzOTguMjAgQzIzOS44NSwzOTcuNjAgMjM5LjAzLDM5OC4xNCAyMzcuNjIsMzk3LjgwIEMyMzUuMTgsMzk3LjE5IDIzMC43MCwzOTMuMzcgMjI4LjQ5LDM5MS44NSBDMjIwLjM3LDM4Ni4yNSAyMTIuNTcsMzgwLjIxIDIwNS4xMCwzNzMuNzYgQzIwMy44OSwzNzIuNzEgMjAxLjUwLDM3MS4xOSAyMDAuODEsMzY5LjczIEMyMDAuMzYsMzY4Ljc4IDIwMS4xMiwzNjguMzIgMjAwLjU3LDM2Ny4zMiBDMTk5LjY5LDM2NS43MiAxOTEuNTcsMzU4Ljc2IDE4OS42MSwzNTYuNzQgQzE4Mi4zNCwzNDkuMjMgMTc1LjYzLDM0MS4yNSAxNjkuMzIsMzMyLjkyIEMxNjEuMzUsMzIyLjM4IDE1NC42OSwzMTAuOTMgMTQ4Ljg1LDI5OS4xMCBDMTQ2Ljk5LDI5NS4zNCAxNDUuMzQsMjkxLjQ0IDE0My43NCwyODcuNTcgQzE0My4xMywyODYuMTIgMTQyLjYxLDI4My4yNSAxNDEuNDMsMjgyLjE4IEMxNDAuNjQsMjgxLjQ3IDE0MC4wMCwyODIuMzAgMTM5LjUyLDI4MS44NiBDMTM5LjI0LDI4MS42MSAxMzkuNTIsMjgwLjU4IDEzOS4zOSwyODAuMzggWiIgZmlsbD0iIzFBNEQzQyIvPgogICAgPHBhdGggaWQ9InNhZmZyb24tcmliYm9ucyIgZD0iTTI4Ny45MywzNjguMDIgQzI3Ny45NCwzNjMuNzIgMjY4LjU2LDM1Ni4wMiAyNTkuOTAsMzQ5LjM4IEMyNTUuNzIsMzQ2LjE3IDI1MS4wMSwzNDMuMTAgMjQ4LjA4LDMzOC45MiBDMjUxLjMyLDMzNC43NSAyNTYuMjgsMzMxLjMyIDI2MC4zNCwzMjcuNjIgQzI2OC4yNywzMjAuMzkgMjc2LjA0LDMxMi45OCAyODMuNjgsMzA1LjQ1IEMzMDMuNTcsMjg1Ljg3IDMyMi4zMywyNjQuOTggMzM4Ljg3LDI0Mi40OCBDMzQ5LjUwLDIyOC4wMiAzNjAuMjUsMjEzLjMwIDM2Ny43MSwxOTYuODcgQzM3Ni4xOSwxNzguMTggMzgxLjE3LDE1NC40MCAzNjMuMTksMTM5LjE3IEMzNjAuMzcsMTM2Ljc4IDM1Ny4yMiwxMzQuOTYgMzUzLjgzLDEzMy41MyBDMzQ5LjM5LDEzMS42OCAzNDQuNzQsMTMwLjU0IDMzOS45NiwxMzAuMDcgQzMyNC4xMywxMjguNTAgMzA4Ljg0LDEzNi4zMSAyOTQuNjksMTQyLjE3IEMyODYuOTMsMTM1LjU3IDI3OS4xNSwxMjkuMTUgMjcwLjg5LDEyMy4xNyBDMjY1LjY3LDExOS4zOSAyNTkuOTUsMTE2LjIwIDI1NC42MiwxMTIuNjMgQzI2My4zMiwxMDUuMjMgMjc1LjQwLDk5Ljk1IDI4NS44Myw5NS4wMSBDMzI2LjAxLDc1Ljk4IDM4Mi4xNSw2NC42NCA0MTcuMTMsMTAwLjI1IEM0MjEuODUsMTA1LjA2IDQyNi4wOSwxMTAuNDYgNDI5LjMyLDExNi40MCBDNDMzLjY4LDEyNC40MSA0MzYuNTcsMTMyLjgyIDQzOC40MywxNDEuNzEgQzQ0MC42NiwxNTIuMzUgNDQwLjY5LDE2My43NyA0MzkuMTAsMTc0LjUyIEM0MzQuNzIsMjA0LjExIDQyMC42NSwyMzAuNjQgNDAzLjYzLDI1NC44NCBDMzgzLjA0LDI4NC4xMCAzNTYuNjgsMzExLjUxIDMyOS43MywzMzUuMDEgQzMxNi4zMywzNDYuNjkgMzAxLjkzLDM1Ny4xMiAyODcuOTMsMzY4LjAyIFogTTIwNi44NCwxNDQuMjAgQzIxMi4xNiwxNDYuNDAgMjE3LjAyLDE1MC4wNiAyMjEuODgsMTUzLjMxIEMyMzAuNTUsMTU5LjEyIDI0MC4wNiwxNjUuMzkgMjQ3LjA0LDE3My4xMSBDMjQxLjMzLDE3OC42NCAyMzQuNTAsMTgzLjUxIDIyOC4zNSwxODguNzMgQzIyMC4zOCwxOTUuNDggMjEyLjc0LDIwMi42NCAyMDQuOTcsMjA5LjYxIEMxODguNjcsMjI0LjIzIDE3My4xNiwyNDEuNTQgMTU5LjEwLDI1OC4zMSBDMTQ1LjU2LDI3NC40NSAxMzIuMDksMjkxLjAxIDEyMi42MiwzMDkuOTcgQzExOC42NSwzMTcuOTIgMTE0Ljg4LDMyNi40NCAxMTMuOTMsMzM1LjM4IEMxMTIuMTAsMzUyLjc0IDEyMC44MCwzNjkuNDkgMTM2LjUwLDM3Ny4yMiBDMTQxLjA4LDM3OS40OCAxNDYuMDMsMzgwLjUzIDE1MS4wNiwzODEuMTggQzE2My41MywzODIuODAgMTc2LjY2LDM3OS4xNiAxODguMTUsMzc0LjYyIEMxOTIuODAsMzcyLjc4IDE5Ny4zNiwzNzAuMzcgMjAxLjk1LDM2OC43NSBDMjA4LjA3LDM3My43MyAyMTMuOTUsMzc5LjAyIDIyMC4xOSwzODMuODUgQzIyNC42MywzODcuMjggMjI5LjMzLDM5MC40OSAyMzQuMDAsMzkzLjU5IEMyMzUuNTgsMzk0LjY0IDIzNy41MiwzOTUuNDcgMjM4LjgyLDM5Ni44NyBDMjM4Ljk4LDM5Ny4wNCAyMzguNzIsMzk3LjM5IDIzOC44OCwzOTcuNTUgQzE5Mi40Miw0MjYuMjMgMTI3LjQ2LDQ0Ni4wMSA4MC4xNiw0MDcuNjkgQzczLjA5LDQwMS45NyA2Ny4yNCwzOTUuMTMgNjIuNDQsMzg3LjQwIEM1Ny4xMiwzNzguODQgNTMuNTgsMzY5LjA5IDUxLjczLDM1OS4yMCBDNDkuNDksMzQ3LjIzIDQ5LjcxLDMzNC45NyA1Mi4xMywzMjMuMDQgQzU5LjE3LDI4OC4zNCA4MS41MiwyNTguNDUgMTA0LjkwLDIzMi45MSBDMTI4Ljk5LDIwNi41OSAxNTUuNDUsMTgxLjY0IDE4NC4xNywxNjAuNDEgQzE5MS42MywxNTQuODggMTk4Ljk2LDE0OS4xMiAyMDYuODQsMTQ0LjIwIFoiIGZpbGw9IiNEODZGMkIiLz4KICAgIDxwYXRoIGlkPSJyaWJib24tZm9sZC1zaGFkb3dzIiBkPSJNMzc3Ljc2LDE2Mi4zOSBDMzc3LjYyLDE2Mi4xNiAzNzcuMTMsMTYyLjM0IDM3Ny4wMCwxNjIuMTEgQzM3Ni4wNSwxNjAuNTAgMzc1Ljk1LDE1OC4zMiAzNzUuMjIsMTU2LjU5IEMzNzMuOTQsMTUzLjU4IDM3Mi4yNCwxNTAuNDMgMzcwLjczLDE0Ny41MSBDMzY5LjUyLDE0NS4xOSAzNjcuMzcsMTQzLjc2IDM2Ni4wMywxNDEuNTkgQzM2NC43NiwxMzkuNTMgMzY0LjQ1LDEzNi44NSAzNjMuNDAsMTM0LjcxIEMzNjAuMTIsMTMzLjg0IDM1OS4xMCwxMzQuNzQgMzU2LjE5LDEzNC4yOCBDMzUwLjc5LDEzMy40MSAzNDYuNTMsMTMwLjA1IDM0Mi44NCwxMjYuODYgQzMzMy4xNiwxMzAuODcgMzIyLjQ2LDEzMC43NCAzMTIuNDcsMTMzLjgzIEMzMDYuNDksMTM1LjY3IDMwMS43MCwxMzkuNzUgMjk1LjQ5LDE0MS4wNSBDMjkyLjkyLDEzNi43NiAyOTYuNDYsMTQ0LjQ5IDI5NC4zNSwxMzkuOTcgQzI5My41NCwxMzguMjQgMjk0LjMwLDEzNi4wOCAyOTIuNDgsMTM0LjgzIEMyOTAuNDAsMTMzLjQxIDI4Ny42NCwxMzUuMDkgMjg1LjMyLDEzMy44OCBDMjgyLjg4LDEzMi42MiAyODIuMTUsMTMwLjEwIDI4MC4yMywxMjguMzkgQzI3OC43NiwxMjcuMDkgMjc2LjcwLDEyNi43MSAyNzUuMTcsMTI1LjQ0IEMyNzMuNDEsMTIzLjk4IDI3Mi41MSwxMjEuODQgMjcwLjk1LDEyMC4yMCBDMjY2LjYwLDExNS42MSAyNjMuMjUsMTE1LjMxIDI2My4zNCwxMDcuOTUgQzI2OC4wNCwxMDUuNjYgMjY5LjQ3LDEwNy45MyAyNzQuMjUsMTA3Ljk2IEMyNzUuODQsMTA1LjQ5IDI3Ni4yOCwxMDIuMDcgMjc4LjM1LDk5LjkzIEMyODIuNTYsOTUuNTggMjkxLjg3LDkzLjI2IDI5Ny40MSw5MS4xMiBDMjk5Ljc4LDkwLjIwIDMwMS42OSw4OC4zNiAzMDQuMTQsODcuNjMgQzMwNy4xNiw4Ni43MiAzMTAuMzEsODcuNzUgMzEzLjM4LDg3LjI0IEMzMTUuNjIsODYuODcgMzE3LjYyLDg1Ljg0IDMxOS45MSw4NS42MCBDMzMxLjc2LDg0LjM2IDM0Ni4zNyw4OS4xNyAzNTUuOTEsOTYuMDYgQzM3NC42MiwxMDkuNTggMzg0LjEzLDE0MC40NCAzNzcuNzYsMTYyLjM5IFogTTExMS4xNCwzNDQuNzggQzExNS43MSwzNDkuODEgMTE3LjYzLDM2MS41MCAxMjIuNjgsMzY3LjcwIEMxMjMuODksMzY5LjE5IDEyNS43OSwzNzAuMTggMTI3LjI4LDM3MS4zNyBDMTM2LjM4LDM3OC42MSAxNDAuNzcsMzc5LjM0IDE1MS44NiwzODEuNDUgQzE1NC4zMiwzODEuOTIgMTU2LjY1LDM4My4zNyAxNTkuMjAsMzgzLjIzIEMxNjIuNTksMzgzLjA0IDE2Ni40MSwzODEuMTAgMTY5Ljc4LDM4MC4zMiBDMTc2LjEzLDM3OC44NSAxODIuNDksMzc3LjkwIDE4OC45MSwzNzcuMzIgQzE5My4xMiwzNzQuMDEgMTk2LjMzLDM3MC45NiAyMDEuNzQsMzcwLjA5IEMyMDIuMTYsMzcwLjgwIDIwMi44NywzNzAuOTkgMjAzLjIwLDM3MS45MyBDMjAzLjUxLDM3Mi43OCAyMDIuODEsMzc0LjE2IDIwMy40NSwzNzQuODkgQzIwMy41NiwzNzUuMDIgMjA5Ljg3LDM3Ni4wMiAyMTEuNzQsMzc3LjQzIEMyMTMuODQsMzc5LjAxIDIxNC42MywzODEuNTQgMjE2LjU5LDM4My4xNiBDMjE3LjgzLDM4NC4yMCAyMTkuNjAsMzg0Ljc5IDIyMC45OCwzODUuNjYgQzIyNS4wNSwzODguMjIgMjI4LjkyLDM5MS4wOSAyMzIuNDgsMzk0LjI5IEMyMzIuMzcsMzk0LjUyIDIzMi44MSwzOTQuODAgMjMyLjcwLDM5NS4wNCBDMjMyLjEyLDM5Ni4yNCAyMzAuOTEsMzk2LjkxIDIzMC4zMiwzOTguMTEgQzIyOS42MywzOTkuNTEgMjI5LjIwLDQwMS4yNSAyMjguNTYsNDAyLjY1IEMyMjQuNTEsNDA0LjU1IDIyMC4yNiw0MDguNDUgMjE1Ljg4LDQwOS4yOCBDMjEzLjI0LDQwOS43OCAyMTAuMjAsNDA4LjkwIDIwNy41Miw0MDguODcgQzIwNi4yNiw0MTAuNjkgMjA1LjM5LDQxMy40NiAyMDMuNjMsNDE0Ljk4IEMxOTguNzUsNDE5LjIwIDE5MS42MSw0MTguNzAgMTg2LjEzLDQyMC43NyBDMTg0LjU2LDQyMS4zNiAxODMuMjcsNDIyLjU2IDE4MS43MSw0MjMuMjEgQzE3Ny44OSw0MjQuNzkgMTcyLjU4LDQyNS44OSAxNjguNDUsNDI1LjkwIEMxNjIuMjcsNDI1LjkyIDE1Ni4wOSw0MjMuNzYgMTUwLjMzLDQyMS44MiBDMTI2LjMwLDQxMy43NiAxMTQuMzcsMzk5LjQzIDEwOS44NCwzNzQuNTcgQzEwOC4xOCwzNjUuNDMgMTA2LjY5LDM1My4yMSAxMTEuMTQsMzQ0Ljc4IFoiIGZpbGw9IiNDRjY5MjgiLz4KICA8L2c+Cjwvc3ZnPg==" alt="Nuskha logo" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" data-stitch-original-src="475aa8a78965ee3e===../../uploads/nuskha-logomark-full-color-9a5c1b.svg">
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-text-primary leading-none" data-design-text-token="title-md">Nuskha</span>
+            <span class="hidden sm:block font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Homoeopathic Clinic</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="#product" class="font-label text-label-lg text-text-secondary hover:text-brand-accent transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Product</a>
+          <a href="#features" class="font-label text-label-lg text-text-secondary hover:text-brand-accent transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Shortcuts</a>
+          <a href="#architecture" class="font-label text-label-lg text-text-secondary hover:text-brand-accent transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Offline DB</a>
+          <a href="#roadmap" class="font-label text-label-lg text-text-secondary hover:text-brand-accent transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Roadmap</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-3.5 sm:px-5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Download for Windows</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 02. HERO: 3D INTERACTIVE PRODUCT STAGE -->
+      <section id="hero" class="py-12 md:py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <!-- Left Column: Dual-Color Editorial Hook -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              
+
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">Built for your clinic. <span class="text-brand-accent">Not generic hospitals.</span></h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary text-pretty max-w-prose">Keyboard-driven OPD, instant patient recall, and local records. Zero internet required.</p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <!-- Primary Teal CTA -->
+                <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Download for Windows</span>
+                </a>
+
+                <!-- Terracotta Accent Secondary CTA -->
+                <a href="#product" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-brand-accent hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">See it in action</span>
+                </a>
+              </div>
+
+              <!-- Dual-color capability strip (open, borderless) -->
+              <div class="pt-4 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2">
+                <div class="flex items-center gap-2 text-text-secondary">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">wifi_off</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">100% Offline</span>
+                </div>
+                <div class="flex items-center gap-2 text-text-secondary">
+                  <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">database</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Local SQL DB</span>
+                </div>
+                <div class="flex items-center gap-2 text-text-secondary">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">keyboard</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Keyboard-First</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column (~58%): Interactive 3D Perspective Stage (No outer box frame) -->
+            <div class="lg:col-span-7 perspective-stage py-4">
+              <div id="hero-3d-stage" class="relative preserve-3d hero-tilt-card">
+
+                <!-- 3D Floating Geometric Rings (Echoing Nuskha's Teal & Terracotta Intertwined Mark) -->
+                <div class="hidden md:block absolute -top-6 -right-6 w-28 h-28 rounded-full border-2 border-brand-accent opacity-30 animate-float-3d pointer-events-none" aria-hidden="true"></div>
+                <div class="hidden md:block absolute -bottom-8 -left-6 w-36 h-36 rounded-full border-2 border-primary opacity-25 animate-float-3d-reverse pointer-events-none" aria-hidden="true"></div>
+
+                <!-- Main OPD Workspace Screenshot (Floating directly in 3D space) -->
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6_IAdF9C7EDILEHzMOXJoTo3PLGapepE1Q73zqJmvAUguvOwHSm7uFTBATeZ3z7N79Ax7fmvpZfwcmZpctQZGCgHtM16nuaMap6S8tOoHAJjificCNPuTs78Nra7bp92Gg15_KW-NlaI2-S16NhyibMYlzryoxyTNQP-CLOccHYvEsc1yf9ysguTrKUkaXsZI8EZE1Wo11RfQS4LjyajaWkBGM6BLkFs43YOCX9Izy42qzDqdZwx7GE8" alt="Nuskha OPD Workspace showing patient list, longitudinal visit history, and active remedy prescription panel" class="w-full h-auto rounded-lg shadow-2xl block preserve-3d" data-stitch-original-src="4dcd03f46fc03ce5===../../uploads/opd-screen-56482b.png">
+
+                <!-- Floating 3D Layer 1 (Top-Right): Terracotta Repeat Rx Chip -->
+                
+
+                <!-- Floating 3D Layer 2 (Bottom-Left): Lifted History Card -->
+                <div class="hidden sm:block w-64 md:w-72 rounded-lg shadow-2xl overflow-hidden absolute -bottom-6 -left-3 z-layer-mid">
+                  
+                </div>
+
+              </div>
+
+              <!-- Open Stage Legend (No boxes) -->
+              
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. THE PROBLEM: ASYMMETRIC MATRIX WITH ELEVATED NUSKHA COLUMN -->
+      <section id="problem" class="py-16 md:py-24 bg-surface reveal-3d is-visible">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+
+            <!-- Left Column: Bold Editorial Statement -->
+            <div class="lg:col-span-4 flex flex-col">
+              <h2 class="font-headline text-headline-lg text-text-primary mb-4 text-balance" data-design-text-token="headline-lg">
+                Paper slows you down. Cloud locks you out.
+              </h2>
+              <p class="font-body text-body-lg text-text-secondary mb-8 text-pretty" data-design-text-token="body-lg">
+                Homoeopathic clinics need register-level speed without internet dependency.
+              </p>
+
+              <!-- Quiet Editorial Proof Strip (No boxes) -->
+              
+            </div>
+
+            <!-- Right Column: Asymmetric 3-Column Comparison Matrix -->
+            <div class="lg:col-span-8">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 items-stretch">
+
+                <!-- Muted Column 1: Paper Registers -->
+                <div class="border-t border-border pt-6 md:pr-6 flex flex-col">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">menu_book</span>
+                    <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Paper registers</h3>
+                  </div>
+                  <p class="font-body text-body-md text-text-secondary mb-6" data-design-text-token="body-md">
+                    Offline, but too slow in a crowded OPD.
+                  </p>
+
+                  <dl class="divide-y divide-border border-t border-border text-left">
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Offline speed</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-status-decline shrink-0" aria-hidden="true">close</span>
+                        <span>Manual page flipping</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Potency history</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-status-decline shrink-0" aria-hidden="true">close</span>
+                        <span>Scattered notebooks</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Dues tracking</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-status-decline shrink-0" aria-hidden="true">close</span>
+                        <span>End-of-day guesswork</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Ownership &amp; cost</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-status-decline shrink-0" aria-hidden="true">close</span>
+                        <span>No searchable backup</span>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- Muted Column 2: Generic Cloud EHRs -->
+                <div class="border-t border-border pt-6 md:px-6 md:border-l md:border-border flex flex-col">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">cloud_off</span>
+                    <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Cloud EHRs</h3>
+                  </div>
+                  <p class="font-body text-body-md text-text-secondary mb-6" data-design-text-token="body-md">
+                    Built for hospitals. Dependent on Wi-Fi.
+                  </p>
+
+                  <dl class="divide-y divide-border border-t border-border text-left">
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Offline speed</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">remove</span>
+                        <span>Stalls when Wi-Fi drops</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Potency history</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">remove</span>
+                        <span>Awkward generic forms</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Dues tracking</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">remove</span>
+                        <span>Multi-click billing tabs</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">Ownership &amp; cost</dt>
+                      <dd class="font-body text-body-md text-text-secondary flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">remove</span>
+                        <span>Monthly per-doctor fees</span>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- Elevated 3D Column 3: Nuskha (Dominant Dark Forest Teal + Terracotta Accent) -->
+                <div class="bg-ink-surface text-text-on-dark rounded-2xl p-6 md:-my-4 md:py-8 shadow-2xl border-t-4 border-brand-accent card-3d-lift flex flex-col">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJudXNraGEgbG9nb21hcmsgbG9nbyAoaW52ZXJ0ZWQpIj4KICA8dGl0bGU+bnVza2hhIOKAlCBMb2dvbWFyayBMb2dvIChpbnZlcnRlZCk8L3RpdGxlPgogIDxnIGlkPSJsb2dvbWFyayIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGlkPSJib3RhbmljYWwtYXJjaGVzIiBkPSJNMjk3LjI2LDI5My4zNiBDMjk2LjUyLDI4Ny43MiAyOTYuODEsMjk3LjM1IDI5Ni41NCwyOTEuOTcgQzI5Ni40OCwyOTAuNjYgMjk3LjI2LDI4OS4yMiAyOTcuNTIsMjg3Ljk0IEMyOTguNDIsMjgzLjU4IDI5OS4xOSwyNzkuMDMgMjk5LjMwLDI3NC41OCBDMjk5LjYzLDI2MS43MSAyOTcuNTEsMjQ4LjU5IDI5My4yNCwyMzYuNDQgQzI4Ni44NCwyMTguMjIgMjc1LjU2LDIwMi40NCAyNjIuODcsMTg4LjEyIEMyNTkuNjgsMTg0LjUyIDI1Ni4yNiwxODEuMTYgMjUyLjc2LDE3Ny44NiBDMjUxLjU2LDE3Ni43MyAyNDkuOTEsMTc0LjUyIDI0OC4zOSwxNzMuODkgQzI0Ny4zNSwxNzMuNDYgMjQ2LjY4LDE3NC4xMyAyNDUuNjcsMTczLjczIEMyNDMuNTMsMTcyLjkwIDIzOS45MCwxNjguNzggMjM3LjkzLDE2Ny4yMCBDMjMxLjM0LDE2MS45MCAyMjQuNDUsMTU3LjAwIDIxNy40MiwxNTIuMzIgQzIxNC40MCwxNTAuMzEgMjEwLjAzLDE0OC40OSAyMDcuNTEsMTQ1LjkxIEMyMDYuMzMsMTQ0LjcwIDIwNi40MCwxNDMuNjUgMjA0LjkzLDE0Mi41OSBDMjAwLjkzLDEzOS43MSAxOTUuOTIsMTM3LjczIDE5MS41MCwxMzUuNTggQzE3OC45OCwxMjkuNTAgMTY1LjUxLDEyNC4xOSAxNTEuNzksMTIxLjY0IEMxNTMuMDksMTI0LjkxIDE1NS4xNSwxMjguNDAgMTU2LjcwLDEzMS44MiBDMTU5LjkyLDEzOC45MiAxNjIuMjUsMTQ2LjcxIDE2My42NCwxNTQuMzggQzE2NC40NCwxNTguNzkgMTY1LjAzLDE2My4zMyAxNjUuMzYsMTY3LjgwIEMxNjUuNDgsMTY5LjQ0IDE2NC45OCwxNzIuMTggMTY1LjYxLDE3My42OCBDMTY2LjAxLDE3NC42NSAxNjYuNDYsMTczLjg0IDE2Ni44NiwxNzQuNDEgQzE2Ny4xMiwxNzQuNzkgMTY2Ljc3LDE3NS40MSAxNjcuMDUsMTc1Ljc4IEMxNTIuNzEsMTg4Ljk3IDEzOC4wMCwyMDEuNjkgMTI0LjA4LDIxNS4zNyBDMTE5LjY2LDIxOS43MiAxMTUuMjksMjI0LjE3IDExMS4wMywyMjguNjggQzEwNy44OSwyMzIuMDEgMTA1LjQwLDIzNS40OSAxMDEuMzksMjM3Ljc0IEMxMDEuMDEsMjI2LjgyIDEwMy4wNiwyMTQuMzEgMTA0LjI2LDIwMy4zMSBDMTA2LjI5LDE4NC43MiAxMDYuNzksMTY0LjE4IDEwMS4yOSwxNDYuMTggQzk1LjgwLDEyOC4yMSA4Mi41OSwxMTUuMjEgNjIuNjQsMTE5LjY3IEM1NC4yMCwxMjEuNTYgNDcuNDcsMTI2LjY4IDQwLjAwLDEzMC4xOCBDNDIuNzEsMTIyLjQ0IDQ4Ljg2LDExNS43MyA1NC45NiwxMTAuMTkgQzcyLjM0LDk0LjM5IDk1LjU1LDg3LjY5IDExOC40NCw4NS41MyBDMTM2LjQ3LDgzLjgyIDE1NC40OSw4My4yMSAxNzIuNDgsODUuODEgQzIyMi42Niw5My4wNiAyNzAuMjAsMTIwLjMxIDMwNS4wNCwxNTYuNzUgQzMxNy45NSwxNzAuMjUgMzI4LjgxLDE4NS4zOCAzMzcuODUsMjAxLjcyIEMzNDAuODMsMjA3LjExIDM0My41MywyMTIuNjkgMzQ2LjAwLDIxOC4zMyBDMzQ3LjAwLDIyMC42MiAzNDcuODcsMjI0Ljg4IDM0OS42NywyMjYuNjEgQzM0OS45NCwyMjYuODggMzUwLjcwLDIyNi42MSAzNTEuMTQsMjI2Ljk0IEMzNTEuMzYsMjI3LjExIDM1MS4wMCwyMjcuNjAgMzUxLjIyLDIyNy43NiBDMzQ4LjUxLDIzMy4yNCAzNDQuNDcsMjM4LjAzIDM0MC44MCwyNDMuMDEgQzMzNC4yNiwyNTEuODggMzI3LjI0LDI2MC4zMiAzMjAuMjEsMjY4Ljc5IEMzMTMuOTYsMjc2LjMxIDMwNS4wNiwyODcuOTggMjk3LjI2LDI5My4zNiBaIE0xMzkuMzksMjgwLjM4IEMxNDIuMTYsMjc1Ljg1IDE0NS42OCwyNzEuNzUgMTQ5LjAxLDI2Ny41OCBDMTU4LjUyLDI1NS42NCAxNjguODEsMjQ0LjQ0IDE3OS4xOCwyMzMuMjQgQzE4NC45NiwyMjcuMDAgMTkyLjM4LDIxNy4yOSAxOTkuODgsMjEzLjY2IEMxOTguNjAsMjI2Ljk3IDE5My43MywyMzkuNzkgMTk0LjQxLDI1My41MyBDMTk1LjM5LDI3My4zNSAyMDUuMTAsMjkyLjYyIDIxNy4wNiwzMDguMDcgQzIyMS4yNSwzMTMuNDcgMjI1LjY3LDMxOS41NSAyMzEuMjUsMzIzLjI0IEMyNDEuMzcsMzAyLjE3IDI0Ny41MSwyNzkuMjEgMjQ4LjU4LDI1NS44MiBDMjQ4LjkwLDI0OC44NCAyNDguODUsMjQxLjYyIDI0OC4yNiwyMzQuNjUgQzI0Ny44NSwyMjkuOTEgMjQ2LjkwLDIyNS4xNSAyNDcuMjAsMjIwLjQ4IEMyNTguODMsMjQxLjg0IDI2MS40NCwyNzguMzkgMjU3LjczLDMwMi4yMSBDMjU1LjkzLDMxMy44MSAyNTEuODYsMzI1LjA4IDI0OS4zNywzMzYuMzEgQzI0OS41OSwzMzYuNjMgMjUwLjM5LDMzNi4wNCAyNTAuNTMsMzM2LjQwIEMyNTAuODksMzM3LjMzIDI0OS45OCwzMzguMzEgMjUwLjM3LDMzOS4zMyBDMjUwLjY5LDM0MC4xNyAyNTEuNjQsMzQwLjQwIDI1Mi4xMywzNDEuMDUgQzI1OS4wOSwzNDYuNzggMjY2LjI3LDM1Mi4yNiAyNzMuNjYsMzU3LjQyIEMyNzYuODAsMzU5LjYyIDI4NS43NCwzNjQuMzEgMjg3Ljc3LDM2Ni42OSBDMjg4LjY2LDM2Ny43NCAyODguNDYsMzY4LjU0IDI4OS42NCwzNjkuNTEgQzI5NC4wMSwzNzMuMDggMzAzLjEyLDM3Ni43NyAzMDguNDQsMzc5LjEyIEMzMjUuNjMsMzg2LjczIDM0NC4xMSwzOTIuMjkgMzYzLjAyLDM5Mi41MSBDMzcxLjY0LDM5Mi42MiAzODAuNzQsMzkyLjk3IDM4OC45OCwzOTAuNTMgQzM4My4zNywzODguNjAgMzc2LjkzLDM4Ny4yNiAzNzEuMjYsMzg0LjYzIEMzNjAuNDUsMzc5LjYxIDM1MS4xNSwzNzEuOTQgMzQzLjgxLDM2Mi42MSBDMzM5LjgzLDM1Ny41NSAzMzYuMjksMzUyLjAxIDMzMy40NywzNDYuMjIgQzMzMi4xNiwzNDMuNTMgMzMwLjk1LDMzOC4zNiAzMjkuMTksMzM2LjI3IEMzMjguOTcsMzM2LjAwIDMyNy44MywzMzUuNTggMzI3LjY0LDMzNS40NCBDMzMxLjM0LDMzMC4wOCAzMzcuMTcsMzI1Ljg3IDM0MS45OCwzMjEuMzAgQzM1MS4xNywzMTIuNTYgMzYwLjMwLDMwMy42MiAzNjguNzcsMjk0LjE4IEMzNzMuMTEsMjg5LjM0IDM3Ny41NywyODQuNjQgMzgxLjc4LDI3OS42OCBDMzg0LjUxLDI3Ni40NyAzODYuODMsMjczLjA2IDM5MC41NiwyNzEuMzQgQzM5MC4yMSwyNzYuMzUgMzg5LjIzLDI4MS4zNSAzODguNjgsMjg2LjM4IEMzODcuNjUsMjk1LjgxIDM4OC4wNywzMDUuNzUgMzkwLjEyLDMxNS4wMCBDMzk2LjA4LDM0MS45MyA0MjIuMTksMzY4LjY1IDQ1MS41OCwzNTYuNTQgQzQ1OS40MSwzNTMuMzIgNDY1LjE2LDM0Ny45MyA0NzEuNTcsMzQyLjY3IEM0NzEuNTYsMzQyLjg3IDQ3Mi4wMSwzNDIuODkgNDcyLjAwLDM0My4wOSBDNDcxLjg5LDM0Ni4yNyA0NzAuMzEsMzQ5LjgwIDQ2OS4yNSwzNTIuNzYgQzQ2NS45MywzNjIuMDcgNDYwLjk2LDM3MC42NiA0NTQuNzYsMzc4LjM2IEM0MzEuNzksNDA2Ljg4IDM5NS42MCw0MjIuMzUgMzU5Ljg4LDQyNi40NyBDMzMwLjY0LDQyOS44NSAzMDEuMDEsNDI1LjUzIDI3My43Nyw0MTQuMzMgQzI2Ni4yNCw0MTEuMjQgMjU4LjgwLDQwNy44NSAyNTEuNTksNDA0LjA3IEMyNDguMTgsNDAyLjI4IDI0NC44OCwzOTkuNjUgMjQxLjMyLDM5OC4yMCBDMjM5Ljg1LDM5Ny42MCAyMzkuMDMsMzk4LjE0IDIzNy42MiwzOTcuODAgQzIzNS4xOCwzOTcuMTkgMjMwLjcwLDM5My4zNyAyMjguNDksMzkxLjg1IEMyMjAuMzcsMzg2LjI1IDIxMi41NywzODAuMjEgMjA1LjEwLDM3My43NiBDMjAzLjg5LDM3Mi43MSAyMDEuNTAsMzcxLjE5IDIwMC44MSwzNjkuNzMgQzIwMC4zNiwzNjguNzggMjAxLjEyLDM2OC4zMiAyMDAuNTcsMzY3LjMyIEMxOTkuNjksMzY1LjcyIDE5MS41NywzNTguNzYgMTg5LjYxLDM1Ni43NCBDMTgyLjM0LDM0OS4yMyAxNzUuNjMsMzQxLjI1IDE2OS4zMiwzMzIuOTIgQzE2MS4zNSwzMjIuMzggMTU0LjY5LDMxMC45MyAxNDguODUsMjk5LjEwIEMxNDYuOTksMjk1LjM0IDE0NS4zNCwyOTEuNDQgMTQzLjc0LDI4Ny41NyBDMTQzLjEzLDI4Ni4xMiAxNDIuNjEsMjgzLjI1IDE0MS40MywyODIuMTggQzE0MC42NCwyODEuNDcgMTQwLjAwLDI4Mi4zMCAxMzkuNTIsMjgxLjg2IEMxMzkuMjQsMjgxLjYxIDEzOS41MiwyODAuNTggMTM5LjM5LDI4MC4zOCBaIiBmaWxsPSIjRjVFRkUwIi8+CiAgICA8cGF0aCBpZD0ic2FmZnJvbi1yaWJib25zIiBkPSJNMjg3LjkzLDM2OC4wMiBDMjc3Ljk0LDM2My43MiAyNjguNTYsMzU2LjAyIDI1OS45MCwzNDkuMzggQzI1NS43MiwzNDYuMTcgMjUxLjAxLDM0My4xMCAyNDguMDgsMzM4LjkyIEMyNTEuMzIsMzM0Ljc1IDI1Ni4yOCwzMzEuMzIgMjYwLjM0LDMyNy42MiBDMjY4LjI3LDMyMC4zOSAyNzYuMDQsMzEyLjk4IDI4My42OCwzMDUuNDUgQzMwMy41NywyODUuODcgMzIyLjMzLDI2NC45OCAzMzguODcsMjQyLjQ4IEMzNDkuNTAsMjI4LjAyIDM2MC4yNSwyMTMuMzAgMzY3LjcxLDE5Ni44NyBDMzc2LjE5LDE3OC4xOCAzODEuMTcsMTU0LjQwIDM2My4xOSwxMzkuMTcgQzM2MC4zNywxMzYuNzggMzU3LjIyLDEzNC45NiAzNTMuODMsMTMzLjUzIEMzNDkuMzksMTMxLjY4IDM0NC43NCwxMzAuNTQgMzM5Ljk2LDEzMC4wNyBDMzI0LjEzLDEyOC41MCAzMDguODQsMTM2LjMxIDI5NC42OSwxNDIuMTcgQzI4Ni45MywxMzUuNTcgMjc5LjE1LDEyOS4xNSAyNzAuODksMTIzLjE3IEMyNjUuNjcsMTE5LjM5IDI1OS45NSwxMTYuMjAgMjU0LjYyLDExMi42MyBDMjYzLjMyLDEwNS4yMyAyNzUuNDAsOTkuOTUgMjg1LjgzLDk1LjAxIEMzMjYuMDEsNzUuOTggMzgyLjE1LDY0LjY0IDQxNy4xMywxMDAuMjUgQzQyMS44NSwxMDUuMDYgNDI2LjA5LDExMC40NiA0MjkuMzIsMTE2LjQwIEM0MzMuNjgsMTI0LjQxIDQzNi41NywxMzIuODIgNDM4LjQzLDE0MS43MSBDNDQwLjY2LDE1Mi4zNSA0NDAuNjksMTYzLjc3IDQzOS4xMCwxNzQuNTIgQzQzNC43MiwyMDQuMTEgNDIwLjY1LDIzMC42NCA0MDMuNjMsMjU0Ljg0IEMzODMuMDQsMjg0LjEwIDM1Ni42OCwzMTEuNTEgMzI5LjczLDMzNS4wMSBDMzE2LjMzLDM0Ni42OSAzMDEuOTMsMzU3LjEyIDI4Ny45MywzNjguMDIgWiBNMjA2Ljg0LDE0NC4yMCBDMjEyLjE2LDE0Ni40MCAyMTcuMDIsMTUwLjA2IDIyMS44OCwxNTMuMzEgQzIzMC41NSwxNTkuMTIgMjQwLjA2LDE2NS4zOSAyNDcuMDQsMTczLjExIEMyNDEuMzMsMTc4LjY0IDIzNC41MCwxODMuNTEgMjI4LjM1LDE4OC43MyBDMjIwLjM4LDE5NS40OCAyMTIuNzQsMjAyLjY0IDIwNC45NywyMDkuNjEgQzE4OC42NywyMjQuMjMgMTczLjE2LDI0MS41NCAxNTkuMTAsMjU4LjMxIEMxNDUuNTYsMjc0LjQ1IDEzMi4wOSwyOTEuMDEgMTIyLjYyLDMwOS45NyBDMTE4LjY1LDMxNy45MiAxMTQuODgsMzI2LjQ0IDExMy45MywzMzUuMzggQzExMi4xMCwzNTIuNzQgMTIwLjgwLDM2OS40OSAxMzYuNTAsMzc3LjIyIEMxNDEuMDgsMzc5LjQ4IDE0Ni4wMywzODAuNTMgMTUxLjA2LDM4MS4xOCBDMTYzLjUzLDM4Mi44MCAxNzYuNjYsMzc5LjE2IDE4OC4xNSwzNzQuNjIgQzE5Mi44MCwzNzIuNzggMTk3LjM2LDM3MC4zNyAyMDEuOTUsMzY4Ljc1IEMyMDguMDcsMzczLjczIDIxMy45NSwzNzkuMDIgMjIwLjE5LDM4My44NSBDMjI0LjYzLDM4Ny4yOCAyMjkuMzMsMzkwLjQ5IDIzNC4wMCwzOTMuNTkgQzIzNS41OCwzOTQuNjQgMjM3LjUyLDM5NS40NyAyMzguODIsMzk2Ljg3IEMyMzguOTgsMzk3LjA0IDIzOC43MiwzOTcuMzkgMjM4Ljg4LDM5Ny41NSBDMTkyLjQyLDQyNi4yMyAxMjcuNDYsNDQ2LjAxIDgwLjE2LDQwNy42OSBDNzMuMDksNDAxLjk3IDY3LjI0LDM5NS4xMyA2Mi40NCwzODcuNDAgQzU3LjEyLDM3OC44NCA1My41OCwzNjkuMDkgNTEuNzMsMzU5LjIwIEM0OS40OSwzNDcuMjMgNDkuNzEsMzM0Ljk3IDUyLjEzLDMyMy4wNCBDNTkuMTcsMjg4LjM0IDgxLjUyLDI1OC40NSAxMDQuOTAsMjMyLjkxIEMxMjguOTksMjA2LjU5IDE1NS40NSwxODEuNjQgMTg0LjE3LDE2MC40MSBDMTkxLjYzLDE1NC44OCAxOTguOTYsMTQ5LjEyIDIwNi44NCwxNDQuMjAgWiIgZmlsbD0iI0U4ODIzRSIvPgogICAgPHBhdGggaWQ9InJpYmJvbi1mb2xkLXNoYWRvd3MiIGQ9Ik0zNzcuNzYsMTYyLjM5IEMzNzcuNjIsMTYyLjE2IDM3Ny4xMywxNjIuMzQgMzc3LjAwLDE2Mi4xMSBDMzc2LjA1LDE2MC41MCAzNzUuOTUsMTU4LjMyIDM3NS4yMiwxNTYuNTkgQzM3My45NCwxNTMuNTggMzcyLjI0LDE1MC40MyAzNzAuNzMsMTQ3LjUxIEMzNjkuNTIsMTQ1LjE5IDM2Ny4zNywxNDMuNzYgMzY2LjAzLDE0MS41OSBDMzY0Ljc2LDEzOS41MyAzNjQuNDUsMTM2Ljg1IDM2My40MCwxMzQuNzEgQzM2MC4xMiwxMzMuODQgMzU5LjEwLDEzNC43NCAzNTYuMTksMTM0LjI4IEMzNTAuNzksMTMzLjQxIDM0Ni41MywxMzAuMDUgMzQyLjg0LDEyNi44NiBDMzMzLjE2LDEzMC44NyAzMjIuNDYsMTMwLjc0IDMxMi40NywxMzMuODMgQzMwNi40OSwxMzUuNjcgMzAxLjcwLDEzOS43NSAyOTUuNDksMTQxLjA1IEMyOTIuOTIsMTM2Ljc2IDI5Ni40NiwxNDQuNDkgMjk0LjM1LDEzOS45NyBDMjkzLjU0LDEzOC4yNCAyOTQuMzAsMTM2LjA4IDI5Mi40OCwxMzQuODMgQzI5MC40MCwxMzMuNDEgMjg3LjY0LDEzNS4wOSAyODUuMzIsMTMzLjg4IEMyODIuODgsMTMyLjYyIDI4Mi4xNSwxMzAuMTAgMjgwLjIzLDEyOC4zOSBDMjc4Ljc2LDEyNy4wOSAyNzYuNzAsMTI2LjcxIDI3NS4xNywxMjUuNDQgQzI3My40MSwxMjMuOTggMjcyLjUxLDEyMS44NCAyNzAuOTUsMTIwLjIwIEMyNjYuNjAsMTE1LjYxIDI2My4yNSwxMTUuMzEgMjYzLjM0LDEwNy45NSBDMjY4LjA0LDEwNS42NiAyNjkuNDcsMTA3LjkzIDI3NC4yNSwxMDcuOTYgQzI3NS44NCwxMDUuNDkgMjc2LjI4LDEwMi4wNyAyNzguMzUsOTkuOTMgQzI4Mi41Niw5NS41OCAyOTEuODcsOTMuMjYgMjk3LjQxLDkxLjEyIEMyOTkuNzgsOTAuMjAgMzAxLjY5LDg4LjM2IDMwNC4xNCw4Ny42MyBDMzA3LjE2LDg2LjcyIDMxMC4zMSw4Ny43NSAzMTMuMzgsODcuMjQgQzMxNS42Miw4Ni44NyAzMTcuNjIsODUuODQgMzE5LjkxLDg1LjYwIEMzMzEuNzYsODQuMzYgMzQ2LjM3LDg5LjE3IDM1NS45MSw5Ni4wNiBDMzc0LjYyLDEwOS41OCAzODQuMTMsMTQwLjQ0IDM3Ny43NiwxNjIuMzkgWiBNMTExLjE0LDM0NC43OCBDMTE1LjcxLDM0OS44MSAxMTcuNjMsMzYxLjUwIDEyMi42OCwzNjcuNzAgQzEyMy44OSwzNjkuMTkgMTI1Ljc5LDM3MC4xOCAxMjcuMjgsMzcxLjM3IEMxMzYuMzgsMzc4LjYxIDE0MC43NywzNzkuMzQgMTUxLjg2LDM4MS40NSBDMTU0LjMyLDM4MS45MiAxNTYuNjUsMzgzLjM3IDE1OS4yMCwzODMuMjMgQzE2Mi41OSwzODMuMDQgMTY2LjQxLDM4MS4xMCAxNjkuNzgsMzgwLjMyIEMxNzYuMTMsMzc4Ljg1IDE4Mi40OSwzNzcuOTAgMTg4LjkxLDM3Ny4zMiBDMTkzLjEyLDM3NC4wMSAxOTYuMzMsMzcwLjk2IDIwMS43NCwzNzAuMDkgQzIwMi4xNiwzNzAuODAgMjAyLjg3LDM3MC45OSAyMDMuMjAsMzcxLjkzIEMyMDMuNTEsMzcyLjc4IDIwMi44MSwzNzQuMTYgMjAzLjQ1LDM3NC44OSBDMjAzLjU2LDM3NS4wMiAyMDkuODcsMzc2LjAyIDIxMS43NCwzNzcuNDMgQzIxMy44NCwzNzkuMDEgMjE0LjYzLDM4MS41NCAyMTYuNTksMzgzLjE2IEMyMTcuODMsMzg0LjIwIDIxOS42MCwzODQuNzkgMjIwLjk4LDM4NS42NiBDMjI1LjA1LDM4OC4yMiAyMjguOTIsMzkxLjA5IDIzMi40OCwzOTQuMjkgQzIzMi4zNywzOTQuNTIgMjMyLjgxLDM5NC44MCAyMzIuNzAsMzk1LjA0IEMyMzIuMTIsMzk2LjI0IDIzMC45MSwzOTYuOTEgMjMwLjMyLDM5OC4xMSBDMjI5LjYzLDM5OS41MSAyMjkuMjAsNDAxLjI1IDIyOC41Niw0MDIuNjUgQzIyNC41MSw0MDQuNTUgMjIwLjI2LDQwOC40NSAyMTUuODgsNDA5LjI4IEMyMTMuMjQsNDA5Ljc4IDIxMC4yMCw0MDguOTAgMjA3LjUyLDQwOC44NyBDMjA2LjI2LDQxMC42OSAyMDUuMzksNDEzLjQ2IDIwMy42Myw0MTQuOTggQzE5OC43NSw0MTkuMjAgMTkxLjYxLDQxOC43MCAxODYuMTMsNDIwLjc3IEMxODQuNTYsNDIxLjM2IDE4My4yNyw0MjIuNTYgMTgxLjcxLDQyMy4yMSBDMTc3Ljg5LDQyNC43OSAxNzIuNTgsNDI1Ljg5IDE2OC40NSw0MjUuOTAgQzE2Mi4yNyw0MjUuOTIgMTU2LjA5LDQyMy43NiAxNTAuMzMsNDIxLjgyIEMxMjYuMzAsNDEzLjc2IDExNC4zNywzOTkuNDMgMTA5Ljg0LDM3NC41NyBDMTA4LjE4LDM2NS40MyAxMDYuNjksMzUzLjIxIDExMS4xNCwzNDQuNzggWiIgZmlsbD0iI0Q2NzMzMiIvPgogIDwvZz4KPC9zdmc+" alt class="w-6 h-6 object-contain shrink-0" aria-hidden="true" data-stitch-original-src="43b4e79164992ae6===../../uploads/nuskha-logomark-inverted-fb464f.svg">
+                      <h3 class="font-title text-title-md text-text-on-dark" data-design-text-token="title-md">Nuskha</h3>
+                    </div>
+                    
+                  </div>
+                  <p class="font-body text-body-md text-text-on-dark-muted mb-6" data-design-text-token="body-md">
+                    Register speed with instant recall on your PC.
+                  </p>
+
+                  <dl class="divide-y divide-primary/40 border-t border-primary/40 text-left">
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-on-dark-muted mb-1" data-design-text-token="label-sm">Offline speed</dt>
+                      <dd class="font-body text-body-md text-text-on-dark flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-surface-tint-mint shrink-0" aria-hidden="true">check_circle</span>
+                        <span>0 ms local SQL search</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-on-dark-muted mb-1" data-design-text-token="label-sm">Potency history</dt>
+                      <dd class="font-body text-body-md text-text-on-dark flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-surface-tint-mint shrink-0" aria-hidden="true">check_circle</span>
+                        <span>Inline beside your Rx pad</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-on-dark-muted mb-1" data-design-text-token="label-sm">Dues tracking</dt>
+                      <dd class="font-body text-body-md text-text-on-dark flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-surface-tint-mint shrink-0" aria-hidden="true">check_circle</span>
+                        <span>Paid &amp; pending in one view</span>
+                      </dd>
+                    </div>
+                    <div class="py-3.5">
+                      <dt class="font-label text-label-sm text-text-on-dark-muted mb-1" data-design-text-token="label-sm">Ownership &amp; cost</dt>
+                      <dd class="font-body text-body-md text-text-on-dark flex items-center gap-2" data-design-text-token="body-md">
+                        <span class="material-symbols-outlined text-title-md text-surface-tint-terracotta shrink-0" aria-hidden="true">verified</span>
+                        <span>100% local PC ownership</span>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. PRODUCT EXPERIENCE (SCROLL-DRIVEN 3D SHOWROOM) -->
+      <section id="product" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="max-w-2xl mb-14">
+            <h2 class="font-headline text-headline-lg text-text-primary mb-3 text-balance" data-design-text-token="headline-lg">
+              One workspace for the entire clinic day
+            </h2>
+            
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- Left Column: Scroll-Triggered Chapters -->
+            <div class="lg:col-span-5 flex flex-col gap-12 lg:gap-24 lg:pb-16">
+
+              <!-- Chapter 01: OPD Workspace -->
+              <article data-scroll-step="opd" class="scroll-chapter cursor-pointer border-l-2 pl-6 py-2 opacity-100 border-brand-accent">
+                <span class="font-mono text-mono-sm text-brand-accent block mb-2" data-design-text-token="mono-sm">01 · OPD WORKSPACE</span>
+                <h3 class="font-headline text-headline-md text-text-primary mb-2" data-design-text-token="headline-md">
+                  Three panes. Zero tab switching.
+                </h3>
+                <p class="font-body text-body-md text-text-secondary mb-4" data-design-text-token="body-md">
+                  Patient queue, visit history, and active prescription stay side by side.
+                </p>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">medication</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Structured potencies (<span class="font-mono text-mono-sm">200C</span>, <span class="font-mono text-mono-sm">30C</span>)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">trending_up</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">One-tap outcome status tracking</span>
+                  </li>
+                </ul>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6_IAdF9C7EDILEHzMOXJoTo3PLGapepE1Q73zqJmvAUguvOwHSm7uFTBATeZ3z7N79Ax7fmvpZfwcmZpctQZGCgHtM16nuaMap6S8tOoHAJjificCNPuTs78Nra7bp92Gg15_KW-NlaI2-S16NhyibMYlzryoxyTNQP-CLOccHYvEsc1yf9ysguTrKUkaXsZI8EZE1Wo11RfQS4LjyajaWkBGM6BLkFs43YOCX9Izy42qzDqdZwx7GE8" alt="OPD Workspace screen with patient queue, visit history, and active remedy prescription form" class="lg:hidden w-full h-auto rounded-lg shadow-xl mt-6 block" data-stitch-original-src="4dcd03f46fc03ce5===../../uploads/opd-screen-56482b.png">
+              </article>
+
+              <!-- Chapter 02: Patient Archive -->
+              <article data-scroll-step="archive" class="scroll-chapter cursor-pointer border-l-2 pl-6 py-2 border-border">
+                <span class="font-mono text-mono-sm text-primary block mb-2" data-design-text-token="mono-sm">02 · PATIENT ARCHIVE</span>
+                <h3 class="font-headline text-headline-md text-text-primary mb-2" data-design-text-token="headline-md">
+                  Every chronic case in seconds.
+                </h3>
+                <p class="font-body text-body-md text-text-secondary mb-4" data-design-text-token="body-md">
+                  Find any patient by name, phone, or locality with full remedy timelines.
+                </p>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">filter_list</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Filter chronic (3+ visits) and recent cases</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">receipt_long</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Consultations and paid fees at a glance</span>
+                  </li>
+                </ul>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4nZO6DD4DS04IDnqj57JhMGJW8F7TPUmeMj2bN1ts3QeXFIktDBEAFevPmOoZp3KlZt_acvrL1i2Du7msr75DqTr2ORFEDmY3xbbsUJrTyHoM2T5Gzo5Q3Qk-yuTHdAtreiW-Mi9PfCNKNUAusnNEfEJ2SuxyrAjQmlJaRHGgcC6g3QeduoftbMWJY7twQ8DWFoaJ5DGQfASPgJ8P6PIjFURbLR4uM4pigwA_TfAou2Frh-JTNKNx1Fc" alt="Patient Archive screen showing chronic filters, remedy summary chips, and complete visit timeline" class="lg:hidden w-full h-auto rounded-lg shadow-xl mt-6 block" data-stitch-original-src="093f0fd52b495e5e===../../uploads/patients-screen-4e5749.png">
+              </article>
+
+              <!-- Chapter 03: Practice Analytics -->
+              <article data-scroll-step="analytics" class="scroll-chapter cursor-pointer border-l-2 pl-6 py-2 border-border">
+                <span class="font-mono text-mono-sm text-brand-accent block mb-2" data-design-text-token="mono-sm">03 · PRACTICE ANALYTICS</span>
+                <h3 class="font-headline text-headline-md text-text-primary mb-2" data-design-text-token="headline-md">
+                  Know your clinic’s numbers.
+                </h3>
+                <p class="font-body text-body-md text-text-secondary mb-4" data-design-text-token="body-md">
+                  Track patient volume, collected fees, pending dues, and top remedies locally.
+                </p>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">payments</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Clear split of fees paid vs. pending dues</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">verified</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Clinical improvement rate across visits</span>
+                  </li>
+                </ul>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOy78TApUAU1eka97eFXEIIcvDoDwqwn1lgmt-msfhWHNv2xR8TJKg8JNJu6QWw1xcMBIP1BAIiX5Fac6_Uho-RaG9PFOlWIIZw3Pg49IHpd92sYRwSclRzsFmy2HtjPSlddEnqa8S35WvzNJ56mlOU0v0FKMYyRh_x9KTmbnrngocKroxFyvdD0p9OHWbwcnihK_69oSEYNF9lQQPby4JbTM7dVNijQJap1SGPjUCgu5MmSLJ7r809lA" alt="Practice Analytics screen showing patients seen, revenue and dues, improvement rate, and top prescribed remedies" class="lg:hidden w-full h-auto rounded-lg shadow-xl mt-6 block" data-stitch-original-src="6ce3579bbf3485aa===../../uploads/analytics-det-b41bc5.png">
+              </article>
+
+              <!-- Chapter 04: Patient Registration -->
+              <article data-scroll-step="registration" class="scroll-chapter cursor-pointer border-l-2 pl-6 py-2 border-border">
+                <span class="font-mono text-mono-sm text-primary block mb-2" data-design-text-token="mono-sm">04 · REGISTRATION</span>
+                <h3 class="font-headline text-headline-md text-text-primary mb-2" data-design-text-token="headline-md">
+                  Walk-in to OPD in one step.
+                </h3>
+                <p class="font-body text-body-md text-text-secondary mb-4" data-design-text-token="body-md">
+                  Capture guardian relations, locality, token, and fee together.
+                </p>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-brand-accent shrink-0" aria-hidden="true">confirmation_number</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Automatic daily queue tokens (<span class="font-mono text-mono-sm tabular-nums">#01</span>)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 text-text-primary">
+                    <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">login</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Saves and opens today’s OPD view instantly</span>
+                  </li>
+                </ul>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbrf5lHR3HUqLxuZo-2IYQ2WoG0TdoxhnkJihOWwFT4vOwy1VN8VKDtIAslwpGmXz08KwudAolXQ2rRZYCZpC0zjqjMKGTmcp1kr2pAl0dTwFJchG7KhQxZxpbdWO66PgyYC4CCLpUV_muqqHjigIU5nKdjbOojIU6G4M5eDLinHLlK1tR3kA_xlnr-7qLMWGkk99I6UbOj7fU7CRSi-Cbe1BAWL6vibKamwSBxrQXxhLjJCIflKLoGT0" alt="New Patient Registration modal with relation toggles, age, locality, today&#39;s token number, and consultation fee" class="lg:hidden w-full h-auto rounded-lg shadow-xl mt-6 block" data-stitch-original-src="fda93873b615e0bd===../../uploads/patient-reg-2148e5.png">
+              </article>
+
+            </div>
+
+            <!-- Right Column: Sticky 3D Screen Stage (Desktop) -->
+            <div class="hidden lg:block lg:col-span-7 lg:sticky lg:top-24 perspective-stage">
+              <div class="relative preserve-3d">
+                <div data-scroll-panel="opd" class="panel-enter-3d">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6_IAdF9C7EDILEHzMOXJoTo3PLGapepE1Q73zqJmvAUguvOwHSm7uFTBATeZ3z7N79Ax7fmvpZfwcmZpctQZGCgHtM16nuaMap6S8tOoHAJjificCNPuTs78Nra7bp92Gg15_KW-NlaI2-S16NhyibMYlzryoxyTNQP-CLOccHYvEsc1yf9ysguTrKUkaXsZI8EZE1Wo11RfQS4LjyajaWkBGM6BLkFs43YOCX9Izy42qzDqdZwx7GE8" alt="OPD Workspace screen with patient queue, visit history, and active remedy prescription form" class="w-full h-auto rounded-lg shadow-2xl block" data-stitch-original-src="4dcd03f46fc03ce5===../../uploads/opd-screen-56482b.png">
+                </div>
+                <div data-scroll-panel="archive" class="panel-enter-3d" hidden>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4nZO6DD4DS04IDnqj57JhMGJW8F7TPUmeMj2bN1ts3QeXFIktDBEAFevPmOoZp3KlZt_acvrL1i2Du7msr75DqTr2ORFEDmY3xbbsUJrTyHoM2T5Gzo5Q3Qk-yuTHdAtreiW-Mi9PfCNKNUAusnNEfEJ2SuxyrAjQmlJaRHGgcC6g3QeduoftbMWJY7twQ8DWFoaJ5DGQfASPgJ8P6PIjFURbLR4uM4pigwA_TfAou2Frh-JTNKNx1Fc" alt="Patient Archive screen showing chronic filters, remedy summary chips, and complete visit timeline" class="w-full h-auto rounded-lg shadow-2xl block" data-stitch-original-src="093f0fd52b495e5e===../../uploads/patients-screen-4e5749.png">
+                </div>
+                <div data-scroll-panel="analytics" class="panel-enter-3d" hidden>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOy78TApUAU1eka97eFXEIIcvDoDwqwn1lgmt-msfhWHNv2xR8TJKg8JNJu6QWw1xcMBIP1BAIiX5Fac6_Uho-RaG9PFOlWIIZw3Pg49IHpd92sYRwSclRzsFmy2HtjPSlddEnqa8S35WvzNJ56mlOU0v0FKMYyRh_x9KTmbnrngocKroxFyvdD0p9OHWbwcnihK_69oSEYNF9lQQPby4JbTM7dVNijQJap1SGPjUCgu5MmSLJ7r809lA" alt="Practice Analytics screen showing patients seen, revenue and dues, improvement rate, and top prescribed remedies" class="w-full h-auto rounded-lg shadow-2xl block" data-stitch-original-src="6ce3579bbf3485aa===../../uploads/analytics-det-b41bc5.png">
+                </div>
+                <div data-scroll-panel="registration" class="panel-enter-3d" hidden>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbrf5lHR3HUqLxuZo-2IYQ2WoG0TdoxhnkJihOWwFT4vOwy1VN8VKDtIAslwpGmXz08KwudAolXQ2rRZYCZpC0zjqjMKGTmcp1kr2pAl0dTwFJchG7KhQxZxpbdWO66PgyYC4CCLpUV_muqqHjigIU5nKdjbOojIU6G4M5eDLinHLlK1tR3kA_xlnr-7qLMWGkk99I6UbOj7fU7CRSi-Cbe1BAWL6vibKamwSBxrQXxhLjJCIflKLoGT0" alt="New Patient Registration modal with relation toggles, age, locality, today&#39;s token number, and consultation fee" class="w-full h-auto rounded-lg shadow-2xl block" data-stitch-original-src="fda93873b615e0bd===../../uploads/patient-reg-2148e5.png">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. KEYBOARD-FIRST PRODUCTIVITY (SCULPTED 3D KEYCAP DECK + LIVE OPD CONSOLE) -->
+      <section id="features" class="py-16 md:py-24 bg-ink-surface text-text-on-dark reveal-3d is-visible">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+            <!-- Left: Editorial Hook + Sculpted 3D Keycap Cluster (No stacked bordered boxes) -->
+            <div class="lg:col-span-6 flex flex-col gap-7">
+              <div class="flex flex-col gap-3">
+                <span class="font-mono text-mono-sm text-surface-tint-terracotta tracking-wide uppercase" data-design-text-token="mono-sm">
+                  Keyboard-First
+                </span>
+                <h2 class="font-headline text-headline-lg text-text-on-dark text-balance" data-design-text-token="headline-lg">
+                  Hands on keys. Eyes on the patient.
+                </h2>
+                <p class="font-body text-body-lg text-text-on-dark-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+                  Click a key below—or press it on your keyboard—to run a consultation without the mouse.
+                </p>
+              </div>
+
+              <!-- 3D Sculpted Keycap Cluster -->
+              <div class="flex flex-wrap items-center gap-4 pt-2" role="group" aria-label="Interactive keyboard shortcuts">
+                <button type="button" data-shortcut-step="save" class="shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md">
+                  <kbd class="keycap-3d-accent font-mono text-mono-sm bg-brand-accent text-on-brand-accent px-4 py-2.5 rounded-md block" data-design-text-token="mono-sm">Ctrl + Enter</kbd>
+                  <span class="font-label text-label-sm text-text-on-dark" data-design-text-token="label-sm">Save &amp; next</span>
+                </button>
+
+                <button type="button" data-shortcut-step="repeat" class="shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md">
+                  <kbd class="keycap-3d font-mono text-mono-sm bg-surface text-text-primary px-4 py-2.5 rounded-md block" data-design-text-token="mono-sm">Alt + R</kbd>
+                  <span class="font-label text-label-sm text-text-on-dark-muted group-hover:text-text-on-dark transition-colors" data-design-text-token="label-sm">Repeat Rx</span>
+                </button>
+
+                <button type="button" data-shortcut-step="add" class="shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md">
+                  <kbd class="keycap-3d font-mono text-mono-sm bg-surface text-text-primary px-4 py-2.5 rounded-md block" data-design-text-token="mono-sm">Alt + A</kbd>
+                  <span class="font-label text-label-sm text-text-on-dark-muted group-hover:text-text-on-dark transition-colors" data-design-text-token="label-sm">Add remedy</span>
+                </button>
+
+                <button type="button" data-shortcut-step="esc" class="shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md">
+                  <kbd class="keycap-3d font-mono text-mono-sm bg-surface text-text-primary px-3.5 py-2.5 rounded-md block" data-design-text-token="mono-sm">Esc</kbd>
+                  <span class="font-label text-label-sm text-text-on-dark-muted group-hover:text-text-on-dark transition-colors" data-design-text-token="label-sm">Dismiss</span>
+                </button>
+
+                <button type="button" data-shortcut-step="help" class="shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md">
+                  <kbd class="keycap-3d font-mono text-mono-sm bg-surface text-text-primary px-3.5 py-2.5 rounded-md block" data-design-text-token="mono-sm">?</kbd>
+                  <span class="font-label text-label-sm text-text-on-dark-muted group-hover:text-text-on-dark transition-colors" data-design-text-token="label-sm">All keys</span>
+                </button>
+              </div>
+
+              <!-- Active Key Feedback Line (Open, borderless) -->
+              <div id="sim-feedback" class="pt-4 border-t border-primary flex items-start gap-3">
+                <span class="material-symbols-outlined text-title-md text-surface-tint-terracotta shrink-0 mt-0.5" aria-hidden="true">keyboard_return</span>
+                <p class="font-body text-body-md text-text-on-dark-muted" data-design-text-token="body-md">
+                  <strong class="text-text-on-dark">Ctrl + Enter</strong> saves Visit 6 and immediately focuses the search bar for your next patient.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: 3D Floating OPD Command Console -->
+            <div class="lg:col-span-6 perspective-stage">
+              <div class="rounded-xl bg-surface text-text-primary p-6 md:p-7 shadow-2xl flex flex-col gap-5 card-3d-lift">
+                <div class="flex items-center justify-between gap-4 pb-4 border-b border-border">
+                  <div>
+                    <span class="font-mono text-mono-sm text-primary uppercase block" data-design-text-token="mono-sm">OPD · Active Visit</span>
+                    <h3 id="sim-patient-name" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Saeedullah Khan · Visit 6</h3>
+                  </div>
+                  <span id="sim-status-pill" class="font-mono text-mono-sm text-brand-accent" data-design-text-token="mono-sm">
+                    Saved · Next ready
+                  </span>
+                </div>
+
+                <!-- Workflow Stepper Strip -->
+                <div class="flex items-center justify-between gap-2 text-text-secondary pb-3 border-b border-border">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">1. Recall</span>
+                  <span class="material-symbols-outlined text-title-md text-border" aria-hidden="true">chevron_right</span>
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">2. Prescribe</span>
+                  <span class="material-symbols-outlined text-title-md text-border" aria-hidden="true">chevron_right</span>
+                  <span class="font-label text-label-sm text-brand-accent" data-design-text-token="label-sm">3. Save (Ctrl+Enter)</span>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-text-secondary mb-1" data-design-text-token="label-sm">PRESCRIBED REMEDIES</span>
+                  <div id="sim-rx-list" class="flex flex-col divide-y divide-border">
+                    <div class="flex items-center justify-between gap-3 py-3">
+                      <div class="flex items-center gap-3">
+                        <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Bryonia Alba</span>
+                        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">200C</span>
+                      </div>
+                      <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">3 drops · Twice daily</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 py-3">
+                      <div class="flex items-center gap-3">
+                        <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nux Vomica</span>
+                        <span class="font-mono text-mono-sm text-brand-accent" data-design-text-token="mono-sm">30C</span>
+                      </div>
+                      <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">4 pills · At bedtime</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. PRIVACY & OFFLINE-FIRST ARCHITECTURE (3D VISUAL STAGE + INTERACTIVE FLOW) -->
+      <section id="architecture" class="py-16 md:py-24 bg-surface reveal-3d is-visible">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+            <!-- Left Column: Editorial Copy & Interactive Architecture Layers -->
+            <div class="lg:col-span-5 flex flex-col">
+              <h2 class="font-headline text-headline-lg text-text-primary mb-3 text-balance" data-design-text-token="headline-lg">
+                Your records stay on your PC.
+              </h2>
+              <p class="font-body text-body-lg text-text-secondary mb-8 text-pretty" data-design-text-token="body-lg">
+                Self-contained Windows app. Local SQL Server. Zero cloud dependency.
+              </p>
+
+              <!-- Interactive Hairline-Divided Architecture Layers (No boxy cards) -->
+              <div class="divide-y divide-border border-y border-border mb-7" role="list" aria-label="Local-first architecture layers">
+                <button type="button" data-arch-layer="offline" class="arch-layer-btn w-full text-left py-4 flex items-start gap-4 group transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+                  <span class="w-10 h-10 rounded-lg bg-surface-tint-teal text-on-surface-tint-teal flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">wifi_off</span>
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <h3 class="font-title text-title-md text-text-primary group-hover:text-primary transition-colors" data-design-text-token="title-md">Works without Wi-Fi</h3>
+                      
+                    </div>
+                    <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+                      Search, prescribe, and bill offline with zero lag.
+                    </p>
+                  </div>
+                </button>
+
+                <button type="button" data-arch-layer="sql" class="arch-layer-btn w-full text-left py-4 flex items-start gap-4 group transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+                  <span class="w-10 h-10 rounded-lg bg-surface-tint-terracotta text-on-surface-tint-terracotta flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <h3 class="font-title text-title-md text-text-primary group-hover:text-brand-accent transition-colors" data-design-text-token="title-md">Local SQL storage</h3>
+                      
+                    </div>
+                    <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+                      Patient histories stay on your PC, never third-party servers.
+                    </p>
+                  </div>
+                </button>
+
+                <button type="button" data-arch-layer="backup" class="arch-layer-btn w-full text-left py-4 flex items-start gap-4 group transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+                  <span class="w-10 h-10 rounded-lg bg-surface-tint-mint text-on-surface-tint-mint flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">backup</span>
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <h3 class="font-title text-title-md text-text-primary group-hover:text-primary transition-colors" data-design-text-token="title-md">One-click backups</h3>
+                      
+                    </div>
+                    <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+                      Press  <span class="font-mono text-mono-sm text-text-primary">Ctrl + Shift + B</span>  anytime for a local snapshot.
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Interactive Backup Trigger -->
+              <div class="flex flex-wrap items-center gap-4">
+                <button type="button" id="arch-backup-trigger" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                  <span>Test local backup</span>
+                </button>
+                
+              </div>
+            </div>
+
+            <!-- Right Column: 3D Hardware Visual Stage + Floating Telemetry -->
+            <div class="lg:col-span-7 perspective-stage">
+              <div id="arch-3d-stage" class="relative preserve-3d">
+
+                <!-- Main Bespoke 3D Studio Render -->
+                <div class="rounded-2xl overflow-hidden shadow-xl border border-border bg-bg-app">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkAQkFs0Kk7PsrHnstfHm4fss61Wsp_uYrwPzuTIGBAPJz7WisaC5-mLUpj847ey97Xc5xss6cqZfIi_0uj9drn9aXlJVAUk3Z0uCgw8XbwaGMOT2QQVUDajDBn_bD4P_2LO2tPzseqX5Ui7j65zFR036qfz1GI-2ekT4UXf4RTaqm9ak_fXUJgwdzQkdDCgjDhZRQzBki5Amfi8bj473WePCDcxQ0h_ReUWfdTGRBqExTPwVORqbXTzw-iA" alt="Nuskha local Windows workstation connected to a solid-state backup drive" class="w-full h-auto block object-cover" data-stitch-original-src="21b25a2738a7439b===../../images/nuskha_local_vault.jpg">
+                </div>
+
+                <!-- Floating Top-Left Offline Seal (3D Layer) -->
+                <div class="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-xl bg-ink-surface text-text-on-dark shadow-lg border border-primary/40 absolute -top-4 left-6 z-layer-front animate-float-3d-reverse">
+                  <span class="w-8 h-8 rounded-lg bg-brand-accent text-on-brand-accent flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_off</span>
+                  </span>
+                  <div class="leading-tight">
+                    <span class="font-mono text-mono-sm text-text-on-dark block" id="arch-stage-endpoint">OFFLINE</span>
+                    <span class="font-label text-label-sm text-text-on-dark-muted" id="arch-stage-cloud">0 bytes sent to cloud</span>
+                  </div>
+                </div>
+
+                <!-- Floating Bottom-Right Live Local Data-Flow Bar (3D Layer) -->
+                <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 sm:w-[360px] rounded-xl bg-surface p-4 shadow-xl border border-border z-layer-mid">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-status-improved animate-pulse" aria-hidden="true"></span>
+                      <span class="font-label text-label-lg text-text-primary" id="arch-stage-title">Local Snapshot</span>
+                    </div>
+                    
+                  </div>
+
+                  <!-- Animated Data-Flow Track -->
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-mono-sm text-text-secondary shrink-0">Nuskha.mdf</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden relative">
+                      <div id="arch-flow-bar" class="w-1/2 h-full bg-primary rounded-full animate-flow-pulse"></div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-primary shrink-0" id="arch-stage-target">.bak</span>
+                  </div>
+
+                  <p class="font-body text-body-md text-text-secondary mt-2" id="arch-stage-desc" data-design-text-token="body-md">One-click local export to your clinic drive or USB.</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. PRODUCT EVOLUTION ROADMAP (CONNECTED NODE-AND-STRING MAP) -->
+      <section id="roadmap" class="py-16 md:py-24 reveal-3d is-visible">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="max-w-2xl mx-auto text-center mb-14">
+            <h2 class="font-headline text-headline-lg text-text-primary mb-3 text-balance" data-design-text-token="headline-lg">
+              Start fast today. Grow when ready.
+            </h2>
+            <p class="font-body text-body-lg text-text-secondary text-pretty" data-design-text-token="body-lg">
+              Core OPD is ready now. Dispensary, printing, and sync follow in stages.
+            </p>
+          </div>
+
+          <!-- Desktop Curved String Map + Mobile Vertical String Map -->
+          <div class="relative">
+
+            <!-- Desktop SVG Curved String Connecting the 3 Centered Nodes -->
+            <div class="hidden md:block absolute inset-x-0 top-0 h-28 pointer-events-none" aria-hidden="true">
+              <svg viewBox="0 0 1200 120" class="w-full h-full" preserveAspectRatio="none">
+                <!-- Base dashed string (Stage 01 -> Stage 02 -> Stage 03) -->
+                <path d="M 190 84 C 350 84, 440 28, 600 28 C 760 28, 850 84, 1010 84" fill="none" stroke="#d3deda" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"></path>
+                <!-- Active solid string from Stage 01 toward Stage 02 -->
+                <path d="M 190 84 C 350 84, 440 28, 600 28" fill="none" stroke="#044a42" stroke-width="3.5" stroke-linecap="round"></path>
+                <!-- Animated pulse dot traveling along the string -->
+                <circle r="5" fill="#b9481f">
+                  <animateMotion dur="4.5s" repeatCount="indefinite" path="M 190 84 C 350 84, 440 28, 600 28 C 760 28, 850 84, 1010 84"></animateMotion>
+                </circle>
+              </svg>
+            </div>
+
+            <!-- 3 Connected Milestone Nodes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 relative pl-8 md:pl-0 border-l-2 border-dashed border-border md:border-l-0">
+
+              <!-- Node 01: Available Now (Lower anchor on wave: md:pt-14) -->
+              <article class="relative md:pt-14 flex flex-col items-start md:items-center md:text-center">
+                <!-- Mobile node dot -->
+                <span class="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-primary ring-4 ring-surface-tint-teal" aria-hidden="true"></span>
+
+                <!-- Desktop String Node: Clinical Rx & Botanical Leaf-Check -->
+                <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg ring-4 ring-surface-tint-teal mb-6 relative z-10 card-3d-lift">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5C5 7.8 9.2 4.5 14.5 4.5c2.2 0 4 .5 5.5 1.3-.3 5.2-3.4 9.7-8.2 11.2"></path>
+                    <path d="M8.5 13.5l2.8 2.8 6.2-6.3"></path>
+                  </svg>
+                </div>
+
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">STAGE 01</span>
+                  <span class="font-label text-label-sm text-status-improved" data-design-text-token="label-sm">Available Now</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-text-primary mb-4" data-design-text-token="headline-md">Practice Essentials</h3>
+                <ul class="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-status-improved shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5"></path>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Keyboard-first OPD workspace</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-status-improved shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5"></path>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Longitudinal patient records</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-status-improved shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5"></path>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Billing, dues &amp; medicine macros</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-status-improved shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5"></path>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Local backups &amp; analytics</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Node 02: Planned (Peak anchor on wave: md:pt-0) -->
+              <article class="relative md:pt-0 flex flex-col items-start md:items-center md:text-center">
+                <!-- Mobile node dot -->
+                <span class="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-brand-accent ring-4 ring-surface-tint-terracotta" aria-hidden="true"></span>
+
+                <!-- Desktop String Node: Homoeopathic Apothecary Tincture Vial -->
+                <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-brand-accent text-on-brand-accent shadow-lg ring-4 ring-surface-tint-terracotta mb-6 relative z-10 card-3d-lift">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.5 3.5h5"></path>
+                    <path d="M10.5 3.5v3.2L7 12.2a3.5 3.5 0 0 0-.5 1.8v4a2.5 2.5 0 0 0 2.5 2.5h6a2.5 2.5 0 0 0 2.5-2.5v-4a3.5 3.5 0 0 0-.5-1.8l-3.5-5.5V3.5"></path>
+                    <path d="M7.5 14.5h9"></path>
+                    <circle cx="12" cy="17.3" r="0.8" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </div>
+
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="font-mono text-mono-sm text-brand-accent tabular-nums" data-design-text-token="mono-sm">STAGE 02</span>
+                  <span class="font-label text-label-sm text-brand-accent" data-design-text-token="label-sm">Planned</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-text-primary mb-4" data-design-text-token="headline-md">Clinic Intelligence</h3>
+                <ul class="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                      <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Dispensary &amp; tincture inventory</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                      <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Thermal &amp; A4 Rx printing</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                      <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Repertory &amp; Materia Medica lookup</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                      <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">AI-assisted case summaries</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Node 03: Planned (Lower anchor on wave: md:pt-14) -->
+              <article class="relative md:pt-14 flex flex-col items-start md:items-center md:text-center">
+                <!-- Mobile node dot -->
+                <span class="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-surface border-2 border-primary" aria-hidden="true"></span>
+
+                <!-- Desktop String Node: Interlocking Clinic Arches (echoing Nuskha logomark) -->
+                <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-surface text-primary border-2 border-primary shadow-md mb-6 relative z-10 card-3d-lift">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 17V10.5a4.5 4.5 0 0 1 9 0V17"></path>
+                    <path d="M10 17v-6.5a4.5 4.5 0 0 1 9 0V17" stroke="#b9481f"></path>
+                    <path d="M3.5 17h17"></path>
+                  </svg>
+                </div>
+
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">STAGE 03</span>
+                  <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Planned</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-text-primary mb-4" data-design-text-token="headline-md">Connected Practice</h3>
+                <ul class="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-primary/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Encrypted multi-branch sync</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-primary/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Doctor–receptionist collaboration</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 16 16" class="w-4 h-4 text-primary/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5"></circle>
+                    </svg>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Opt-in outcomes research</span>
+                  </li>
+                </ul>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. FINAL CONVERSION & CLEAN FAQ -->
+      <section id="download" class="py-16 md:py-20 bg-surface reveal-3d is-visible">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+            <!-- Left: Open Download CTA & System Specs -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              
+              <h2 class="font-headline text-headline-lg text-text-primary text-balance" data-design-text-token="headline-lg">
+                Ready for your desk.
+              </h2>
+              <p class="font-body text-body-lg text-text-secondary text-pretty" data-design-text-token="body-lg">
+                Bring patient records, prescriptions, and daily OPD into one calm, offline workspace.
+              </p>
+
+              <div class="pt-2">
+                <a href="#download" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Nuskha for Windows</span>
+                </a>
+              </div>
+
+              <p class="font-label text-label-sm text-text-secondary pt-2" data-design-text-token="label-sm">
+                Installer &amp; portable .exe </p>
+            </div>
+
+            <!-- Right: Clean Borderless 5-Question FAQ -->
+            <div class="lg:col-span-7 flex flex-col">
+              <h3 class="font-headline text-headline-md text-text-primary mb-4" data-design-text-token="headline-md">Frequently Asked Questions
+              </h3>
+
+              <div class="divide-y divide-border border-y border-border">
+                <details class="group py-5" open>
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-text-primary">
+                    <span data-design-text-token="title-md">Does Nuskha need internet?</span>
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <p class="font-body text-body-md text-text-secondary mt-3 text-pretty" data-design-text-token="body-md">
+                    No. It runs 100% locally on your Windows PC with zero Wi-Fi required.
+                  </p>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-text-primary">
+                    <span data-design-text-token="title-md">Where is patient data stored?</span>
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <p class="font-body text-body-md text-text-secondary mt-3 text-pretty" data-design-text-token="body-md">
+                    Inside a local SQL Server database (<span class="font-mono text-mono-sm">NuskhaDB</span>) on your own computer.
+                  </p>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-text-primary">
+                    <span data-design-text-token="title-md">How do I back up records?</span>
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <p class="font-body text-body-md text-text-secondary mt-3 text-pretty" data-design-text-token="body-md">
+                    Press <span class="font-mono text-mono-sm">Ctrl + Shift + B</span> anytime to export a timestamped <span class="font-mono text-mono-sm">.bak</span> file.
+                  </p>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-text-primary">
+                    <span data-design-text-token="title-md">Does it support multiple doctors?</span>
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <p class="font-body text-body-md text-text-secondary mt-3 text-pretty" data-design-text-token="body-md">
+                    Built for single-PC clinics today. Multi-branch sync is on our Stage 03 roadmap.
+                  </p>
+                </details>
+
+                <details class="group py-5">
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-text-primary">
+                    <span data-design-text-token="title-md">What does setup require?</span>
+                    <span class="material-symbols-outlined text-title-md text-brand-accent" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <p class="font-body text-body-md text-text-secondary mt-3 text-pretty" data-design-text-token="body-md">
+                    Windows 10 or 11. The installer guides you through local database and clinic setup.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 09. ARCHITECTURAL MONUMENTAL FOOTER -->
+    <footer class="bg-ink-surface text-text-on-dark pt-16 md:pt-20 pb-0 overflow-hidden border-t-4 border-brand-accent">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+
+        <!-- Top Architectural Band: Closing Statement + 3-Column Index -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-primary/50">
+
+          <!-- Left: Editorial Statement & Primary Conversion -->
+          <div class="lg:col-span-6 flex flex-col items-start">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJudXNraGEgbG9nb21hcmsgbG9nbyAoaW52ZXJ0ZWQpIj4KICA8dGl0bGU+bnVza2hhIOKAlCBMb2dvbWFyayBMb2dvIChpbnZlcnRlZCk8L3RpdGxlPgogIDxnIGlkPSJsb2dvbWFyayIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGlkPSJib3RhbmljYWwtYXJjaGVzIiBkPSJNMjk3LjI2LDI5My4zNiBDMjk2LjUyLDI4Ny43MiAyOTYuODEsMjk3LjM1IDI5Ni41NCwyOTEuOTcgQzI5Ni40OCwyOTAuNjYgMjk3LjI2LDI4OS4yMiAyOTcuNTIsMjg3Ljk0IEMyOTguNDIsMjgzLjU4IDI5OS4xOSwyNzkuMDMgMjk5LjMwLDI3NC41OCBDMjk5LjYzLDI2MS43MSAyOTcuNTEsMjQ4LjU5IDI5My4yNCwyMzYuNDQgQzI4Ni44NCwyMTguMjIgMjc1LjU2LDIwMi40NCAyNjIuODcsMTg4LjEyIEMyNTkuNjgsMTg0LjUyIDI1Ni4yNiwxODEuMTYgMjUyLjc2LDE3Ny44NiBDMjUxLjU2LDE3Ni43MyAyNDkuOTEsMTc0LjUyIDI0OC4zOSwxNzMuODkgQzI0Ny4zNSwxNzMuNDYgMjQ2LjY4LDE3NC4xMyAyNDUuNjcsMTczLjczIEMyNDMuNTMsMTcyLjkwIDIzOS45MCwxNjguNzggMjM3LjkzLDE2Ny4yMCBDMjMxLjM0LDE2MS45MCAyMjQuNDUsMTU3LjAwIDIxNy40MiwxNTIuMzIgQzIxNC40MCwxNTAuMzEgMjEwLjAzLDE0OC40OSAyMDcuNTEsMTQ1LjkxIEMyMDYuMzMsMTQ0LjcwIDIwNi40MCwxNDMuNjUgMjA0LjkzLDE0Mi41OSBDMjAwLjkzLDEzOS43MSAxOTUuOTIsMTM3LjczIDE5MS41MCwxMzUuNTggQzE3OC45OCwxMjkuNTAgMTY1LjUxLDEyNC4xOSAxNTEuNzksMTIxLjY0IEMxNTMuMDksMTI0LjkxIDE1NS4xNSwxMjguNDAgMTU2LjcwLDEzMS44MiBDMTU5LjkyLDEzOC45MiAxNjIuMjUsMTQ2LjcxIDE2My42NCwxNTQuMzggQzE2NC40NCwxNTguNzkgMTY1LjAzLDE2My4zMyAxNjUuMzYsMTY3LjgwIEMxNjUuNDgsMTY5LjQ0IDE2NC45OCwxNzIuMTggMTY1LjYxLDE3My42OCBDMTY2LjAxLDE3NC42NSAxNjYuNDYsMTczLjg0IDE2Ni44NiwxNzQuNDEgQzE2Ny4xMiwxNzQuNzkgMTY2Ljc3LDE3NS40MSAxNjcuMDUsMTc1Ljc4IEMxNTIuNzEsMTg4Ljk3IDEzOC4wMCwyMDEuNjkgMTI0LjA4LDIxNS4zNyBDMTE5LjY2LDIxOS43MiAxMTUuMjksMjI0LjE3IDExMS4wMywyMjguNjggQzEwNy44OSwyMzIuMDEgMTA1LjQwLDIzNS40OSAxMDEuMzksMjM3Ljc0IEMxMDEuMDEsMjI2LjgyIDEwMy4wNiwyMTQuMzEgMTA0LjI2LDIwMy4zMSBDMTA2LjI5LDE4NC43MiAxMDYuNzksMTY0LjE4IDEwMS4yOSwxNDYuMTggQzk1LjgwLDEyOC4yMSA4Mi41OSwxMTUuMjEgNjIuNjQsMTE5LjY3IEM1NC4yMCwxMjEuNTYgNDcuNDcsMTI2LjY4IDQwLjAwLDEzMC4xOCBDNDIuNzEsMTIyLjQ0IDQ4Ljg2LDExNS43MyA1NC45NiwxMTAuMTkgQzcyLjM0LDk0LjM5IDk1LjU1LDg3LjY5IDExOC40NCw4NS41MyBDMTM2LjQ3LDgzLjgyIDE1NC40OSw4My4yMSAxNzIuNDgsODUuODEgQzIyMi42Niw5My4wNiAyNzAuMjAsMTIwLjMxIDMwNS4wNCwxNTYuNzUgQzMxNy45NSwxNzAuMjUgMzI4LjgxLDE4NS4zOCAzMzcuODUsMjAxLjcyIEMzNDAuODMsMjA3LjExIDM0My41MywyMTIuNjkgMzQ2LjAwLDIxOC4zMyBDMzQ3LjAwLDIyMC42MiAzNDcuODcsMjI0Ljg4IDM0OS42NywyMjYuNjEgQzM0OS45NCwyMjYuODggMzUwLjcwLDIyNi42MSAzNTEuMTQsMjI2Ljk0IEMzNTEuMzYsMjI3LjExIDM1MS4wMCwyMjcuNjAgMzUxLjIyLDIyNy43NiBDMzQ4LjUxLDIzMy4yNCAzNDQuNDcsMjM4LjAzIDM0MC44MCwyNDMuMDEgQzMzNC4yNiwyNTEuODggMzI3LjI0LDI2MC4zMiAzMjAuMjEsMjY4Ljc5IEMzMTMuOTYsMjc2LjMxIDMwNS4wNiwyODcuOTggMjk3LjI2LDI5My4zNiBaIE0xMzkuMzksMjgwLjM4IEMxNDIuMTYsMjc1Ljg1IDE0NS42OCwyNzEuNzUgMTQ5LjAxLDI2Ny41OCBDMTU4LjUyLDI1NS42NCAxNjguODEsMjQ0LjQ0IDE3OS4xOCwyMzMuMjQgQzE4NC45NiwyMjcuMDAgMTkyLjM4LDIxNy4yOSAxOTkuODgsMjEzLjY2IEMxOTguNjAsMjI2Ljk3IDE5My43MywyMzkuNzkgMTk0LjQxLDI1My41MyBDMTk1LjM5LDI3My4zNSAyMDUuMTAsMjkyLjYyIDIxNy4wNiwzMDguMDcgQzIyMS4yNSwzMTMuNDcgMjI1LjY3LDMxOS41NSAyMzEuMjUsMzIzLjI0IEMyNDEuMzcsMzAyLjE3IDI0Ny41MSwyNzkuMjEgMjQ4LjU4LDI1NS44MiBDMjQ4LjkwLDI0OC44NCAyNDguODUsMjQxLjYyIDI0OC4yNiwyMzQuNjUgQzI0Ny44NSwyMjkuOTEgMjQ2LjkwLDIyNS4xNSAyNDcuMjAsMjIwLjQ4IEMyNTguODMsMjQxLjg0IDI2MS40NCwyNzguMzkgMjU3LjczLDMwMi4yMSBDMjU1LjkzLDMxMy44MSAyNTEuODYsMzI1LjA4IDI0OS4zNywzMzYuMzEgQzI0OS41OSwzMzYuNjMgMjUwLjM5LDMzNi4wNCAyNTAuNTMsMzM2LjQwIEMyNTAuODksMzM3LjMzIDI0OS45OCwzMzguMzEgMjUwLjM3LDMzOS4zMyBDMjUwLjY5LDM0MC4xNyAyNTEuNjQsMzQwLjQwIDI1Mi4xMywzNDEuMDUgQzI1OS4wOSwzNDYuNzggMjY2LjI3LDM1Mi4yNiAyNzMuNjYsMzU3LjQyIEMyNzYuODAsMzU5LjYyIDI4NS43NCwzNjQuMzEgMjg3Ljc3LDM2Ni42OSBDMjg4LjY2LDM2Ny43NCAyODguNDYsMzY4LjU0IDI4OS42NCwzNjkuNTEgQzI5NC4wMSwzNzMuMDggMzAzLjEyLDM3Ni43NyAzMDguNDQsMzc5LjEyIEMzMjUuNjMsMzg2LjczIDM0NC4xMSwzOTIuMjkgMzYzLjAyLDM5Mi41MSBDMzcxLjY0LDM5Mi42MiAzODAuNzQsMzkyLjk3IDM4OC45OCwzOTAuNTMgQzM4My4zNywzODguNjAgMzc2LjkzLDM4Ny4yNiAzNzEuMjYsMzg0LjYzIEMzNjAuNDUsMzc5LjYxIDM1MS4xNSwzNzEuOTQgMzQzLjgxLDM2Mi42MSBDMzM5LjgzLDM1Ny41NSAzMzYuMjksMzUyLjAxIDMzMy40NywzNDYuMjIgQzMzMi4xNiwzNDMuNTMgMzMwLjk1LDMzOC4zNiAzMjkuMTksMzM2LjI3IEMzMjguOTcsMzM2LjAwIDMyNy44MywzMzUuNTggMzI3LjY0LDMzNS40NCBDMzMxLjM0LDMzMC4wOCAzMzcuMTcsMzI1Ljg3IDM0MS45OCwzMjEuMzAgQzM1MS4xNywzMTIuNTYgMzYwLjMwLDMwMy42MiAzNjguNzcsMjk0LjE4IEMzNzMuMTEsMjg5LjM0IDM3Ny41NywyODQuNjQgMzgxLjc4LDI3OS42OCBDMzg0LjUxLDI3Ni40NyAzODYuODMsMjczLjA2IDM5MC41NiwyNzEuMzQgQzM5MC4yMSwyNzYuMzUgMzg5LjIzLDI4MS4zNSAzODguNjgsMjg2LjM4IEMzODcuNjUsMjk1LjgxIDM4OC4wNywzMDUuNzUgMzkwLjEyLDMxNS4wMCBDMzk2LjA4LDM0MS45MyA0MjIuMTksMzY4LjY1IDQ1MS41OCwzNTYuNTQgQzQ1OS40MSwzNTMuMzIgNDY1LjE2LDM0Ny45MyA0NzEuNTcsMzQyLjY3IEM0NzEuNTYsMzQyLjg3IDQ3Mi4wMSwzNDIuODkgNDcyLjAwLDM0My4wOSBDNDcxLjg5LDM0Ni4yNyA0NzAuMzEsMzQ5LjgwIDQ2OS4yNSwzNTIuNzYgQzQ2NS45MywzNjIuMDcgNDYwLjk2LDM3MC42NiA0NTQuNzYsMzc4LjM2IEM0MzEuNzksNDA2Ljg4IDM5NS42MCw0MjIuMzUgMzU5Ljg4LDQyNi40NyBDMzMwLjY0LDQyOS44NSAzMDEuMDEsNDI1LjUzIDI3My43Nyw0MTQuMzMgQzI2Ni4yNCw0MTEuMjQgMjU4LjgwLDQwNy44NSAyNTEuNTksNDA0LjA3IEMyNDguMTgsNDAyLjI4IDI0NC44OCwzOTkuNjUgMjQxLjMyLDM5OC4yMCBDMjM5Ljg1LDM5Ny42MCAyMzkuMDMsMzk4LjE0IDIzNy42MiwzOTcuODAgQzIzNS4xOCwzOTcuMTkgMjMwLjcwLDM5My4zNyAyMjguNDksMzkxLjg1IEMyMjAuMzcsMzg2LjI1IDIxMi41NywzODAuMjEgMjA1LjEwLDM3My43NiBDMjAzLjg5LDM3Mi43MSAyMDEuNTAsMzcxLjE5IDIwMC44MSwzNjkuNzMgQzIwMC4zNiwzNjguNzggMjAxLjEyLDM2OC4zMiAyMDAuNTcsMzY3LjMyIEMxOTkuNjksMzY1LjcyIDE5MS41NywzNTguNzYgMTg5LjYxLDM1Ni43NCBDMTgyLjM0LDM0OS4yMyAxNzUuNjMsMzQxLjI1IDE2OS4zMiwzMzIuOTIgQzE2MS4zNSwzMjIuMzggMTU0LjY5LDMxMC45MyAxNDguODUsMjk5LjEwIEMxNDYuOTksMjk1LjM0IDE0NS4zNCwyOTEuNDQgMTQzLjc0LDI4Ny41NyBDMTQzLjEzLDI4Ni4xMiAxNDIuNjEsMjgzLjI1IDE0MS40MywyODIuMTggQzE0MC42NCwyODEuNDcgMTQwLjAwLDI4Mi4zMCAxMzkuNTIsMjgxLjg2IEMxMzkuMjQsMjgxLjYxIDEzOS41MiwyODAuNTggMTM5LjM5LDI4MC4zOCBaIiBmaWxsPSIjRjVFRkUwIi8+CiAgICA8cGF0aCBpZD0ic2FmZnJvbi1yaWJib25zIiBkPSJNMjg3LjkzLDM2OC4wMiBDMjc3Ljk0LDM2My43MiAyNjguNTYsMzU2LjAyIDI1OS45MCwzNDkuMzggQzI1NS43MiwzNDYuMTcgMjUxLjAxLDM0My4xMCAyNDguMDgsMzM4LjkyIEMyNTEuMzIsMzM0Ljc1IDI1Ni4yOCwzMzEuMzIgMjYwLjM0LDMyNy42MiBDMjY4LjI3LDMyMC4zOSAyNzYuMDQsMzEyLjk4IDI4My42OCwzMDUuNDUgQzMwMy41NywyODUuODcgMzIyLjMzLDI2NC45OCAzMzguODcsMjQyLjQ4IEMzNDkuNTAsMjI4LjAyIDM2MC4yNSwyMTMuMzAgMzY3LjcxLDE5Ni44NyBDMzc2LjE5LDE3OC4xOCAzODEuMTcsMTU0LjQwIDM2My4xOSwxMzkuMTcgQzM2MC4zNywxMzYuNzggMzU3LjIyLDEzNC45NiAzNTMuODMsMTMzLjUzIEMzNDkuMzksMTMxLjY4IDM0NC43NCwxMzAuNTQgMzM5Ljk2LDEzMC4wNyBDMzI0LjEzLDEyOC41MCAzMDguODQsMTM2LjMxIDI5NC42OSwxNDIuMTcgQzI4Ni45MywxMzUuNTcgMjc5LjE1LDEyOS4xNSAyNzAuODksMTIzLjE3IEMyNjUuNjcsMTE5LjM5IDI1OS45NSwxMTYuMjAgMjU0LjYyLDExMi42MyBDMjYzLjMyLDEwNS4yMyAyNzUuNDAsOTkuOTUgMjg1LjgzLDk1LjAxIEMzMjYuMDEsNzUuOTggMzgyLjE1LDY0LjY0IDQxNy4xMywxMDAuMjUgQzQyMS44NSwxMDUuMDYgNDI2LjA5LDExMC40NiA0MjkuMzIsMTE2LjQwIEM0MzMuNjgsMTI0LjQxIDQzNi41NywxMzIuODIgNDM4LjQzLDE0MS43MSBDNDQwLjY2LDE1Mi4zNSA0NDAuNjksMTYzLjc3IDQzOS4xMCwxNzQuNTIgQzQzNC43MiwyMDQuMTEgNDIwLjY1LDIzMC42NCA0MDMuNjMsMjU0Ljg0IEMzODMuMDQsMjg0LjEwIDM1Ni42OCwzMTEuNTEgMzI5LjczLDMzNS4wMSBDMzE2LjMzLDM0Ni42OSAzMDEuOTMsMzU3LjEyIDI4Ny45MywzNjguMDIgWiBNMjA2Ljg0LDE0NC4yMCBDMjEyLjE2LDE0Ni40MCAyMTcuMDIsMTUwLjA2IDIyMS44OCwxNTMuMzEgQzIzMC41NSwxNTkuMTIgMjQwLjA2LDE2NS4zOSAyNDcuMDQsMTczLjExIEMyNDEuMzMsMTc4LjY0IDIzNC41MCwxODMuNTEgMjI4LjM1LDE4OC43MyBDMjIwLjM4LDE5NS40OCAyMTIuNzQsMjAyLjY0IDIwNC45NywyMDkuNjEgQzE4OC42NywyMjQuMjMgMTczLjE2LDI0MS41NCAxNTkuMTAsMjU4LjMxIEMxNDUuNTYsMjc0LjQ1IDEzMi4wOSwyOTEuMDEgMTIyLjYyLDMwOS45NyBDMTE4LjY1LDMxNy45MiAxMTQuODgsMzI2LjQ0IDExMy45MywzMzUuMzggQzExMi4xMCwzNTIuNzQgMTIwLjgwLDM2OS40OSAxMzYuNTAsMzc3LjIyIEMxNDEuMDgsMzc5LjQ4IDE0Ni4wMywzODAuNTMgMTUxLjA2LDM4MS4xOCBDMTYzLjUzLDM4Mi44MCAxNzYuNjYsMzc5LjE2IDE4OC4xNSwzNzQuNjIgQzE5Mi44MCwzNzIuNzggMTk3LjM2LDM3MC4zNyAyMDEuOTUsMzY4Ljc1IEMyMDguMDcsMzczLjczIDIxMy45NSwzNzkuMDIgMjIwLjE5LDM4My44NSBDMjI0LjYzLDM4Ny4yOCAyMjkuMzMsMzkwLjQ5IDIzNC4wMCwzOTMuNTkgQzIzNS41OCwzOTQuNjQgMjM3LjUyLDM5NS40NyAyMzguODIsMzk2Ljg3IEMyMzguOTgsMzk3LjA0IDIzOC43MiwzOTcuMzkgMjM4Ljg4LDM5Ny41NSBDMTkyLjQyLDQyNi4yMyAxMjcuNDYsNDQ2LjAxIDgwLjE2LDQwNy42OSBDNzMuMDksNDAxLjk3IDY3LjI0LDM5NS4xMyA2Mi40NCwzODcuNDAgQzU3LjEyLDM3OC44NCA1My41OCwzNjkuMDkgNTEuNzMsMzU5LjIwIEM0OS40OSwzNDcuMjMgNDkuNzEsMzM0Ljk3IDUyLjEzLDMyMy4wNCBDNTkuMTcsMjg4LjM0IDgxLjUyLDI1OC40NSAxMDQuOTAsMjMyLjkxIEMxMjguOTksMjA2LjU5IDE1NS40NSwxODEuNjQgMTg0LjE3LDE2MC40MSBDMTkxLjYzLDE1NC44OCAxOTguOTYsMTQ5LjEyIDIwNi44NCwxNDQuMjAgWiIgZmlsbD0iI0U4ODIzRSIvPgogICAgPHBhdGggaWQ9InJpYmJvbi1mb2xkLXNoYWRvd3MiIGQ9Ik0zNzcuNzYsMTYyLjM5IEMzNzcuNjIsMTYyLjE2IDM3Ny4xMywxNjIuMzQgMzc3LjAwLDE2Mi4xMSBDMzc2LjA1LDE2MC41MCAzNzUuOTUsMTU4LjMyIDM3NS4yMiwxNTYuNTkgQzM3My45NCwxNTMuNTggMzcyLjI0LDE1MC40MyAzNzAuNzMsMTQ3LjUxIEMzNjkuNTIsMTQ1LjE5IDM2Ny4zNywxNDMuNzYgMzY2LjAzLDE0MS41OSBDMzY0Ljc2LDEzOS41MyAzNjQuNDUsMTM2Ljg1IDM2My40MCwxMzQuNzEgQzM2MC4xMiwxMzMuODQgMzU5LjEwLDEzNC43NCAzNTYuMTksMTM0LjI4IEMzNTAuNzksMTMzLjQxIDM0Ni41MywxMzAuMDUgMzQyLjg0LDEyNi44NiBDMzMzLjE2LDEzMC44NyAzMjIuNDYsMTMwLjc0IDMxMi40NywxMzMuODMgQzMwNi40OSwxMzUuNjcgMzAxLjcwLDEzOS43NSAyOTUuNDksMTQxLjA1IEMyOTIuOTIsMTM2Ljc2IDI5Ni40NiwxNDQuNDkgMjk0LjM1LDEzOS45NyBDMjkzLjU0LDEzOC4yNCAyOTQuMzAsMTM2LjA4IDI5Mi40OCwxMzQuODMgQzI5MC40MCwxMzMuNDEgMjg3LjY0LDEzNS4wOSAyODUuMzIsMTMzLjg4IEMyODIuODgsMTMyLjYyIDI4Mi4xNSwxMzAuMTAgMjgwLjIzLDEyOC4zOSBDMjc4Ljc2LDEyNy4wOSAyNzYuNzAsMTI2LjcxIDI3NS4xNywxMjUuNDQgQzI3My40MSwxMjMuOTggMjcyLjUxLDEyMS44NCAyNzAuOTUsMTIwLjIwIEMyNjYuNjAsMTE1LjYxIDI2My4yNSwxMTUuMzEgMjYzLjM0LDEwNy45NSBDMjY4LjA0LDEwNS42NiAyNjkuNDcsMTA3LjkzIDI3NC4yNSwxMDcuOTYgQzI3NS44NCwxMDUuNDkgMjc2LjI4LDEwMi4wNyAyNzguMzUsOTkuOTMgQzI4Mi41Niw5NS41OCAyOTEuODcsOTMuMjYgMjk3LjQxLDkxLjEyIEMyOTkuNzgsOTAuMjAgMzAxLjY5LDg4LjM2IDMwNC4xNCw4Ny42MyBDMzA3LjE2LDg2LjcyIDMxMC4zMSw4Ny43NSAzMTMuMzgsODcuMjQgQzMxNS42Miw4Ni44NyAzMTcuNjIsODUuODQgMzE5LjkxLDg1LjYwIEMzMzEuNzYsODQuMzYgMzQ2LjM3LDg5LjE3IDM1NS45MSw5Ni4wNiBDMzc0LjYyLDEwOS41OCAzODQuMTMsMTQwLjQ0IDM3Ny43NiwxNjIuMzkgWiBNMTExLjE0LDM0NC43OCBDMTE1LjcxLDM0OS44MSAxMTcuNjMsMzYxLjUwIDEyMi42OCwzNjcuNzAgQzEyMy44OSwzNjkuMTkgMTI1Ljc5LDM3MC4xOCAxMjcuMjgsMzcxLjM3IEMxMzYuMzgsMzc4LjYxIDE0MC43NywzNzkuMzQgMTUxLjg2LDM4MS40NSBDMTU0LjMyLDM4MS45MiAxNTYuNjUsMzgzLjM3IDE1OS4yMCwzODMuMjMgQzE2Mi41OSwzODMuMDQgMTY2LjQxLDM4MS4xMCAxNjkuNzgsMzgwLjMyIEMxNzYuMTMsMzc4Ljg1IDE4Mi40OSwzNzcuOTAgMTg4LjkxLDM3Ny4zMiBDMTkzLjEyLDM3NC4wMSAxOTYuMzMsMzcwLjk2IDIwMS43NCwzNzAuMDkgQzIwMi4xNiwzNzAuODAgMjAyLjg3LDM3MC45OSAyMDMuMjAsMzcxLjkzIEMyMDMuNTEsMzcyLjc4IDIwMi44MSwzNzQuMTYgMjAzLjQ1LDM3NC44OSBDMjAzLjU2LDM3NS4wMiAyMDkuODcsMzc2LjAyIDIxMS43NCwzNzcuNDMgQzIxMy44NCwzNzkuMDEgMjE0LjYzLDM4MS41NCAyMTYuNTksMzgzLjE2IEMyMTcuODMsMzg0LjIwIDIxOS42MCwzODQuNzkgMjIwLjk4LDM4NS42NiBDMjI1LjA1LDM4OC4yMiAyMjguOTIsMzkxLjA5IDIzMi40OCwzOTQuMjkgQzIzMi4zNywzOTQuNTIgMjMyLjgxLDM5NC44MCAyMzIuNzAsMzk1LjA0IEMyMzIuMTIsMzk2LjI0IDIzMC45MSwzOTYuOTEgMjMwLjMyLDM5OC4xMSBDMjI5LjYzLDM5OS41MSAyMjkuMjAsNDAxLjI1IDIyOC41Niw0MDIuNjUgQzIyNC41MSw0MDQuNTUgMjIwLjI2LDQwOC40NSAyMTUuODgsNDA5LjI4IEMyMTMuMjQsNDA5Ljc4IDIxMC4yMCw0MDguOTAgMjA3LjUyLDQwOC44NyBDMjA2LjI2LDQxMC42OSAyMDUuMzksNDEzLjQ2IDIwMy42Myw0MTQuOTggQzE5OC43NSw0MTkuMjAgMTkxLjYxLDQxOC43MCAxODYuMTMsNDIwLjc3IEMxODQuNTYsNDIxLjM2IDE4My4yNyw0MjIuNTYgMTgxLjcxLDQyMy4yMSBDMTc3Ljg5LDQyNC43OSAxNzIuNTgsNDI1Ljg5IDE2OC40NSw0MjUuOTAgQzE2Mi4yNyw0MjUuOTIgMTU2LjA5LDQyMy43NiAxNTAuMzMsNDIxLjgyIEMxMjYuMzAsNDEzLjc2IDExNC4zNywzOTkuNDMgMTA5Ljg0LDM3NC41NyBDMTA4LjE4LDM2NS40MyAxMDYuNjksMzUzLjIxIDExMS4xNCwzNDQuNzggWiIgZmlsbD0iI0Q2NzMzMiIvPgogIDwvZz4KPC9zdmc+" alt="Nuskha logomark" class="w-10 h-10 object-contain mb-5" data-stitch-original-src="43b4e79164992ae6===../../uploads/nuskha-logomark-inverted-fb464f.svg">
+            <h2 class="font-headline text-headline-lg text-text-on-dark mb-3 text-balance" data-design-text-token="headline-lg">
+              Built for the clinic desk.
+            </h2>
+            <p class="font-body text-body-md text-text-on-dark-muted max-w-md mb-7 text-pretty" data-design-text-token="body-md">
+              Offline-first homoeopathic OPD, longitudinal patient archive, and local SQL backups—zero cloud dependency.
+            </p>
+            <div class="flex flex-wrap items-center gap-5">
+              <a href="#download" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-brand-accent text-on-brand-accent hover:bg-brand-accent-hover font-label text-label-lg transition-colors duration-state-change ease-state-change shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-on-dark" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Download for Windows</span>
+              </a>
+              <a href="#roadmap" class="inline-flex items-center gap-1.5 font-label text-label-lg text-surface-tint-terracotta hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                <span>For Partners &amp; Investors</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 3-Column Navigation Index -->
+          <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 lg:pt-2">
+            <div class="flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-surface-tint-terracotta uppercase tracking-wide" data-design-text-token="mono-sm">Workspace</span>
+              <nav aria-label="Workspace links" class="flex flex-col gap-2.5">
+                <a href="#product" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">OPD Workspace</a>
+                <a href="#product" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Patient Archive</a>
+                <a href="#product" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Practice Analytics</a>
+                <a href="#features" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Keyboard Shortcuts</a>
+              </nav>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-surface-tint-terracotta uppercase tracking-wide" data-design-text-token="mono-sm">Platform</span>
+              <nav aria-label="Platform links" class="flex flex-col gap-2.5">
+                <a href="#architecture" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Local SQL DB</a>
+                <a href="#architecture" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Offline Backups</a>
+                <a href="#roadmap" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Product Roadmap</a>
+                <a href="#download" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Windows Installer</a>
+              </nav>
+            </div>
+
+            <div class="flex flex-col gap-3 col-span-2 sm:col-span-1">
+              <span class="font-mono text-mono-sm text-surface-tint-terracotta uppercase tracking-wide" data-design-text-token="mono-sm">Clinic</span>
+              <nav aria-label="Clinic links" class="flex flex-col gap-2.5">
+                <a href="#download" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Setup &amp; FAQ</a>
+                <a href="#features" class="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Shortcut Reference</a>
+                
+              </nav>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Middle System & Practice Strip -->
+        <div class="py-5 flex flex-wrap items-center justify-between gap-4 border-b border-primary/40">
+          <p class="font-label text-label-sm text-text-on-dark-muted" data-design-text-token="label-sm">
+            Nuskha Homoeopathic Clinic · Built for independent practice.
+          </p>
+          
+        </div>
+
+        <!-- Bottom Monumental Brand Signature -->
+        <div class="pt-6 md:pt-8 select-none pointer-events-none flex justify-center" aria-hidden="true">
+          <svg viewBox="0 0 1200 195" class="w-full h-auto block" preserveAspectRatio="xMidYMax meet">
+            <text x="600" y="174" text-anchor="middle" font-family="&#39;Plus Jakarta Sans&#39;, sans-serif" font-weight="700" font-size="225" letter-spacing="-8" fill="#0a3b34">nuskha<tspan fill="#b9481f">.</tspan></text>
+          </svg>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Hero 3D Interactive Pointer Tilt
+      var heroSection = document.getElementById('hero');
+      var heroCard = document.getElementById('hero-3d-stage');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (heroSection && heroCard && !prefersReduced) {
+        heroSection.addEventListener('mousemove', function (e) {
+          var rect = heroSection.getBoundingClientRect();
+          var xNorm = (e.clientX - rect.left) / rect.width - 0.5;
+          var yNorm = (e.clientY - rect.top) / rect.height - 0.5;
+          var rotY = (-6 + xNorm * 10).toFixed(2);
+          var rotX = (4 - yNorm * 8).toFixed(2);
+          heroCard.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)';
+        });
+        heroSection.addEventListener('mouseleave', function () {
+          heroCard.style.transform = 'rotateY(-6deg) rotateX(4deg)';
+        });
+      }
+
+      // 2. Scroll-triggered 3D Section Reveal
+      var revealEls = document.querySelectorAll('.reveal-3d');
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function (el) { obs.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 3. Scroll-Driven Sticky 3D Showroom
+      var scrollChapters = document.querySelectorAll('[data-scroll-step]');
+      var scrollPanels = document.querySelectorAll('[data-scroll-panel]');
+      var activeScrollKey = 'opd';
+
+      function activateScrollStep(targetKey) {
+        if (!targetKey || targetKey === activeScrollKey) return;
+        activeScrollKey = targetKey;
+
+        scrollChapters.forEach(function (chap) {
+          var isMatch = chap.getAttribute('data-scroll-step') === targetKey;
+          if (isMatch) {
+            chap.classList.remove('border-border');
+            chap.classList.add('border-brand-accent');
+          } else {
+            chap.classList.remove('border-brand-accent');
+            chap.classList.add('border-border');
+          }
+        });
+
+        scrollPanels.forEach(function (panel) {
+          var isMatch = panel.getAttribute('data-scroll-panel') === targetKey;
+          if (isMatch) {
+            panel.removeAttribute('hidden');
+            panel.classList.remove('panel-enter-3d');
+            void panel.offsetWidth;
+            panel.classList.add('panel-enter-3d');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && scrollChapters.length) {
+        var stepObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activateScrollStep(entry.target.getAttribute('data-scroll-step'));
+            }
+          });
+        }, { rootMargin: '-30% 0px -45% 0px', threshold: 0.05 });
+
+        scrollChapters.forEach(function (chap) {
+          stepObserver.observe(chap);
+          chap.addEventListener('click', function () {
+            activateScrollStep(chap.getAttribute('data-scroll-step'));
+          });
+        });
+      }
+
+      // 4. Interactive 3D Keycap Deck & Physical Keyboard Listener
+      var shortcutButtons = document.querySelectorAll('[data-shortcut-step]');
+      var simPatient = document.getElementById('sim-patient-name');
+      var simStatus = document.getElementById('sim-status-pill');
+      var simRxList = document.getElementById('sim-rx-list');
+      var simFeedback = document.getElementById('sim-feedback');
+      var rxBaseHTML = simRxList ? simRxList.innerHTML : '';
+
+      var shortcutStates = {
+        save: {
+          patient: 'Saeedullah Khan · Visit 6',
+          status: 'Saved · Next ready',
+          feedback: '<strong class="text-text-on-dark">Ctrl + Enter</strong> saves Visit 6 and immediately focuses the search bar for your next patient.',
+          extraRx: false
+        },
+        repeat: {
+          patient: 'Saeedullah Khan · Visit 6',
+          status: 'Previous Rx repeated',
+          feedback: '<strong class="text-text-on-dark">Alt + R</strong> copies Bryonia Alba 200C and Nux Vomica 30C from the previous visit in one keystroke.',
+          extraRx: false
+        },
+        add: {
+          patient: 'Saeedullah Khan · Visit 6',
+          status: 'Remedy row added',
+          feedback: '<strong class="text-text-on-dark">Alt + A</strong> appends a new remedy row ready for potency and dosage entry.',
+          extraRx: true
+        },
+        esc: {
+          patient: 'Saeedullah Khan · Visit 6',
+          status: 'Overlay dismissed',
+          feedback: '<strong class="text-text-on-dark">Esc</strong> closes any open registration modal or shortcut drawer without losing OPD context.',
+          extraRx: false
+        },
+        help: {
+          patient: 'Saeedullah Khan · Visit 6',
+          status: 'Shortcut sheet open',
+          feedback: '<strong class="text-text-on-dark">?</strong> opens the quick-reference keyboard shortcut overlay anytime during consultation.',
+          extraRx: false
+        }
+      };
+
+      function triggerShortcut(key) {
+        var state = shortcutStates[key];
+        if (!state) return;
+
+        shortcutButtons.forEach(function (b) {
+          var isMatch = b.getAttribute('data-shortcut-step') === key;
+          var kbd = b.querySelector('kbd');
+          var lbl = b.querySelector('span');
+          if (isMatch) {
+            if (kbd) {
+              kbd.classList.remove('bg-surface', 'text-text-primary', 'keycap-3d');
+              kbd.classList.add('bg-brand-accent', 'text-on-brand-accent', 'keycap-3d-accent');
+            }
+            if (lbl) {
+              lbl.classList.remove('text-text-on-dark-muted');
+              lbl.classList.add('text-text-on-dark');
+            }
+          } else {
+            if (kbd) {
+              kbd.classList.remove('bg-brand-accent', 'text-on-brand-accent', 'keycap-3d-accent');
+              kbd.classList.add('bg-surface', 'text-text-primary', 'keycap-3d');
+            }
+            if (lbl) {
+              lbl.classList.remove('text-text-on-dark');
+              lbl.classList.add('text-text-on-dark-muted');
+            }
+          }
+        });
+
+        if (simPatient) simPatient.textContent = state.patient;
+        if (simStatus) simStatus.textContent = state.status;
+        if (simRxList) {
+          if (state.extraRx) {
+            simRxList.innerHTML = rxBaseHTML +
+              '<div class="flex items-center justify-between gap-3 py-3">' +
+                '<div class="flex items-center gap-3">' +
+                  '<span class="font-label text-label-lg text-text-primary">Arnica Montana</span>' +
+                  '<span class="font-mono text-mono-sm text-brand-accent">30C</span>' +
+                '</div>' +
+                '<span class="font-label text-label-sm text-text-secondary">4 pills · Twice daily</span>' +
+              '</div>';
+          } else {
+            simRxList.innerHTML = rxBaseHTML;
+          }
+        }
+        if (simFeedback) {
+          simFeedback.innerHTML =
+            '<span class="material-symbols-outlined text-title-md text-surface-tint-terracotta shrink-0 mt-0.5" aria-hidden="true">keyboard_return</span>' +
+            '<p class="font-body text-body-md text-text-on-dark-muted">' + state.feedback + '</p>';
+        }
+      }
+
+      shortcutButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          triggerShortcut(btn.getAttribute('data-shortcut-step'));
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey && e.key === 'Enter') { triggerShortcut('save'); }
+        else if (e.altKey && (e.key === 'r' || e.key === 'R')) { triggerShortcut('repeat'); }
+        else if (e.altKey && (e.key === 'a' || e.key === 'A')) { triggerShortcut('add'); }
+        else if (e.ctrlKey && e.shiftKey && (e.key === 'b' || e.key === 'B')) { e.preventDefault(); runLocalBackup(); }
+        else if (e.key === 'Escape') { triggerShortcut('esc'); }
+        else if (e.key === '?') { triggerShortcut('help'); }
+      });
+
+      // 5. Local-First Architecture Stage & Backup Simulation
+      var archLayers = document.querySelectorAll('.arch-layer-btn');
+      var archStageTitle = document.getElementById('arch-stage-title');
+      var archStageBadge = document.getElementById('arch-stage-badge');
+      var archStageDesc = document.getElementById('arch-stage-desc');
+      var archStageTarget = document.getElementById('arch-stage-target');
+      var archFlowBar = document.getElementById('arch-flow-bar');
+      var archBackupBtn = document.getElementById('arch-backup-trigger');
+      var archBackupHint = document.getElementById('arch-backup-hint');
+
+      var archStates = {
+        offline: {
+          title: 'Zero-Wi-Fi OPD',
+          badge: '0 ms latency',
+          target: 'OPD',
+          desc: 'Search patients, repeat remedies, and record fees with zero internet.'
+        },
+        sql: {
+          title: 'Local SQL Vault',
+          badge: '127.0.0.1',
+          target: '.mdf',
+          desc: 'Encrypted local database running directly on your clinic workstation.'
+        },
+        backup: {
+          title: 'Local Snapshot',
+          badge: 'Ready',
+          target: '.bak',
+          desc: 'One-click local .bak export to your clinic drive or USB.'
+        }
+      };
+
+      archLayers.forEach(function (layer) {
+        function activateLayer() {
+          var key = layer.getAttribute('data-arch-layer');
+          var st = archStates[key];
+          if (!st) return;
+          if (archStageTitle) archStageTitle.textContent = st.title;
+          if (archStageBadge) archStageBadge.textContent = st.badge;
+          if (archStageTarget) archStageTarget.textContent = st.target;
+          if (archStageDesc) archStageDesc.textContent = st.desc;
+        }
+        layer.addEventListener('click', activateLayer);
+        layer.addEventListener('mouseenter', activateLayer);
+      });
+
+      function runLocalBackup() {
+        if (archStageTitle) archStageTitle.textContent = 'Snapshot Saved';
+        if (archStageBadge) archStageBadge.textContent = '42 MB · Done';
+        if (archStageTarget) archStageTarget.textContent = 'Backup.bak';
+        if (archStageDesc) archStageDesc.textContent = 'Nuskha_2026.bak written to your local drive with zero cloud upload.';
+        if (archFlowBar) {
+          archFlowBar.classList.remove('bg-primary');
+          archFlowBar.classList.add('bg-brand-accent');
+        }
+        if (archBackupHint) archBackupHint.textContent = 'Saved locally just now';
+      }
+
+      if (archBackupBtn) {
+        archBackupBtn.addEventListener('click', runLocalBackup);
+      }
+    })();
+  </script>
+
+
+</body></html>
