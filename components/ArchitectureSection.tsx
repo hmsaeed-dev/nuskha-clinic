@@ -110,7 +110,7 @@ export function ArchitectureSection({
 										}`}
 									>
 										<span
-											className={`w-10 h-10 rounded-lg ${layer.iconBg} flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105`}
+											className={`w-10 h-10 rounded-lg ${layer.iconBg} flex items-center justify-center shrink-0`}
 										>
 											{layer.icon === "wifi" && (
 												<WifiOff
@@ -133,11 +133,11 @@ export function ArchitectureSection({
 										</span>
 										<div className="flex-1 min-w-0">
 											<h3
-												className={`font-title text-title-md text-text-primary mb-0.5 transition-colors ${layer.hoverText}`}
+												className={`font-title text-title-md text-text-primary mb-0.5 transition-colors`}
 											>
 												{layer.title}
 											</h3>
-											<p className="font-body text-body-md text-text-secondary">
+											<p className="font-body text-body-md">
 												{layer.description}
 											</p>
 										</div>
@@ -181,7 +181,7 @@ export function ArchitectureSection({
 							</div>
 
 							{/* Floating Bottom-Right Local Data-Flow Bar (3D Layer) */}
-							<div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 sm:w-[360px] rounded-xl bg-surface p-4 shadow-xl border border-border z-layer-mid">
+							<div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-6 sm:w-90 rounded-xl bg-surface p-4 shadow-xl border border-border z-layer-mid">
 								<div className="flex items-center justify-between gap-2 mb-2.5">
 									<div className="flex items-center gap-2">
 										<span
