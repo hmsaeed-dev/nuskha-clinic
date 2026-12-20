@@ -2,6 +2,15 @@
   "name": "nuskha.com",
   "version": "0.1.0",
   "private": true,
+  "author": "Hafiz Muhammad Saeed (https://hmsaeed.com)",
+  "homepage": "https://nuskha.hmsaeed.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmsaeed-dev/nuskha-clinic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hmsaeed-dev/nuskha-clinic/issues"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

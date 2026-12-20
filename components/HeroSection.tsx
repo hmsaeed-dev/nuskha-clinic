@@ -7,7 +7,6 @@ import {
 	Database,
 	Download,
 	Keyboard,
-	Maximize2,
 	WifiOff,
 } from "lucide-react";
 import { SHOWROOM_IMAGES } from "@/lib/showroom-data";

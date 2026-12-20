@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Github, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { GITHUB_URL } from "@/lib/site";
 
 interface HeaderProps {
 	onDownloadClick: () => void;
@@ -59,6 +60,17 @@ export function Header({ onDownloadClick }: HeaderProps) {
 				</nav>
 
 				<div className="flex items-center gap-2 sm:gap-3 shrink-0">
+					<a
+						href={GITHUB_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="View Nuskha source code on GitHub"
+						title="View source on GitHub"
+						className="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-text-secondary hover:text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors"
+					>
+						<Github className="w-5 h-5" aria-hidden="true" />
+					</a>
+
 					<button
 						type="button"
 						onClick={onDownloadClick}
@@ -111,6 +123,16 @@ export function Header({ onDownloadClick }: HeaderProps) {
 								{link.label}
 							</a>
 						))}
+						<a
+							href={GITHUB_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={() => setMobileOpen(false)}
+							className="py-2.5 px-3 rounded-lg font-label text-label-lg text-text-secondary hover:text-brand-accent hover:bg-bg-app transition-colors inline-flex items-center gap-2"
+						>
+							<Github className="w-4.5 h-4.5" aria-hidden="true" />
+							View source on GitHub
+						</a>
 					</motion.nav>
 				)}
 			</AnimatePresence>

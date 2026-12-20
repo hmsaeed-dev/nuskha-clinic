@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Be_Vietnam_Pro, Source_Code_Pro } from 'next/font/google';
+import {
+  AUTHOR,
+  GITHUB_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/lib/site';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,11 +31,22 @@ const sourceCodePro = Source_Code_Pro({
   display: 'swap',
 });
 
-const SITE_URL = 'https://nuskha.hmsaeed.com';
-const SITE_NAME = 'Nuskha';
-const SITE_TITLE = 'Nuskha — Offline Homeopathic Clinic Software for Windows';
-const SITE_DESCRIPTION =
-  'Nuskha is a keyboard-driven homoeopathic OPD workspace for Windows. Instant patient recall, local SQL records, and zero internet required.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  applicationCategory: 'MedicalApplication',
+  operatingSystem: 'Windows',
+  url: SITE_URL,
+  sameAs: [GITHUB_URL, AUTHOR.github],
+  author: {
+    '@type': 'Person',
+    name: AUTHOR.name,
+    url: AUTHOR.url,
+    sameAs: [AUTHOR.github],
+  },
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -46,9 +65,9 @@ export const metadata: Metadata = {
     'patient records software',
     'Nuskha',
   ],
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  publisher: AUTHOR.name,
   alternates: {
     canonical: '/',
   },
@@ -82,7 +101,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     shortcut: ['/icon.svg'],
-    apple: [{ url: '/apple-icon.svg', type: 'image/svg+xml' }],
+    // Apple touch icons must be PNG/JPG — SVG is not supported by iOS.
+    apple: [{ url: '/apple-icon.png', type: 'image/png' }],
   },
   category: 'medical software',
 };
@@ -102,6 +122,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className="bg-bg-app text-text-primary font-body antialiased overflow-x-clip"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {children}
       </body>
     </html>

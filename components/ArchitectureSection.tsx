@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { CloudOff, DatabaseBackup, Lock, Save, WifiOff } from "lucide-react";
+import { CloudOff, DatabaseBackup, Lock, WifiOff } from "lucide-react";
 import {
 	ARCH_STATES,
 	SHOWROOM_IMAGES,
@@ -12,7 +12,6 @@ import { ShowroomImage } from "./ShowroomImage";
 interface ArchitectureSectionProps {
 	activeState: ArchLayerId | "backupDone";
 	onSelectLayer: (layer: ArchLayerId) => void;
-	onRunBackup: () => void;
 }
 
 const LAYERS: {
@@ -61,7 +60,6 @@ const LAYERS: {
 export function ArchitectureSection({
 	activeState,
 	onSelectLayer,
-	onRunBackup,
 }: ArchitectureSectionProps) {
 	const prefersReduced = useReducedMotion();
 	const stage = ARCH_STATES[activeState];

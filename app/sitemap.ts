@@ -1,10 +1,7 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
-/**
- * Canonical origin for this deployment.
- * TODO: if you use a different production domain, change this in one place.
- */
-const BASE_URL = 'https://nuskha.hmsaeed.com';
+const BASE_URL = SITE_URL;
 
 /**
  * Static routes that always exist.

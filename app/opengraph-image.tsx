@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { AUTHOR, SITE_URL } from '@/lib/site';
 
 /**
  * Branded Open Graph card generated for the whole site.
@@ -11,7 +12,7 @@ export const size = {
 };
 export const contentType = 'image/png';
 
-const DOMAIN = 'nuskha.hmsaeed.com';
+const DOMAIN = new URL(SITE_URL).host;
 
 export default function Image() {
   return new ImageResponse(
@@ -101,7 +102,7 @@ export default function Image() {
               color: '#b2d3cb',
             }}
           >
-            Download for Windows
+            Built by {AUTHOR.name} · {new URL(AUTHOR.url).host}
           </div>
         </div>
       </div>

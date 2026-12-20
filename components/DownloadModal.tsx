@@ -5,11 +5,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
 	CheckCircle2,
 	Download,
+	Github,
 	HardDrive,
 	Monitor,
 	ShieldCheck,
-	X,
 } from "lucide-react";
+import { GITHUB_URL } from "@/lib/site";
 
 interface DownloadModalProps {
 	open: boolean;
@@ -227,29 +228,43 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 								</div>
 							)}
 
-							<div className="flex items-center justify-end gap-3 pt-1">
-								<button
-									type="button"
-									onClick={handleClose}
-									className="h-11 px-5 rounded-full font-label text-label-lg text-text-secondary hover:bg-bg-app transition-colors cursor-pointer"
+							<div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+								<a
+									href={GITHUB_URL}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center gap-1.5 font-label text-label-sm text-text-secondary hover:text-primary"
 								>
-									Close
-								</button>
-								<button
-									type="button"
-									onClick={handleDownload}
-									className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
-								>
-									<Download
-										className="w-4.5 h-4.5"
+									<Github
+										className="w-4 h-4"
 										aria-hidden="true"
 									/>
-									<span>
-										{downloaded
-											? "Download again"
-											: "Download setup checklist"}
-									</span>
-								</button>
+									Source on GitHub
+								</a>
+								<div className="flex items-center gap-3">
+									<button
+										type="button"
+										onClick={handleClose}
+										className="h-11 px-5 rounded-full font-label text-label-lg text-text-secondary hover:bg-bg-app transition-colors cursor-pointer"
+									>
+										Close
+									</button>
+									<button
+										type="button"
+										onClick={handleDownload}
+										className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+									>
+										<Download
+											className="w-4.5 h-4.5"
+											aria-hidden="true"
+										/>
+										<span>
+											{downloaded
+												? "Download again"
+												: "Download setup checklist"}
+										</span>
+									</button>
+								</div>
 							</div>
 						</div>
 					</motion.div>

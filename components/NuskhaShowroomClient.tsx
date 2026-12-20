@@ -56,7 +56,6 @@ export function NuskhaShowroomClient() {
         <ArchitectureSection
           activeState={archState}
           onSelectLayer={(layer) => setArchState(layer)}
-          onRunBackup={handleRunBackup}
         />
         <RoadmapSection />
         <DownloadFaqSection onDownloadClick={handleOpenDownload} />

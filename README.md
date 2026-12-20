@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nuskha
 
-## Getting Started
+Offline-first, keyboard-driven homoeopathic OPD workspace for Windows. Instant patient recall, longitudinal records, local SQL storage, and zero internet dependency.
 
-First, run the development server:
+- **Live site:** https://nuskha.hmsaeed.com
+- **Source code:** https://github.com/hmsaeed-dev/nuskha-clinic
+- **Built by:** [Hafiz Muhammad Saeed](https://hmsaeed.com) · [@hmsaeed-dev](https://github.com/hmsaeed-dev)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # lint the codebase
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+- `app/` — App Router pages, layout, and metadata files
+- `components/` — showroom UI sections and modals
+- `lib/site.ts` — single source of truth for URLs, title, description, and author attribution
+- `public/images/` — logos and product screenshots
 
-To learn more about Next.js, take a look at the following resources:
+## SEO and sharing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/layout.tsx` — global metadata, canonical URL, Open Graph, Twitter cards, and `SoftwareApplication` JSON-LD with author attribution
+- `app/sitemap.ts` — static + dynamic sitemap pattern
+- `app/robots.ts` — crawl rules and sitemap reference
+- `app/opengraph-image.tsx` — generated 1200×630 branded social card
+- `app/icon.svg` and `app/apple-icon.svg` — favicon and Apple touch icon
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After deployment, submit `https://nuskha.hmsaeed.com/sitemap.xml` in Google Search Console and validate previews with social sharing debuggers.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deployed on Vercel at `https://nuskha.hmsaeed.com`. Keep `lib/site.ts` in sync if the production domain changes.
