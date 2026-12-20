@@ -2,7 +2,11 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { CloudOff, DatabaseBackup, Lock, Save, WifiOff } from "lucide-react";
-import { ARCH_STATES, SHOWROOM_IMAGES, type ArchLayerId } from "@/lib/showroom-data";
+import {
+	ARCH_STATES,
+	SHOWROOM_IMAGES,
+	type ArchLayerId,
+} from "@/lib/showroom-data";
 import { ShowroomImage } from "./ShowroomImage";
 
 interface ArchitectureSectionProps {
@@ -110,19 +114,19 @@ export function ArchitectureSection({
 										>
 											{layer.icon === "wifi" && (
 												<WifiOff
-													className="w-[18px] h-[18px]"
+													className="w-4.5 h-4.5"
 													aria-hidden="true"
 												/>
 											)}
 											{layer.icon === "lock" && (
 												<Lock
-													className="w-[18px] h-[18px]"
+													className="w-4.5 h-4.5"
 													aria-hidden="true"
 												/>
 											)}
 											{layer.icon === "backup" && (
 												<DatabaseBackup
-													className="w-[18px] h-[18px]"
+													className="w-4.5 h-4.5"
 													aria-hidden="true"
 												/>
 											)}
@@ -140,25 +144,6 @@ export function ArchitectureSection({
 									</button>
 								);
 							})}
-						</div>
-
-						<div className="flex flex-wrap items-center gap-4">
-							<button
-								type="button"
-								onClick={onRunBackup}
-								className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus cursor-pointer whitespace-nowrap"
-							>
-								<Save
-									className="w-[18px] h-[18px]"
-									aria-hidden="true"
-								/>
-								<span>Test local backup</span>
-							</button>
-							{activeState === "backupDone" && (
-								<span className="font-label text-label-sm text-status-improved">
-									Saved locally just now
-								</span>
-							)}
 						</div>
 					</div>
 
@@ -181,7 +166,7 @@ export function ArchitectureSection({
 							<div className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-xl bg-ink-surface text-text-on-dark shadow-lg border border-primary/40 absolute -top-4 left-6 z-layer-front animate-float-3d-reverse">
 								<span className="w-8 h-8 rounded-lg bg-brand-accent text-on-brand-accent flex items-center justify-center shrink-0">
 									<CloudOff
-										className="w-[18px] h-[18px]"
+										className="w-4.5 h-4.5"
 										aria-hidden="true"
 									/>
 								</span>
