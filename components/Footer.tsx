@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 interface FooterProps {
 	onDownloadClick: () => void;
 }
@@ -12,6 +14,14 @@ export function Footer({ onDownloadClick }: FooterProps) {
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-primary/50">
 					{/* Left: Editorial Statement & Primary Conversion */}
 					<div className="lg:col-span-6 flex flex-col items-start">
+						<Image
+							src="/images/nuskha-logo-inverted.svg"
+							alt="Nuskha logo"
+							width={40}
+							height={40}
+							referrerPolicy="no-referrer"
+							className="w-10 h-10 object-contain mb-5"
+						/>
 						<h2 className="font-headline text-headline-lg text-text-on-dark mb-3 text-balance">
 							Nuskha Clinic
 						</h2>
