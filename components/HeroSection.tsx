@@ -51,16 +51,16 @@ export function HeroSection({
 			ref={sectionRef}
 			onMouseMove={handleMouseMove}
 			onMouseLeave={handleMouseLeave}
-			className="py-12 md:py-20 relative"
+			className="py-8 sm:py-12 md:py-20 relative"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 					{/* Left Column: Dual-Color Editorial Hook */}
 					<motion.div
 						initial={prefersReduced ? false : { opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-						className="lg:col-span-5 flex flex-col gap-6"
+						className="lg:col-span-5 flex flex-col gap-5 sm:gap-6"
 					>
 						<h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
 							Built for your clinic.{" "}
@@ -74,11 +74,11 @@ export function HeroSection({
 							local records. Zero internet required.
 						</p>
 
-						<div className="flex flex-wrap items-center gap-3 pt-1">
+						<div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
 							<button
 								type="button"
 								onClick={onDownloadClick}
-								className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
+								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full bg-primary text-on-primary active:bg-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
 							>
 								<Download
 									className="w-4.5 h-4.5 shrink-0"
@@ -91,7 +91,7 @@ export function HeroSection({
 
 							<a
 								href="#product"
-								className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-brand-accent hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap"
+								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full text-brand-accent active:bg-surface-tint-terracotta hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap"
 							>
 								<ArrowDown
 									className="w-4.5 h-4.5 shrink-0"

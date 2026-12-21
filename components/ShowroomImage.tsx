@@ -29,7 +29,7 @@ export function ShowroomImage({
 	const [hasError, setHasError] = useState(false);
 
 	if (hasError) {
-		return (
+		const fallback = (
 			<div
 				role="img"
 				aria-label={alt}
@@ -49,9 +49,22 @@ export function ShowroomImage({
 				</p>
 			</div>
 		);
+		if (onClick) {
+			return (
+				<button
+					type="button"
+					onClick={onClick}
+					aria-label={`Open preview: ${alt}`}
+					className="w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+				>
+					{fallback}
+				</button>
+			);
+		}
+		return fallback;
 	}
 
-	return (
+	const image = (
 		<Image
 			src={src}
 			alt={alt}
@@ -60,8 +73,22 @@ export function ShowroomImage({
 			priority={priority}
 			referrerPolicy="no-referrer"
 			onError={() => setHasError(true)}
-			onClick={onClick}
 			className={cn(className, onClick && "cursor-zoom-in")}
 		/>
 	);
+
+	if (onClick) {
+		return (
+			<button
+				type="button"
+				onClick={onClick}
+				aria-label={`Open preview: ${alt}`}
+				className="w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+			>
+				{image}
+			</button>
+		);
+	}
+
+	return image;
 }

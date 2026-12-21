@@ -13,10 +13,10 @@ export function RoadmapSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-      className="py-16 md:py-24"
+      className="py-12 sm:py-16 md:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="max-w-2xl mx-auto text-center mb-14">
+        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
           <h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
             Start fast today. Grow when ready.
           </h2>
@@ -61,7 +61,7 @@ export function RoadmapSection() {
           </div>
 
           {/* 3 Connected Milestone Nodes */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 relative pl-8 md:pl-0 border-l-2 border-dashed border-border md:border-l-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-8 relative pl-8 md:pl-0 border-l-2 border-dashed border-border md:border-l-0">
             {/* Node 01: Available Now */}
             <article className="relative md:pt-14 flex flex-col items-start md:items-center md:text-center">
               <span

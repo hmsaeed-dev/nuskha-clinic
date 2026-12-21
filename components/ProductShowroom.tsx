@@ -105,17 +105,17 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 		SHOWROOM_CHAPTERS[0];
 
 	return (
-		<section id="product" className="py-16 md:py-24">
+		<section id="product" className="py-12 sm:py-16 md:py-24">
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="max-w-2xl mb-14">
+				<div className="max-w-2xl mb-10 sm:mb-14">
 					<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
 						One Workspace for the Whole Day
 					</h2>
 				</div>
 
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
 					{/* Left Column: Scroll-Triggered Chapters */}
-					<div className="lg:col-span-5 flex flex-col gap-12 lg:gap-24 lg:pb-16">
+					<div className="lg:col-span-5 flex flex-col gap-8 sm:gap-12 lg:gap-24 lg:pb-16">
 						{SHOWROOM_CHAPTERS.map((chapter) => {
 							const isActive = chapter.id === activeStep;
 							return (
@@ -125,28 +125,22 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 										chapterRefs.current[chapter.id] = el;
 									}}
 									data-scroll-step={chapter.id}
-									onClick={() => setActiveStep(chapter.id)}
-									onKeyDown={(e) => {
-										if (
-											e.key === "Enter" ||
-											e.key === " "
-										) {
-											e.preventDefault();
-											setActiveStep(chapter.id);
-										}
-									}}
-									tabIndex={0}
-									role="button"
-									aria-current={isActive ? "step" : undefined}
-									className={`cursor-pointer border-l-2 pl-6 py-2 transition-colors duration-control-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-r-md ${
+									className={`border-l-2 pl-6 py-2 transition-colors duration-control-switch ${
 										isActive
 											? "border-brand-accent opacity-100"
 											: "border-border opacity-85 hover:opacity-100"
 									}`}
 								>
-									<h3 className="font-headline text-headline-md text-text-primary mb-2">
-										{chapter.title}
-									</h3>
+									<button
+										type="button"
+										onClick={() => setActiveStep(chapter.id)}
+										aria-current={isActive ? "step" : undefined}
+										className="mb-2 min-h-11 inline-flex items-center text-left rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+									>
+										<h3 className="font-headline text-headline-md text-text-primary">
+											{chapter.title}
+										</h3>
+									</button>
 									<p className="font-body text-body-md text-text-secondary mb-4">
 										{chapter.description}
 									</p>

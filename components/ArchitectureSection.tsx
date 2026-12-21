@@ -49,10 +49,10 @@ export function ArchitectureSection() {
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, amount: 0.15 }}
 			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-16 md:py-24 bg-surface"
+			className="py-12 sm:py-16 md:py-24 bg-surface"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
 					{/* Left Column: Static Editorial Copy & Architecture Layers */}
 					<div className="lg:col-span-5 flex flex-col">
 						<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">

@@ -110,6 +110,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: '#044a42',
   colorScheme: 'light',
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -120,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="bg-bg-app text-text-primary font-body antialiased overflow-x-clip"
+        className="bg-bg-app text-text-primary font-body antialiased"
       >
         <script
           type="application/ld+json"

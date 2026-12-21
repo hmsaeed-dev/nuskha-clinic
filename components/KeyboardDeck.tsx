@@ -84,12 +84,12 @@ export function KeyboardDeck({
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, amount: 0.15 }}
 			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-16 md:py-24 bg-primary text-text-on-dark"
+			className="py-12 sm:py-16 md:py-24 bg-primary text-text-on-dark"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
 					{/* Left: Editorial Hook + Sculpted 3D Keycap Cluster */}
-					<div className="lg:col-span-6 flex flex-col gap-7">
+					<div className="lg:col-span-6 flex flex-col gap-6 sm:gap-7">
 						<div className="flex flex-col gap-3">
 							<span className="text-mono-sm text-surface-tint-terracotta tracking-wide uppercase">
 								Keyboard-First
@@ -121,7 +121,7 @@ export function KeyboardDeck({
 											triggerShortcut(shortcut.id)
 										}
 										aria-pressed={isSelected}
-										className={`shortcut-btn group flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md cursor-pointer ${
+										className={`shortcut-btn group min-h-14 flex flex-col items-start gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint-terracotta rounded-md cursor-pointer ${
 											isPressed
 												? "shortcut-btn-pressed"
 												: ""
@@ -193,19 +193,19 @@ export function KeyboardDeck({
 							</div>
 
 							{/* Workflow Stepper Strip */}
-							<div className="flex items-center justify-between gap-2 text-text-secondary pb-3 border-b border-border">
+							<div className="grid grid-cols-1 sm:flex sm:items-center sm:justify-between gap-2 text-text-secondary pb-3 border-b border-border">
 								<span className="font-label text-label-sm text-primary whitespace-nowrap">
 									1. Recall
 								</span>
 								<ChevronRight
-									className="w-4 h-4 text-border shrink-0"
+									className="w-4 h-4 text-border shrink-0 place-self-center rotate-90 sm:rotate-0 sm:place-self-auto"
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-sm text-primary whitespace-nowrap">
 									2. Prescribe
 								</span>
 								<ChevronRight
-									className="w-4 h-4 text-border shrink-0"
+									className="w-4 h-4 text-border shrink-0 place-self-center rotate-90 sm:rotate-0 sm:place-self-auto"
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-sm text-brand-accent whitespace-nowrap">
@@ -288,7 +288,7 @@ export function KeyboardDeck({
 													triggerShortcut("esc")
 												}
 												aria-label="Close shortcut reference"
-												className="inline-flex items-center justify-center w-7 h-7 rounded-md text-text-secondary hover:text-text-primary hover:bg-surface transition-colors cursor-pointer"
+												className="inline-flex items-center justify-center w-11 h-11 rounded-md text-text-secondary active:text-text-primary active:bg-bg-app hover:text-text-primary hover:bg-surface transition-colors cursor-pointer"
 											>
 												<X className="w-4 h-4" />
 											</button>

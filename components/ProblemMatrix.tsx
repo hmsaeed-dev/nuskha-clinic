@@ -22,7 +22,7 @@ export function ProblemMatrix() {
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, amount: 0.15 }}
 			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-16 md:py-24 bg-surface"
+			className="py-12 sm:py-16 md:py-24 bg-surface"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
 				{/* Centered Heading */}

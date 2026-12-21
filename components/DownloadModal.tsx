@@ -9,6 +9,7 @@ import {
 	HardDrive,
 	Monitor,
 	ShieldCheck,
+	X,
 } from "lucide-react";
 import { GITHUB_URL } from "@/lib/site";
 
@@ -65,8 +66,13 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 				onClose();
 			}
 		};
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
 		document.addEventListener("keydown", handleEsc);
-		return () => document.removeEventListener("keydown", handleEsc);
+		return () => {
+			document.removeEventListener("keydown", handleEsc);
+			document.body.style.overflow = previousOverflow;
+		};
 	}, [open, onClose]);
 
 	const handleDownload = () => {
@@ -111,7 +117,7 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 					role="dialog"
 					aria-modal="true"
 					aria-labelledby="download-modal-title"
-					className="fixed inset-0 z-50 flex items-center justify-center p-4"
+					className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
 				>
 					<motion.div
 						initial={{ opacity: 0 }}
@@ -135,9 +141,25 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 								: { opacity: 0, scale: 0.97, y: 8 }
 						}
 						transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-						className="relative w-full max-w-lg rounded-2xl bg-surface text-text-primary shadow-2xl border border-border overflow-hidden"
+						className="relative w-full max-w-lg max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-surface text-text-primary shadow-2xl border border-border"
 					>
-						<div className="p-6 flex flex-col gap-5">
+						<div className="p-4 sm:p-6 flex flex-col gap-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+							<div className="flex items-center justify-between gap-3">
+								<h2
+									id="download-modal-title"
+									className="font-headline text-headline-md text-text-primary"
+								>
+									Download Nuskha
+								</h2>
+								<button
+									type="button"
+									onClick={handleClose}
+									aria-label="Close download dialog"
+									className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full text-text-secondary active:bg-surface-tint-teal hover:bg-bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus cursor-pointer"
+								>
+									<X className="w-5 h-5" aria-hidden="true" />
+								</button>
+							</div>
 							{/* Segmented Package Selector */}
 							<div
 								className="grid grid-cols-1 sm:grid-cols-2 gap-3"
@@ -233,7 +255,7 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 									href={GITHUB_URL}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="inline-flex items-center gap-1.5 font-label text-label-sm text-text-secondary hover:text-primary"
+									className="inline-flex items-center gap-1.5 min-h-11 font-label text-label-sm text-text-secondary active:text-primary hover:text-primary"
 								>
 									<Github
 										className="w-4 h-4"

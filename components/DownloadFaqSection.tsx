@@ -44,10 +44,10 @@ export function DownloadFaqSection({
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, amount: 0.15 }}
 			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-16 md:py-20 bg-surface"
+			className="py-12 sm:py-16 md:py-20 bg-surface"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-start">
 					{/* Left: Open Download CTA & System Specs */}
 					<div className="lg:col-span-5 flex flex-col gap-5">
 						<h2 className="font-headline text-headline-lg text-text-primary text-balance">
@@ -62,7 +62,7 @@ export function DownloadFaqSection({
 							<button
 								type="button"
 								onClick={onDownloadClick}
-								className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-on-surface-tint-terracotta text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
+								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full bg-on-surface-tint-terracotta text-on-primary active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
 							>
 								<Download
 									className="w-4.5 h-4.5 shrink-0"
@@ -94,7 +94,7 @@ export function DownloadFaqSection({
 												)
 											}
 											aria-expanded={isOpen}
-											className="w-full flex items-center justify-between gap-4 text-left font-title text-title-md text-text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md"
+											className="w-full min-h-11 flex items-center justify-between gap-4 text-left font-title text-title-md text-text-primary active:text-brand-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md"
 										>
 											<span>{item.question}</span>
 											<ChevronDown

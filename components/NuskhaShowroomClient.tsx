@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { ArchLayerId } from '@/lib/showroom-data';
 import { Header } from './Header';
 import { HeroSection } from './HeroSection';
 import { ProblemMatrix } from './ProblemMatrix';
@@ -21,7 +20,6 @@ export function NuskhaShowroomClient() {
     alt: string;
     title: string;
   } | null>(null);
-  const [archState, setArchState] = useState<ArchLayerId | 'backupDone'>('backup');
 
   const handleOpenDownload = useCallback(() => setDownloadOpen(true), []);
   const handleCloseDownload = useCallback(() => setDownloadOpen(false), []);
@@ -29,9 +27,9 @@ export function NuskhaShowroomClient() {
   const handlePreviewImage = useCallback((src: string, alt: string, title: string) => {
     setPreviewImage({ src, alt, title });
   }, []);
+  const handleClosePreview = useCallback(() => setPreviewImage(null), []);
 
   const handleRunBackup = useCallback(() => {
-    setArchState('backupDone');
     const el = document.getElementById('architecture');
     if (el && window.scrollY < el.offsetTop - window.innerHeight) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -53,18 +51,15 @@ export function NuskhaShowroomClient() {
           onBackupShortcut={handleRunBackup}
           modalOpen={downloadOpen || previewImage !== null}
         />
-        <ArchitectureSection
-          activeState={archState}
-          onSelectLayer={(layer) => setArchState(layer)}
-        />
+        <ArchitectureSection />
         <RoadmapSection />
         <DownloadFaqSection onDownloadClick={handleOpenDownload} />
       </main>
 
-      <Footer onDownloadClick={handleOpenDownload} />
+      <Footer />
 
       <DownloadModal open={downloadOpen} onClose={handleCloseDownload} />
-      <LightboxModal image={previewImage} onClose={() => setPreviewImage(null)} />
+      <LightboxModal image={previewImage} onClose={handleClosePreview} />
     </div>
   );
 }
