@@ -98,7 +98,7 @@ export function HeroSection({
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-lg">
-									See it in action
+									See in action
 								</span>
 							</a>
 						</div>
@@ -120,7 +120,7 @@ export function HeroSection({
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-sm">
-									Local SQL DB
+									Local Database
 								</span>
 							</div>
 							<div className="flex items-center gap-2 text-text-secondary">
@@ -166,7 +166,7 @@ export function HeroSection({
 									}
 									className="w-full h-auto rounded-lg block"
 								/>
-								
+
 							</div>
 						</div>
 					</div>

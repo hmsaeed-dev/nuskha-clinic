@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Download, Github, Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { GITHUB_URL } from "@/lib/site";
 
 interface HeaderProps {
 	onDownloadClick: () => void;
@@ -46,7 +45,7 @@ export function Header({ onDownloadClick }: HeaderProps) {
 
 				<nav
 					aria-label="Primary navigation"
-					className="hidden md:flex items-center gap-8"
+					className="hidden md:flex hover:cursor-pointer items-center gap-8"
 				>
 					{NAV_LINKS.map((link) => (
 						<a
@@ -60,30 +59,17 @@ export function Header({ onDownloadClick }: HeaderProps) {
 				</nav>
 
 				<div className="flex items-center gap-2 sm:gap-3 shrink-0">
-					<a
-						href={GITHUB_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="View Nuskha source code on GitHub"
-						title="View source on GitHub"
-						className="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full text-text-secondary hover:text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors"
-					>
-						<Github className="w-5 h-5" aria-hidden="true" />
-					</a>
-
 					<button
 						type="button"
 						onClick={onDownloadClick}
-						className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-3.5 sm:px-5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer"
+						className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 w-10 sm:w-auto sm:px-5 rounded-full bg-transparent sm:bg-primary text-primary sm:text-on-primary hover:bg-primary/10 sm:hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer"
 					>
 						<Download
-							className="w-4.5 h-4.5 shrink-0"
+							className="w-5 h-5 sm:w-4.5 sm:h-4.5 shrink-0"
 							aria-hidden="true"
 						/>
-						<span className="font-label text-label-lg">
-							<span className="hidden sm:inline">
-								Download
-							</span>
+						<span className="hidden sm:inline font-label text-label-lg">
+							Download
 						</span>
 					</button>
 
@@ -105,35 +91,41 @@ export function Header({ onDownloadClick }: HeaderProps) {
 
 			<AnimatePresence>
 				{mobileOpen && (
-					<motion.nav
-						aria-label="Mobile navigation"
-						initial={{ opacity: 0, y: -8 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={{ opacity: 0, y: -8 }}
-						transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-						className="md:hidden bg-surface border-b border-border px-4 py-3 flex flex-col gap-1"
-					>
-						{NAV_LINKS.map((link) => (
-							<a
-								key={link.href}
-								href={link.href}
-								onClick={() => setMobileOpen(false)}
-								className="py-2.5 px-3 rounded-lg font-label text-label-lg text-text-secondary hover:text-brand-accent hover:bg-bg-app transition-colors"
-							>
-								{link.label}
-							</a>
-						))}
-						<a
-							href={GITHUB_URL}
-							target="_blank"
-							rel="noopener noreferrer"
+					<>
+						{/* Invisible click-outside backdrop */}
+						<motion.div
+							aria-hidden="true"
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							exit={{ opacity: 0 }}
+							transition={{ duration: 0.18 }}
 							onClick={() => setMobileOpen(false)}
-							className="py-2.5 px-3 rounded-lg font-label text-label-lg text-text-secondary hover:text-brand-accent hover:bg-bg-app transition-colors inline-flex items-center gap-2"
+							className="md:hidden fixed inset-0 z-40"
+						/>
+
+						<motion.nav
+							aria-label="Mobile navigation"
+							initial={{ opacity: 0, y: -8 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{
+								duration: 0.18,
+								ease: [0.2, 0, 0, 1],
+							}}
+							className="md:hidden absolute top-full left-0 right-0 z-50 bg-surface border-b border-border shadow-lg px-4 py-3 flex flex-col gap-1"
 						>
-							<Github className="w-4.5 h-4.5" aria-hidden="true" />
-							View source on GitHub
-						</a>
-					</motion.nav>
+							{NAV_LINKS.map((link) => (
+								<a
+									key={link.href}
+									href={link.href}
+									onClick={() => setMobileOpen(false)}
+									className="py-2.5 px-3 rounded-lg font-label text-label-lg text-text-secondary hover:text-brand-accent hover:bg-bg-app transition-colors"
+								>
+									{link.label}
+								</a>
+							))}
+						</motion.nav>
+					</>
 				)}
 			</AnimatePresence>
 		</header>

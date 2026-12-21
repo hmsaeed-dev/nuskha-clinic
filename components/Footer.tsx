@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { Download, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { AUTHOR, GITHUB_URL } from "@/lib/site";
 
 interface FooterProps {
@@ -16,14 +15,6 @@ export function Footer({ onDownloadClick }: FooterProps) {
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 pb-14 border-b border-white/10 items-start">
 					{/* Left: Editorial Statement & Primary Conversion */}
 					<div className="lg:col-span-5 flex flex-col items-start">
-						<Image
-							src="/images/nuskha-logo-inverted.svg"
-							alt="Nuskha logo"
-							width={40}
-							height={40}
-							referrerPolicy="no-referrer"
-							className="w-10 h-10 object-contain mb-5"
-						/>
 						<h2 className="font-headline text-headline-lg text-text-on-dark mb-3 text-balance">
 							Nuskha Clinic
 						</h2>
@@ -32,19 +23,6 @@ export function Footer({ onDownloadClick }: FooterProps) {
 							archive, and local SQL backups—zero cloud
 							dependency.
 						</p>
-						{onDownloadClick && (
-							<button
-								type="button"
-								onClick={onDownloadClick}
-								className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-brand-accent text-on-primary hover:bg-brand-accent-hover font-label text-label-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
-							>
-								<Download
-									className="w-4 h-4"
-									aria-hidden="true"
-								/>
-								Download for Windows
-							</button>
-						)}
 					</div>
 
 					{/* Right: 3-Column Navigation Index */}
@@ -96,7 +74,7 @@ export function Footer({ onDownloadClick }: FooterProps) {
 									href="#architecture"
 									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
-									Local SQL DB
+									Local Database
 								</a>
 								<a
 									href="#architecture"
