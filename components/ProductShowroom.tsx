@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import {
 	BadgeCheck,
 	Filter,
@@ -15,6 +14,7 @@ import {
 	SHOWROOM_CHAPTERS,
 	type ShowroomChapter,
 } from "@/lib/showroom-data";
+import { useStepScroll } from "@/hooks/use-step-scroll";
 import { ShowroomImage } from "./ShowroomImage";
 
 interface ProductShowroomProps {
@@ -95,52 +95,9 @@ function ChapterText({ chapter }: { chapter: ShowroomChapter }) {
 	);
 }
 
-const STEP_COUNT = SHOWROOM_CHAPTERS.length;
-
 export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
-	const [activeIndex, setActiveIndex] = useState(0);
-	const trackRef = useRef<HTMLDivElement>(null);
-	const stageRef = useRef<HTMLDivElement>(null);
-
-	/** Where the pinned stage starts on the page, and how far it stays pinned. */
-	const measure = () => {
-		const track = trackRef.current;
-		const stage = stageRef.current;
-		if (!track || !stage || track.offsetHeight === 0) return null;
-		const pinnedAt = parseFloat(getComputedStyle(stage).top) || 0;
-		return {
-			start: track.getBoundingClientRect().top + window.scrollY - pinnedAt,
-			distance: track.offsetHeight - stage.offsetHeight,
-		};
-	};
-
-	useEffect(() => {
-		const update = () => {
-			const range = measure();
-			if (!range || range.distance <= 0) return;
-			const progress = (window.scrollY - range.start) / range.distance;
-			const index = Math.floor(progress * STEP_COUNT);
-			setActiveIndex(Math.min(STEP_COUNT - 1, Math.max(0, index)));
-		};
-
-		update();
-		window.addEventListener("scroll", update, { passive: true });
-		window.addEventListener("resize", update);
-		return () => {
-			window.removeEventListener("scroll", update);
-			window.removeEventListener("resize", update);
-		};
-	}, []);
-
-	const goToStep = (index: number) => {
-		const range = measure();
-		if (!range) return;
-		// The stage is pinned, so an instant jump only shows the step changing.
-		window.scrollTo({
-			top: range.start + ((index + 0.5) / STEP_COUNT) * range.distance,
-			behavior: "instant",
-		});
-	};
+	const { trackRef, stageRef, activeIndex, goToStep } =
+		useStepScroll(SHOWROOM_CHAPTERS.length);
 
 	return (
 		<section id="product" className="py-12 sm:py-16 md:py-24 stage:py-0">

@@ -320,9 +320,9 @@ section[id] {
  * together, then the new pair arrives together.
  */
 .showroom-track {
-  --step-out: 180ms;
-  --step-in: 380ms;
-  height: calc(100dvh - 4rem + 240vh);
+  --step-out: 200ms;
+  --step-in: 420ms;
+  height: calc(100dvh - 4rem + 300vh);
 }
 
 .showroom-shot {
