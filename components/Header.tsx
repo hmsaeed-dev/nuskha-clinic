@@ -17,6 +17,9 @@ const NAV_LINKS = [
 	{ href: "#download", label: "FAQ" },
 ];
 
+/** Phones have no keyboard shortcuts, so that section is hidden there. */
+const MOBILE_NAV_LINKS = NAV_LINKS.filter(({ href }) => href !== "#features");
+
 export function Header({ onReleaseClick }: HeaderProps) {
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
@@ -44,7 +47,7 @@ export function Header({ onReleaseClick }: HeaderProps) {
 
 	return (
 		<header ref={headerRef} className="sticky top-0 z-30 bg-bg-app/95 backdrop-blur-sm border-b border-border">
-			<div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
+			<div className="page-container h-16 flex items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
 				<a
 					href="#hero"
 					className="flex min-h-11 items-center gap-2 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md shrink-0"
@@ -126,7 +129,7 @@ export function Header({ onReleaseClick }: HeaderProps) {
 							}}
 							className="md:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-surface border-b border-border shadow-lg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 flex flex-col gap-1"
 						>
-							{NAV_LINKS.map((link) => (
+							{MOBILE_NAV_LINKS.map((link) => (
 								<a
 									key={link.href}
 									href={link.href}

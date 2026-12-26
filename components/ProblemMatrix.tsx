@@ -15,9 +15,9 @@ export function ProblemMatrix() {
 			id="problem"
 			className="reveal py-12 sm:py-16 md:py-24 bg-surface"
 		>
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
+			<div className="page-container">
 				{/* Centered Heading */}
-				<header className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+				<header className="max-w-3xl mx-auto text-center mb-8 md:mb-16">
 					<h2 className="font-headline text-headline-lg text-text-primary mb-4 text-balance">
 						Paper slows you down. Cloud locks you out.
 					</h2>
@@ -28,8 +28,30 @@ export function ProblemMatrix() {
 					</p>
 				</header>
 
+				{/* Phones: one short list, the problem and then the answer */}
+				<ul className="md:hidden rounded-2xl bg-primary text-text-on-dark px-5 divide-y divide-white/10">
+					{COMPARISON_ROWS.map((row) => (
+						<li key={row.label} className="py-4 flex items-start gap-3">
+							<CheckCircle2
+								className="w-5 h-5 mt-0.5 text-surface-tint-mint shrink-0"
+								aria-hidden="true"
+							/>
+							<div className="font-body text-body-md">
+								<p className="text-text-on-dark-muted">
+									<span className="sr-only">On paper: </span>
+									<s>{row.paper}</s>
+								</p>
+								<p className="font-title text-title-md">
+									<span className="sr-only">With Nuskha: </span>
+									{row.nuskha}
+								</p>
+							</div>
+						</li>
+					))}
+				</ul>
+
 				{/* Three-column Comparison Matrix */}
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 items-stretch">
+				<div className="hidden md:grid grid-cols-3 items-stretch">
 					{/* Paper Registers */}
 					<div className="pt-6 md:pr-8 flex flex-col">
 						<div className="flex items-center gap-2.5 mb-2">

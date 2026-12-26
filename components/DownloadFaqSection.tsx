@@ -1,17 +1,25 @@
+"use client";
+
+import { useState } from "react";
 import { CalendarClock, ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/lib/showroom-data";
+
+/** Phones start with this many questions. */
+const SHORT_FAQ_COUNT = 4;
 
 interface DownloadFaqSectionProps {
 	onReleaseClick: () => void;
 }
 
 export function DownloadFaqSection({ onReleaseClick }: DownloadFaqSectionProps) {
+	const [showAll, setShowAll] = useState(false);
+
 	return (
 		<section
 			id="download"
 			className="reveal py-12 sm:py-16 md:py-20 bg-surface"
 		>
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
+			<div className="page-container">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-start">
 					<div className="lg:col-span-5 flex flex-col gap-5">
 						<h2 className="font-headline text-headline-lg text-text-primary text-balance">
@@ -51,7 +59,11 @@ export function DownloadFaqSection({ onReleaseClick }: DownloadFaqSectionProps) 
 									key={item.question}
 									name="faq"
 									open={index === 0}
-									className="group py-4"
+									className={`group py-4 ${
+										!showAll && index >= SHORT_FAQ_COUNT
+											? "max-md:hidden"
+											: ""
+									}`}
 								>
 									<summary className="min-h-11 flex items-center justify-between gap-4 font-title text-title-md text-text-primary cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md">
 										{item.question}
@@ -66,6 +78,16 @@ export function DownloadFaqSection({ onReleaseClick }: DownloadFaqSectionProps) 
 								</details>
 							))}
 						</div>
+						{!showAll && (
+							<button
+								type="button"
+								onClick={() => setShowAll(true)}
+								className="md:hidden mt-3 min-h-11 self-start inline-flex items-center gap-1.5 font-label text-label-lg text-brand-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm"
+							>
+								Show all {FAQ_ITEMS.length} questions
+								<ChevronDown className="w-4.5 h-4.5" aria-hidden="true" />
+							</button>
+						)}
 					</div>
 				</div>
 			</div>

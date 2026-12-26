@@ -64,18 +64,18 @@ export function ArchitectureSection() {
 			id="architecture"
 			className="reveal py-12 sm:py-16 md:py-24 bg-surface"
 		>
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-center">
+			<div className="page-container">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-14 items-center">
 					<div className="lg:col-span-6 flex flex-col">
 						<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
 							Your records stay on your PC.
 						</h2>
-						<p className="font-body text-body-lg text-text-secondary mb-8 text-pretty">
+						<p className="font-body text-body-lg text-text-secondary md:mb-8 text-pretty">
 							The app, the database and the backups all live on
 							your clinic’s computer.
 						</p>
 
-						<ul className="divide-y divide-border border-y border-border">
+						<ul className="hidden md:block divide-y divide-border border-y border-border">
 							{LAYERS.map(
 								({ icon: Icon, iconBg, title, description }) => (
 									<li
@@ -140,8 +140,8 @@ export function ArchitectureSection() {
 							</ol>
 						</div>
 
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-							<div className="rounded-xl border border-border p-4 flex items-start gap-3">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+							<div className="hidden md:flex rounded-xl border border-border p-4 items-start gap-3">
 								<HardDrive
 									className="w-5 h-5 mt-0.5 text-primary shrink-0"
 									aria-hidden="true"

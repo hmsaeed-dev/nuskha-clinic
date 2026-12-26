@@ -3,6 +3,24 @@
 /* Room for the pinned showroom: wide and tall enough */
 @custom-variant stage (@media (min-width: 64rem) and (min-height: 40rem));
 
+/* One page width and side gap for the header, every section and the footer */
+@utility page-container {
+  --page-gap: 1rem;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gap);
+
+  /* The narrowest phones need the room for the header */
+  @media (min-width: 22.5rem) {
+    --page-gap: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    --page-gap: 3rem;
+  }
+}
+
 @theme inline {
   --color-primary: #044a42;
   --color-on-primary: #ffffff;
@@ -64,7 +82,7 @@
   --text-display-lg--letter-spacing: -0.75px;
   --text-display-lg--font-weight: 700;
 
-  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile: 1.88rem;
   --text-display-lg-mobile--line-height: 2.375rem;
   --text-display-lg-mobile--letter-spacing: -0.5px;
   --text-display-lg-mobile--font-weight: 700;
@@ -380,5 +398,21 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .showroom-step .showroom-part {
     transform: none !important;
+  }
+}
+
+/* Swipeable showroom cards: they run to the screen edge but line up with the page */
+.showroom-cards {
+  margin-inline: calc(var(--page-gap) * -1);
+  padding-inline: var(--page-gap);
+  scroll-padding-inline: var(--page-gap);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showroom-cards {
+    scroll-behavior: smooth;
   }
 }

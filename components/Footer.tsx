@@ -1,25 +1,44 @@
 import { Github } from "lucide-react";
 import { AUTHOR, GITHUB_URL } from "@/lib/site";
 
+const PHONE_LINKS = [
+	{ href: "#product", label: "Features" },
+	{ href: "#architecture", label: "Your records" },
+	{ href: "#roadmap", label: "Roadmap" },
+	{ href: "#download", label: "Release & FAQ" },
+];
+
 export function Footer() {
 	return (
-		<footer className="bg-primary text-text-on-dark pt-16 md:pt-20 pb-0 overflow-hidden">
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
+		<footer className="bg-primary text-text-on-dark pt-12 md:pt-20 pb-0 overflow-hidden">
+			<div className="page-container">
 				{/* Top Architectural Band */}
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 pb-14 border-b border-white/10 items-start">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-12 lg:gap-8 pb-6 md:pb-14 border-b border-white/10 items-start">
 					{/* Left: Editorial Statement & Primary Conversion */}
 					<div className="lg:col-span-5 flex flex-col items-start">
 						<h2 className="font-headline text-headline-lg text-text-on-dark mb-3 text-balance">
 							Nuskha
 						</h2>
-						<p className="font-body text-body-md text-text-on-dark-muted max-w-sm mb-6 text-pretty">
+						<p className="font-body text-body-md text-text-on-dark-muted max-w-sm md:mb-6 text-pretty">
 							Homoeopathic OPD software that keeps patient records
 							on your own PC.
 						</p>
 					</div>
 
+					<nav aria-label="Footer links" className="md:hidden grid grid-cols-2 gap-x-6">
+						{PHONE_LINKS.map((link) => (
+							<a
+								key={link.href}
+								href={link.href}
+								className="inline-flex items-center min-h-11 font-label text-label-lg text-text-on-dark-muted hover:text-text-on-dark"
+							>
+								{link.label}
+							</a>
+						))}
+					</nav>
+
 					{/* Right: 3-Column Navigation Index */}
-					<div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10 lg:pl-12 lg:pt-2">
+					<div className="hidden md:grid lg:col-span-7 grid-cols-3 gap-x-8 gap-y-10 lg:pl-12 lg:pt-2">
 						<div className="flex flex-col gap-1.5">
 							<span className="text-mono-sm text-surface-tint-terracotta uppercase tracking-wide">
 								Workspace
@@ -90,7 +109,7 @@ export function Footer() {
 							</nav>
 						</div>
 
-						<div className="flex flex-col gap-1.5 col-span-2 sm:col-span-1">
+						<div className="flex flex-col gap-1.5">
 							<span className="text-mono-sm text-surface-tint-terracotta uppercase tracking-wide">
 								Clinic
 							</span>

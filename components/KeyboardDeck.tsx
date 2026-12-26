@@ -70,9 +70,9 @@ export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 	return (
 		<section
 			id="features"
-			className="reveal py-12 sm:py-16 md:py-24 bg-primary text-text-on-dark"
+			className="hidden md:block reveal py-24 bg-primary text-text-on-dark"
 		>
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
+			<div className="page-container">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
 					{/* Left: Editorial Hook + Sculpted 3D Keycap Cluster */}
 					<div className="lg:col-span-6 flex flex-col gap-6 sm:gap-7">

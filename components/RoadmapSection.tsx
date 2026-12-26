@@ -1,7 +1,42 @@
 'use client';
 
 import { useReducedMotion } from 'motion/react';
-import { Check, Circle, CircleDot, FlaskConical, Landmark, Leaf } from 'lucide-react';
+import { Check, ChevronDown, Circle, CircleDot, FlaskConical, Landmark, Leaf } from 'lucide-react';
+
+const STAGES = [
+  {
+    title: 'Practice Essentials',
+    status: 'Built',
+    statusClass: 'text-status-improved',
+    items: [
+      'Keyboard-first OPD workspace',
+      'Full visit history for every patient',
+      'Fees, dues & analytics',
+      'Prescription & history printing',
+      'Automatic daily backups',
+    ],
+  },
+  {
+    title: 'Clinic Intelligence',
+    status: 'Planned',
+    statusClass: 'text-brand-accent',
+    items: [
+      'Dispensary & tincture inventory',
+      'Repertory & Materia Medica lookup',
+      'Smart case summaries',
+    ],
+  },
+  {
+    title: 'Connected Practice',
+    status: 'Planned',
+    statusClass: 'text-text-secondary',
+    items: [
+      'Encrypted multi-branch sync',
+      'Doctor–receptionist collaboration',
+      'Opt-in outcomes research',
+    ],
+  },
+];
 
 export function RoadmapSection() {
   const prefersReduced = useReducedMotion();
@@ -11,8 +46,8 @@ export function RoadmapSection() {
       id="roadmap"
       className="reveal py-12 sm:py-16 md:py-24"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
+      <div className="page-container">
+        <div className="max-w-2xl mx-auto text-center mb-8 md:mb-14">
           <h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
             What works now, and what comes next.
           </h2>
@@ -21,8 +56,40 @@ export function RoadmapSection() {
           </p>
         </div>
 
-        {/* Desktop Curved String Map + Mobile Vertical String Map */}
-        <div className="relative">
+        {/* Phones: what is built is open, what is planned opens on tap */}
+        <div className="md:hidden divide-y divide-border border-y border-border">
+          {STAGES.map((stage, index) => (
+            <details key={stage.title} open={index === 0} className="group py-4">
+              <summary className="min-h-11 flex items-center gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-md">
+                <span className="flex-1 font-title text-title-md text-text-primary">
+                  {stage.title}
+                </span>
+                <span className={`font-label text-label-sm ${stage.statusClass}`}>
+                  {stage.status}
+                </span>
+                <ChevronDown
+                  className="w-5 h-5 text-brand-accent shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <ul className="pt-2 flex flex-col gap-2.5 text-text-secondary">
+                {stage.items.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 font-body text-body-md">
+                    {index === 0 ? (
+                      <Check className="w-4 h-4 text-status-improved shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Circle className="w-4 h-4 text-brand-accent shrink-0" aria-hidden="true" />
+                    )}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+
+        {/* Larger screens: curved string map */}
+        <div className="relative hidden md:block">
           {/* Desktop SVG Curved String Connecting the 3 Centered Nodes */}
           <div
             className="hidden md:block absolute inset-x-0 top-0 h-28 pointer-events-none"
@@ -57,13 +124,9 @@ export function RoadmapSection() {
           </div>
 
           {/* 3 Connected Milestone Nodes */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-8 relative pl-8 md:pl-0 border-l-2 border-dashed border-border md:border-l-0">
+          <div className="grid grid-cols-3 gap-8 relative">
             {/* Node 01: Available Now */}
             <article className="relative md:pt-14 flex flex-col items-start md:items-center md:text-center">
-              <span
-                className="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-primary ring-4 ring-surface-tint-teal"
-                aria-hidden="true"
-              />
 
               <div className="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg ring-4 ring-surface-tint-teal mb-6 relative z-10 card-3d-lift">
                 <Leaf className="w-6 h-6" strokeWidth={1.9} aria-hidden="true" />
@@ -77,13 +140,7 @@ export function RoadmapSection() {
                 Practice Essentials
               </h3>
               <ul className="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
-                {[
-                  'Keyboard-first OPD workspace',
-                  'Full visit history for every patient',
-                  'Fees, dues & analytics',
-                  'Prescription & history printing',
-                  'Automatic daily backups',
-                ].map((item) => (
+                {STAGES[0].items.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <Check
                       className="w-4 h-4 text-status-improved shrink-0"
@@ -98,10 +155,6 @@ export function RoadmapSection() {
 
             {/* Node 02: Planned (Peak anchor) */}
             <article className="relative md:pt-0 flex flex-col items-start md:items-center md:text-center">
-              <span
-                className="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-brand-accent ring-4 ring-surface-tint-terracotta"
-                aria-hidden="true"
-              />
 
               <div className="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-brand-accent text-on-brand-accent shadow-lg ring-4 ring-surface-tint-terracotta mb-6 relative z-10 card-3d-lift">
                 <FlaskConical className="w-6 h-6" strokeWidth={1.85} aria-hidden="true" />
@@ -117,11 +170,7 @@ export function RoadmapSection() {
                 Clinic Intelligence
               </h3>
               <ul className="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
-                {[
-                  'Dispensary & tincture inventory',
-                  'Repertory & Materia Medica lookup',
-                  'Smart case summaries',
-                ].map((item) => (
+                {STAGES[1].items.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <CircleDot
                       className="w-4 h-4 text-brand-accent shrink-0"
@@ -136,10 +185,6 @@ export function RoadmapSection() {
 
             {/* Node 03: Planned */}
             <article className="relative md:pt-14 flex flex-col items-start md:items-center md:text-center">
-              <span
-                className="md:hidden absolute -left-[43px] top-0 w-5 h-5 rounded-full bg-surface border-2 border-primary"
-                aria-hidden="true"
-              />
 
               <div className="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-surface text-primary border-2 border-primary shadow-md mb-6 relative z-10 card-3d-lift">
                 <Landmark className="w-6 h-6" strokeWidth={1.85} aria-hidden="true" />
@@ -155,11 +200,7 @@ export function RoadmapSection() {
                 Connected Practice
               </h3>
               <ul className="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
-                {[
-                  'Encrypted multi-branch sync',
-                  'Doctor–receptionist collaboration',
-                  'Opt-in outcomes research',
-                ].map((item) => (
+                {STAGES[2].items.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <Circle
                       className="w-4 h-4 text-primary/70 shrink-0"

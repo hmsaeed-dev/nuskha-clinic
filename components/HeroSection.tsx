@@ -53,7 +53,7 @@ export function HeroSection({
 			onMouseLeave={handleMouseLeave}
 			className="py-8 sm:py-12 md:py-20 relative"
 		>
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
+			<div className="page-container">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 					{/* Left Column: Dual-Color Editorial Hook */}
 					<div
@@ -90,7 +90,7 @@ export function HeroSection({
 							<button
 								type="button"
 								onClick={onReleaseClick}
-								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full text-brand-accent hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
+								className="hidden sm:inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-brand-accent hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
 							>
 								<CalendarClock
 									className="w-4.5 h-4.5 shrink-0"
@@ -103,7 +103,7 @@ export function HeroSection({
 						</div>
 
 						{/* Dual-color capability strip (open, borderless) */}
-						<div className="pt-4 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2">
+						<div className="pt-4 border-t border-border hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2">
 							<div className="flex items-center gap-2 text-text-secondary">
 								<WifiOff
 									className="w-4.5 h-4.5 text-primary shrink-0"

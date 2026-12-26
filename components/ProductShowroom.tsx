@@ -15,6 +15,7 @@ import {
 	type ShowroomChapter,
 } from "@/lib/showroom-data";
 import { useStepScroll } from "@/hooks/use-step-scroll";
+import { ShowroomCarousel } from "./ShowroomCarousel";
 import { ShowroomImage } from "./ShowroomImage";
 
 interface ProductShowroomProps {
@@ -72,10 +73,10 @@ function ChapterText({ chapter }: { chapter: ShowroomChapter }) {
 			<h3 className="mb-2 font-headline text-headline-md text-text-primary text-balance">
 				{chapter.title}
 			</h3>
-			<p className="font-body text-body-lg text-text-secondary mb-5 text-pretty">
+			<p className="font-body text-body-lg text-text-secondary sm:mb-5 text-pretty">
 				{chapter.description}
 			</p>
-			<ul className="flex flex-col gap-2.5">
+			<ul className="hidden sm:flex flex-col gap-2.5">
 				{chapter.bullets.map((bullet) => (
 					<li
 						key={bullet.text}
@@ -101,41 +102,31 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 
 	return (
 		<section id="product" className="py-12 sm:py-16 md:py-24 stage:py-0">
-			{/* Small screens: each step with its own screenshot */}
-			<div className="stage:hidden max-w-7xl mx-auto px-4 md:px-8">
-				<h2 className="font-headline text-headline-lg text-text-primary mb-10 sm:mb-14 text-balance">
+			{/* Small screens: one card at a time */}
+			<div className="stage:hidden page-container">
+				<h2 className="font-headline text-headline-lg text-text-primary mb-4 text-balance">
 					One workspace for the whole day
 				</h2>
-				<div className="flex flex-col gap-12 sm:gap-16">
-					{SHOWROOM_CHAPTERS.map((chapter) => (
-						<article key={chapter.id} className="reveal">
-							<ChapterText chapter={chapter} />
-							<div className="mt-6 rounded-lg overflow-hidden shadow-xl bg-surface">
-								<ShowroomImage
-									src={chapter.image}
-									alt={chapter.alt}
-									width={1920}
-									height={1200}
-									phoneFocus={
-										chapter.id === "registration"
-											? "center"
-											: "start"
-									}
-									sizes="(min-width: 640px) 100vw, 190vw"
-									fallbackLabel={chapter.title}
-									onClick={() =>
-										onPreviewImage(
-											chapter.image,
-											chapter.alt,
-											chapter.title,
-										)
-									}
-									className="w-full h-auto block"
-								/>
-							</div>
-						</article>
-					))}
-				</div>
+				<ShowroomCarousel
+					renderText={(chapter) => <ChapterText chapter={chapter} />}
+					renderImage={(chapter) => (
+						<ShowroomImage
+							src={chapter.image}
+							alt={chapter.alt}
+							width={1920}
+							height={1200}
+							phoneFocus={
+								chapter.id === "registration" ? "center" : "start"
+							}
+							sizes="(min-width: 1024px) 48vw, (min-width: 640px) 72vw, 190vw"
+							fallbackLabel={chapter.title}
+							onClick={() =>
+								onPreviewImage(chapter.image, chapter.alt, chapter.title)
+							}
+							className="w-full h-auto block"
+						/>
+					)}
+				/>
 			</div>
 
 			{/* Large screens: a pinned stage. Scrolling changes text and screenshot as one. */}
@@ -144,7 +135,7 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 					ref={stageRef}
 					className="sticky top-16 h-[calc(100dvh-4rem)] flex flex-col justify-center"
 				>
-					<div className="w-full max-w-7xl mx-auto px-8">
+					<div className="page-container">
 						<div className="flex items-end justify-between gap-8 mb-8">
 							<h2 className="font-headline text-headline-lg text-text-primary text-balance">
 								One workspace for the whole day
