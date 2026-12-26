@@ -10,6 +10,7 @@ export const SHOWROOM_IMAGES = {
 
 export interface ShowroomChapter {
 	id: ShowroomStepId;
+	shortLabel: string;
 	kicker: string;
 	kickerColor: "accent" | "primary";
 	title: string;
@@ -35,6 +36,7 @@ export interface ShowroomChapter {
 export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 	{
 		id: "opd",
+		shortLabel: "OPD",
 		kicker: "01 · OPD WORKSPACE",
 		kickerColor: "accent",
 		title: "History and prescription, side by side.",
@@ -58,6 +60,7 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 	},
 	{
 		id: "archive",
+		shortLabel: "Search",
 		kicker: "02 · PATIENT ARCHIVE",
 		kickerColor: "primary",
 		title: "Any patient in a few keystrokes.",
@@ -80,6 +83,7 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 	},
 	{
 		id: "analytics",
+		shortLabel: "Analytics",
 		kicker: "03 · PRACTICE ANALYTICS",
 		kickerColor: "accent",
 		title: "Know your clinic’s numbers.",
@@ -102,6 +106,7 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 	},
 	{
 		id: "registration",
+		shortLabel: "Registration",
 		kicker: "04 · REGISTRATION",
 		kickerColor: "primary",
 		title: "Walk-in to OPD in one step.",

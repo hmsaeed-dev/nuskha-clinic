@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Room for the pinned showroom: wide and tall enough */
+@custom-variant stage (@media (min-width: 64rem) and (min-height: 40rem));
+
 @theme inline {
   --color-primary: #044a42;
   --color-on-primary: #ffffff;
@@ -309,5 +312,73 @@ section[id] {
   .card-3d-lift {
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/*
+ * Showroom steps. Text and screenshot share one timing: the old pair leaves
+ * together, then the new pair arrives together.
+ */
+.showroom-track {
+  --step-out: 180ms;
+  --step-in: 380ms;
+  height: calc(100dvh - 4rem + 240vh);
+}
+
+.showroom-shot {
+  /* Keep the whole screenshot (16:10) on screen in short windows */
+  width: min(100%, (100dvh - 15rem) * 1.6);
+}
+
+.showroom-part {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--step-out) ease-in,
+    transform var(--step-out) ease-in,
+    visibility 0s var(--step-out);
+}
+
+.showroom-step[data-state="next"] .showroom-part {
+  transform: translateY(20px);
+}
+
+.showroom-step[data-state="past"] .showroom-part {
+  transform: translateY(-20px);
+}
+
+.showroom-step[data-state="active"] .showroom-part {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--step-in) cubic-bezier(0.2, 0, 0, 1) var(--step-out),
+    transform var(--step-in) cubic-bezier(0.2, 0, 0, 1) var(--step-out),
+    visibility 0s var(--step-out);
+}
+
+.showroom-step:not([data-state="active"]) {
+  pointer-events: none;
+}
+
+.showroom-tab {
+  color: var(--color-text-secondary);
+  box-shadow: inset 0 -2px 0 var(--color-border);
+  transition:
+    color var(--step-in) ease var(--step-out),
+    box-shadow var(--step-in) ease var(--step-out);
+}
+
+.showroom-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.showroom-tab[aria-current="step"] {
+  color: var(--color-brand-accent);
+  box-shadow: inset 0 -2px 0 var(--color-brand-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showroom-step .showroom-part {
+    transform: none !important;
   }
 }

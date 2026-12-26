@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
 	BadgeCheck,
 	Filter,
@@ -15,7 +14,6 @@ import {
 import {
 	SHOWROOM_CHAPTERS,
 	type ShowroomChapter,
-	type ShowroomStepId,
 } from "@/lib/showroom-data";
 import { ShowroomImage } from "./ShowroomImage";
 
@@ -68,117 +66,176 @@ function renderBulletText(text: string, tokens?: string[]) {
 	);
 }
 
+function ChapterText({ chapter }: { chapter: ShowroomChapter }) {
+	return (
+		<>
+			<h3 className="mb-2 font-headline text-headline-md text-text-primary text-balance">
+				{chapter.title}
+			</h3>
+			<p className="font-body text-body-lg text-text-secondary mb-5 text-pretty">
+				{chapter.description}
+			</p>
+			<ul className="flex flex-col gap-2.5">
+				{chapter.bullets.map((bullet) => (
+					<li
+						key={bullet.text}
+						className="flex items-center gap-2.5 text-text-primary"
+					>
+						<BulletIcon
+							icon={bullet.icon}
+							accentColor={bullet.accentColor}
+						/>
+						<span className="font-body text-body-md">
+							{renderBulletText(bullet.text, bullet.highlightCode)}
+						</span>
+					</li>
+				))}
+			</ul>
+		</>
+	);
+}
+
+const STEP_COUNT = SHOWROOM_CHAPTERS.length;
+
 export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
-	const [activeStep, setActiveStep] = useState<ShowroomStepId>("opd");
-	const chapterRefs = useRef<
-		Partial<Record<ShowroomStepId, HTMLElement | null>>
-	>({});
-	const prefersReduced = useReducedMotion();
+	const [activeIndex, setActiveIndex] = useState(0);
+	const trackRef = useRef<HTMLDivElement>(null);
+	const stageRef = useRef<HTMLDivElement>(null);
+
+	/** Where the pinned stage starts on the page, and how far it stays pinned. */
+	const measure = () => {
+		const track = trackRef.current;
+		const stage = stageRef.current;
+		if (!track || !stage || track.offsetHeight === 0) return null;
+		const pinnedAt = parseFloat(getComputedStyle(stage).top) || 0;
+		return {
+			start: track.getBoundingClientRect().top + window.scrollY - pinnedAt,
+			distance: track.offsetHeight - stage.offsetHeight,
+		};
+	};
 
 	useEffect(() => {
-		if (typeof IntersectionObserver === "undefined") return;
+		const update = () => {
+			const range = measure();
+			if (!range || range.distance <= 0) return;
+			const progress = (window.scrollY - range.start) / range.distance;
+			const index = Math.floor(progress * STEP_COUNT);
+			setActiveIndex(Math.min(STEP_COUNT - 1, Math.max(0, index)));
+		};
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						const step = entry.target.getAttribute(
-							"data-scroll-step",
-						) as ShowroomStepId | null;
-						if (step) setActiveStep(step);
-					}
-				}
-			},
-			{ rootMargin: "-30% 0px -45% 0px", threshold: 0.05 },
-		);
-
-		const nodes = Object.values(chapterRefs.current).filter(
-			Boolean,
-		) as HTMLElement[];
-		nodes.forEach((node) => observer.observe(node));
-
-		return () => observer.disconnect();
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("resize", update);
+		return () => {
+			window.removeEventListener("scroll", update);
+			window.removeEventListener("resize", update);
+		};
 	}, []);
 
-	const currentChapter =
-		SHOWROOM_CHAPTERS.find((chap) => chap.id === activeStep) ??
-		SHOWROOM_CHAPTERS[0];
+	const goToStep = (index: number) => {
+		const range = measure();
+		if (!range) return;
+		// The stage is pinned, so an instant jump only shows the step changing.
+		window.scrollTo({
+			top: range.start + ((index + 0.5) / STEP_COUNT) * range.distance,
+			behavior: "instant",
+		});
+	};
 
 	return (
-		<section id="product" className="py-12 sm:py-16 md:py-24">
-			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="max-w-2xl mb-10 sm:mb-14">
-					<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
-						One workspace for the whole day
-					</h2>
+		<section id="product" className="py-12 sm:py-16 md:py-24 stage:py-0">
+			{/* Small screens: each step with its own screenshot */}
+			<div className="stage:hidden max-w-7xl mx-auto px-4 md:px-8">
+				<h2 className="font-headline text-headline-lg text-text-primary mb-10 sm:mb-14 text-balance">
+					One workspace for the whole day
+				</h2>
+				<div className="flex flex-col gap-12 sm:gap-16">
+					{SHOWROOM_CHAPTERS.map((chapter) => (
+						<article key={chapter.id} className="reveal">
+							<ChapterText chapter={chapter} />
+							<div className="mt-6 rounded-lg overflow-hidden shadow-xl bg-surface">
+								<ShowroomImage
+									src={chapter.image}
+									alt={chapter.alt}
+									width={1920}
+									height={1200}
+									phoneFocus={
+										chapter.id === "registration"
+											? "center"
+											: "start"
+									}
+									sizes="(min-width: 640px) 100vw, 190vw"
+									fallbackLabel={chapter.title}
+									onClick={() =>
+										onPreviewImage(
+											chapter.image,
+											chapter.alt,
+											chapter.title,
+										)
+									}
+									className="w-full h-auto block"
+								/>
+							</div>
+						</article>
+					))}
 				</div>
+			</div>
 
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
-					{/* Left Column: Scroll-Triggered Chapters */}
-					<div className="lg:col-span-5 flex flex-col gap-8 sm:gap-12 lg:gap-24 lg:pb-16">
-						{SHOWROOM_CHAPTERS.map((chapter) => {
-							const isActive = chapter.id === activeStep;
-							return (
+			{/* Large screens: a pinned stage. Scrolling changes text and screenshot as one. */}
+			<div ref={trackRef} className="hidden stage:block showroom-track">
+				<div
+					ref={stageRef}
+					className="sticky top-16 h-[calc(100dvh-4rem)] flex flex-col justify-center"
+				>
+					<div className="w-full max-w-7xl mx-auto px-8">
+						<div className="flex items-end justify-between gap-8 mb-8">
+							<h2 className="font-headline text-headline-lg text-text-primary text-balance">
+								One workspace for the whole day
+							</h2>
+							<div
+								role="group"
+								aria-label="Choose a screen"
+								className="flex shrink-0 gap-2"
+							>
+								{SHOWROOM_CHAPTERS.map((chapter, index) => (
+									<button
+										key={chapter.id}
+										type="button"
+										onClick={() => goToStep(index)}
+										aria-current={
+											index === activeIndex ? "step" : undefined
+										}
+										className="showroom-tab min-h-11 px-3 font-label text-label-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+									>
+										{chapter.shortLabel}
+									</button>
+								))}
+							</div>
+						</div>
+
+						<div className="grid">
+							{SHOWROOM_CHAPTERS.map((chapter, index) => (
 								<article
 									key={chapter.id}
-									ref={(el) => {
-										chapterRefs.current[chapter.id] = el;
-									}}
-									data-scroll-step={chapter.id}
-									className={`border-l-2 pl-4 sm:pl-6 py-2 transition-colors duration-control-switch ${
-										isActive
-											? "border-brand-accent opacity-100"
-											: "border-border opacity-85 hover:opacity-100"
-									}`}
+									data-state={
+										index === activeIndex
+											? "active"
+											: index < activeIndex
+												? "past"
+												: "next"
+									}
+									className="showroom-step [grid-area:1/1] grid grid-cols-12 gap-12 items-center"
 								>
-									<h3 className="mb-2 font-headline text-headline-md text-text-primary">
-										<button
-											type="button"
-											onClick={() => setActiveStep(chapter.id)}
-										aria-current={isActive ? "step" : undefined}
-											className="min-h-11 inline-flex items-center text-left rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
-										>
-											{chapter.title}
-										</button>
-									</h3>
-									<p className="font-body text-body-md text-text-secondary mb-4">
-										{chapter.description}
-									</p>
-									<ul className="flex flex-col gap-2">
-										{chapter.bullets.map((bullet) => (
-											<li
-												key={bullet.text}
-												className="flex items-center gap-2.5 text-text-primary"
-											>
-												<BulletIcon
-													icon={bullet.icon}
-													accentColor={
-														bullet.accentColor
-													}
-												/>
-												<span className="font-body text-body-md">
-													{renderBulletText(
-														bullet.text,
-														bullet.highlightCode,
-													)}
-												</span>
-											</li>
-										))}
-									</ul>
-
-									{/* Inline mobile preview */}
-									<div className="lg:hidden mt-6 rounded-lg overflow-hidden shadow-xl bg-surface">
+									<div className="showroom-part col-span-5">
+										<ChapterText chapter={chapter} />
+									</div>
+									<div className="showroom-part showroom-shot col-span-7 justify-self-end rounded-lg overflow-hidden shadow-2xl bg-surface">
 										<ShowroomImage
 											src={chapter.image}
 											alt={chapter.alt}
 											width={1920}
 											height={1200}
-											phoneFocus={
-												chapter.id === "registration"
-													? "center"
-													: "start"
-											}
-											sizes="(min-width: 640px) 100vw, 190vw"
+											sizes="(min-width: 2400px) 1000px, (min-width: 1280px) 800px, 58vw"
 											fallbackLabel={chapter.title}
 											onClick={() =>
 												onPreviewImage(
@@ -191,67 +248,7 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 										/>
 									</div>
 								</article>
-							);
-						})}
-					</div>
-
-					{/* Right Column: Sticky 3D Screen Stage (Desktop) */}
-					<div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-24 perspective-stage">
-						<div className="relative preserve-3d group">
-							<AnimatePresence mode="wait">
-								<motion.div
-									key={currentChapter.id}
-									initial={
-										prefersReduced
-											? { opacity: 1 }
-											: {
-													opacity: 0,
-													rotateX: 4,
-													y: 18,
-													scale: 0.98,
-												}
-									}
-									animate={{
-										opacity: 1,
-										rotateX: 0,
-										y: 0,
-										scale: 1,
-									}}
-									exit={
-										prefersReduced
-											? { opacity: 0 }
-											: {
-													opacity: 0,
-													rotateX: -3,
-													y: -12,
-													scale: 0.98,
-												}
-									}
-									transition={{
-										duration: 0.34,
-										ease: [0.2, 0, 0, 1],
-									}}
-									style={{ transformPerspective: 1200 }}
-									className="relative rounded-lg overflow-hidden shadow-2xl bg-surface"
-								>
-									<ShowroomImage
-										src={currentChapter.image}
-										alt={currentChapter.alt}
-										width={1920}
-										height={1200}
-										sizes="(min-width: 2400px) 1000px, (min-width: 1280px) 800px, 58vw"
-										fallbackLabel={currentChapter.title}
-										onClick={() =>
-											onPreviewImage(
-												currentChapter.image,
-												currentChapter.alt,
-												currentChapter.title,
-											)
-										}
-										className="w-full h-auto block"
-									/>
-								</motion.div>
-							</AnimatePresence>
+							))}
 						</div>
 					</div>
 				</div>

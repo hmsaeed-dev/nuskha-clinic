@@ -95,7 +95,7 @@ export function ShowroomImage({
 				onClick={onClick}
 				aria-label={`Enlarge screenshot: ${alt}`}
 				className={cn(
-					"relative w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
+					"relative block w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
 					phoneFocus && "max-sm:flex max-sm:aspect-4/3 max-sm:overflow-hidden",
 					phoneFocus === "start" && "max-sm:items-start",
 					phoneFocus === "center" && "max-sm:items-center max-sm:justify-center",
