@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import {
 	BadgeCheck,
 	BookOpen,
@@ -13,16 +10,10 @@ import {
 import { COMPARISON_ROWS } from "@/lib/showroom-data";
 
 export function ProblemMatrix() {
-	const prefersReduced = useReducedMotion();
-
 	return (
-		<motion.section
+		<section
 			id="problem"
-			initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			viewport={{ once: true, amount: 0.15 }}
-			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-12 sm:py-16 md:py-24 bg-surface"
+			className="reveal py-12 sm:py-16 md:py-24 bg-surface"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
 				{/* Centered Heading */}
@@ -53,22 +44,22 @@ export function ProblemMatrix() {
 						</div>
 
 						<p className="font-body text-body-md text-text-secondary mb-6">
-							Offline, but too slow in a crowded OPD.
+							Offline, but slow in a crowded OPD.
 						</p>
 
-						<dl className="divide-y divide-border text-left">
+						<ul className="divide-y divide-border text-left">
 							{COMPARISON_ROWS.map((row) => (
-								<div key={row.label} className="py-3.5">
-									<dd className="font-body text-body-md text-text-secondary flex items-center gap-2">
+								<li key={row.label} className="py-3.5">
+									<div className="font-body text-body-md text-text-secondary flex items-start gap-2.5">
 										<X
 											className="w-5 h-5 text-status-decline shrink-0"
 											aria-hidden="true"
 										/>
-										<span>{row.paper}</span>
-									</dd>
-								</div>
+										<span><span className="block font-label text-label-sm text-text-primary">{row.label}</span>{row.paper}</span>
+									</div>
+								</li>
 							))}
-						</dl>
+						</ul>
 					</div>
 
 					{/* Cloud EHRs */}
@@ -88,19 +79,19 @@ export function ProblemMatrix() {
 							Built for hospitals. Dependent on Wi-Fi.
 						</p>
 
-						<dl className="divide-y divide-border text-left">
+						<ul className="divide-y divide-border text-left">
 							{COMPARISON_ROWS.map((row) => (
-								<div key={row.label} className="py-3.5">
-									<dd className="font-body text-body-md text-text-secondary flex items-center gap-2">
+								<li key={row.label} className="py-3.5">
+									<div className="font-body text-body-md text-text-secondary flex items-start gap-2.5">
 										<Minus
 											className="w-5 h-5 text-brand-accent shrink-0"
 											aria-hidden="true"
 										/>
-										<span>{row.cloud}</span>
-									</dd>
-								</div>
+										<span><span className="block font-label text-label-sm text-text-primary">{row.label}</span>{row.cloud}</span>
+									</div>
+								</li>
 							))}
-						</dl>
+						</ul>
 					</div>
 
 					{/* Nuskha */}
@@ -121,13 +112,13 @@ export function ProblemMatrix() {
 						</div>
 
 						<p className="font-body text-body-md text-text-on-dark-muted mb-6">
-							Register speed with instant recall on your PC.
+							Quick like a register, searchable like software.
 						</p>
 
-						<dl className="divide-y divide-primary/40 border-t border-primary/40 text-left">
+						<ul className="divide-y divide-primary/40 border-t border-primary/40 text-left">
 							{COMPARISON_ROWS.map((row) => (
-								<div key={row.label} className="py-3.5">
-									<dd className="font-body text-body-md text-text-on-dark flex items-center gap-2">
+								<li key={row.label} className="py-3.5">
+									<div className="font-body text-body-md text-text-on-dark flex items-start gap-2.5">
 										{row.nuskhaIcon === "verified" ? (
 											<BadgeCheck
 												className="w-5 h-5 text-surface-tint-terracotta shrink-0"
@@ -140,14 +131,14 @@ export function ProblemMatrix() {
 											/>
 										)}
 
-										<span>{row.nuskha}</span>
-									</dd>
-								</div>
+										<span><span className="block font-label text-label-sm text-text-on-dark-muted">{row.label}</span>{row.nuskha}</span>
+									</div>
+								</li>
 							))}
-						</dl>
+						</ul>
 					</div>
 				</div>
 			</div>
-		</motion.section>
+		</section>
 	);
 }

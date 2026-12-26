@@ -1,27 +1,23 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { Check, Circle, CircleDot, FlaskConical, Landmark, Leaf } from 'lucide-react';
 
 export function RoadmapSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.section
+    <section
       id="roadmap"
-      initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-      className="py-12 sm:py-16 md:py-24"
+      className="reveal py-12 sm:py-16 md:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
           <h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
-            Start fast today. Grow when ready.
+            What works now, and what comes next.
           </h2>
           <p className="font-body text-body-lg text-text-secondary text-pretty">
-            Core OPD is ready now. Dispensary, printing, and sync follow in stages.
+            The daily OPD work is built. Dispensary, lookup and sync follow in stages.
           </p>
         </div>
 
@@ -75,7 +71,7 @@ export function RoadmapSection() {
 
               <div className="flex items-center gap-3 mb-2">
                 <span className="font-mono text-mono-sm text-primary tabular-nums">STAGE 01</span>
-                <span className="font-label text-label-sm text-status-improved">Available Now</span>
+                <span className="font-label text-label-sm text-status-improved">Built</span>
               </div>
               <h3 className="font-headline text-headline-md text-text-primary mb-4">
                 Practice Essentials
@@ -83,9 +79,10 @@ export function RoadmapSection() {
               <ul className="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
                 {[
                   'Keyboard-first OPD workspace',
-                  'Longitudinal patient records',
-                  'Billing, dues & medicine macros',
-                  'Local backups & analytics',
+                  'Full visit history for every patient',
+                  'Fees, dues & analytics',
+                  'Prescription & history printing',
+                  'Automatic daily backups',
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <Check
@@ -122,7 +119,6 @@ export function RoadmapSection() {
               <ul className="inline-flex flex-col items-start text-left gap-2.5 text-text-secondary">
                 {[
                   'Dispensary & tincture inventory',
-                  'Thermal & A4 Rx printing',
                   'Repertory & Materia Medica lookup',
                   'Smart case summaries',
                 ].map((item) => (
@@ -178,6 +174,6 @@ export function RoadmapSection() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

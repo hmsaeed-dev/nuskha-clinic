@@ -11,7 +11,8 @@ interface ShowroomImageProps {
 	width: number;
 	height: number;
 	className?: string;
-	priority?: boolean;
+	preload?: boolean;
+	sizes?: string;
 	onClick?: () => void;
 	fallbackLabel?: string;
 }
@@ -22,7 +23,8 @@ export function ShowroomImage({
 	width,
 	height,
 	className,
-	priority = false,
+	preload = false,
+	sizes,
 	onClick,
 	fallbackLabel,
 }: ShowroomImageProps) {
@@ -54,7 +56,7 @@ export function ShowroomImage({
 				<button
 					type="button"
 					onClick={onClick}
-					aria-label={`Open preview: ${alt}`}
+					aria-label={`Enlarge screenshot: ${alt}`}
 					className="w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
 				>
 					{fallback}
@@ -70,8 +72,9 @@ export function ShowroomImage({
 			alt={alt}
 			width={width}
 			height={height}
-			priority={priority}
-			referrerPolicy="no-referrer"
+			preload={preload}
+			fetchPriority={preload ? "high" : undefined}
+			sizes={sizes}
 			onError={() => setHasError(true)}
 			className={cn(className, onClick && "cursor-zoom-in")}
 		/>
@@ -82,7 +85,7 @@ export function ShowroomImage({
 			<button
 				type="button"
 				onClick={onClick}
-				aria-label={`Open preview: ${alt}`}
+				aria-label={`Enlarge screenshot: ${alt}`}
 				className="w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
 			>
 				{image}

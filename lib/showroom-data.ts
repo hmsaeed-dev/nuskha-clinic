@@ -1,13 +1,11 @@
 export type ShowroomStepId = "opd" | "archive" | "analytics" | "registration";
 export type ShortcutKeyId = "save" | "repeat" | "add" | "esc" | "help";
-export type ArchLayerId = "offline" | "sql" | "backup";
 
 export const SHOWROOM_IMAGES = {
-	opd: "/images/opd-screen.png",
-	archive: "/images/patients-screen.png",
-	analytics: "/images/analytics.png",
-	registration: "/images/patient-reg.png",
-	localVault: "/images/settings.png",
+	opd: "/images/app-opd.png",
+	archive: "/images/app-search.png",
+	analytics: "/images/app-analytics.png",
+	registration: "/images/app-registration.png",
 } as const;
 
 export interface ShowroomChapter {
@@ -39,21 +37,21 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 		id: "opd",
 		kicker: "01 · OPD WORKSPACE",
 		kickerColor: "accent",
-		title: "Three panes. Zero tab switching.",
+		title: "History and prescription, side by side.",
 		description:
-			"Patient queue, visit history, and active prescription stay side by side.",
+			"Read every past visit while you write today’s, without changing screens.",
 		image: SHOWROOM_IMAGES.opd,
-		alt: "Nuskha OPD Workspace screen with patient queue, visit history, and active remedy prescription form",
+		alt: "OPD screen with past visits on the left and today’s consultation, remedies and fee on the right",
 		bullets: [
 			{
 				icon: "medication",
-				text: "Structured potencies (200C, 30C)",
+				text: "Potency picked from a list (200C, 30C)",
 				accentColor: "accent",
 				highlightCode: ["200C", "30C"],
 			},
 			{
 				icon: "trending",
-				text: "One-tap outcome status tracking",
+				text: "Mark improved, no change or decline in one tap",
 				accentColor: "primary",
 			},
 		],
@@ -62,20 +60,20 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 		id: "archive",
 		kicker: "02 · PATIENT ARCHIVE",
 		kickerColor: "primary",
-		title: "Every chronic case in seconds.",
+		title: "Any patient in a few keystrokes.",
 		description:
-			"Find any patient by name, phone, or locality with full remedy timelines.",
+			"Search by name, guardian, phone, record number or area.",
 		image: SHOWROOM_IMAGES.archive,
-		alt: "Patient Archive screen showing chronic filters, remedy summary chips, and complete visit timeline",
+		alt: "Patient search listing matches with guardian, age, area, phone and last visit date",
 		bullets: [
 			{
 				icon: "filter",
-				text: "Filter chronic (3+ visits) and recent cases",
+				text: "Similar names told apart by guardian and area",
 				accentColor: "accent",
 			},
 			{
 				icon: "receipt",
-				text: "Consultations and paid fees at a glance",
+				text: "Print a patient’s full history when they need it",
 				accentColor: "primary",
 			},
 		],
@@ -86,18 +84,18 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 		kickerColor: "accent",
 		title: "Know your clinic’s numbers.",
 		description:
-			"Track patient volume, collected fees, pending dues, and top remedies locally.",
+			"See patients, fees, dues and outcomes by day, week, month or year.",
 		image: SHOWROOM_IMAGES.analytics,
-		alt: "Practice Analytics screen showing patients seen, revenue and dues, improvement rate, and top prescribed remedies",
+		alt: "Analytics for one month: patients seen, fees and dues, improvement rate and most prescribed remedy",
 		bullets: [
 			{
 				icon: "payments",
-				text: "Clear split of fees paid vs. pending dues",
+				text: "Fees paid and fees still due, kept apart",
 				accentColor: "accent",
 			},
 			{
 				icon: "verified",
-				text: "Clinical improvement rate across visits",
+				text: "Share of visits where the patient improved",
 				accentColor: "primary",
 			},
 		],
@@ -108,19 +106,19 @@ export const SHOWROOM_CHAPTERS: ShowroomChapter[] = [
 		kickerColor: "primary",
 		title: "Walk-in to OPD in one step.",
 		description:
-			"Capture guardian relations, locality, token, and fee together.",
+			"Guardian, area, token and fee go in one short form.",
 		image: SHOWROOM_IMAGES.registration,
-		alt: "New Patient Registration modal with relation toggles, age, locality, today's token number, and consultation fee",
+		alt: "New patient form with guardian, age, area, today’s token number and consultation fee",
 		bullets: [
 			{
 				icon: "ticket",
-				text: "Automatic daily queue tokens (#01)",
+				text: "Daily token numbers given automatically (#01)",
 				accentColor: "accent",
 				highlightCode: ["#01"],
 			},
 			{
 				icon: "login",
-				text: "Saves and opens today’s OPD view instantly",
+				text: "Saves and opens the consultation",
 				accentColor: "primary",
 			},
 		],
@@ -138,13 +136,13 @@ export const BASE_REMEDIES: RemedyItem[] = [
 	{
 		name: "Bryonia Alba",
 		potency: "200C",
-		dosage: "3 drops · Twice daily",
+		dosage: "Drops (Water)",
 		tone: "primary",
 	},
 	{
 		name: "Nux Vomica",
 		potency: "30C",
-		dosage: "4 pills · At bedtime",
+		dosage: "Pills (Globules)",
 		tone: "accent",
 	},
 ];
@@ -152,7 +150,7 @@ export const BASE_REMEDIES: RemedyItem[] = [
 export const ADDED_REMEDY: RemedyItem = {
 	name: "Arnica Montana",
 	potency: "30C",
-	dosage: "4 pills · Twice daily",
+	dosage: "Pills (Globules)",
 	tone: "accent",
 };
 
@@ -173,154 +171,118 @@ export const SHORTCUT_DEFINITIONS: ShortcutDefinition[] = [
 		id: "save",
 		keyLabel: "Ctrl + Enter",
 		caption: "Save & next",
-		patient: "Saeedullah Khan · Visit 6",
+		patient: "Ayesha Siddiqui · Visit 5",
 		status: "Saved · Next ready",
 		feedbackLead: "Ctrl + Enter",
 		feedbackBody:
-			"saves Visit 6 and immediately focuses the search bar for your next patient.",
+			"saves the visit and moves to search, ready for the next patient.",
 		extraRx: false,
 	},
 	{
 		id: "repeat",
 		keyLabel: "Alt + R",
 		caption: "Repeat Rx",
-		patient: "Saeedullah Khan · Visit 6",
+		patient: "Ayesha Siddiqui · Visit 5",
 		status: "Previous Rx repeated",
 		feedbackLead: "Alt + R",
 		feedbackBody:
-			"copies Bryonia Alba 200C and Nux Vomica 30C from the previous visit in one keystroke.",
+			"copies Bryonia Alba 200C and Nux Vomica 30C from the last visit.",
 		extraRx: false,
 	},
 	{
 		id: "add",
 		keyLabel: "Alt + A",
 		caption: "Add remedy",
-		patient: "Saeedullah Khan · Visit 6",
+		patient: "Ayesha Siddiqui · Visit 5",
 		status: "Remedy row added",
 		feedbackLead: "Alt + A",
 		feedbackBody:
-			"appends a new remedy row ready for potency and dosage entry.",
+			"adds a remedy row, ready for the name and potency.",
 		extraRx: true,
 	},
 	{
 		id: "esc",
 		keyLabel: "Esc",
 		caption: "Dismiss",
-		patient: "Saeedullah Khan · Visit 6",
-		status: "Overlay dismissed",
+		patient: "Ayesha Siddiqui · Visit 5",
+		status: "Popup closed",
 		feedbackLead: "Esc",
 		feedbackBody:
-			"closes any open registration modal or shortcut drawer without losing OPD context.",
+			"closes whatever popup is open and leaves the visit as it was.",
 		extraRx: false,
 	},
 	{
 		id: "help",
 		keyLabel: "?",
 		caption: "All keys",
-		patient: "Saeedullah Khan · Visit 6",
+		patient: "Ayesha Siddiqui · Visit 5",
 		status: "Shortcut sheet open",
 		feedbackLead: "?",
 		feedbackBody:
-			"opens the quick-reference keyboard shortcut overlay anytime during consultation.",
+			"opens the full list of shortcuts.",
 		extraRx: false,
 		showSheet: true,
 	},
 ];
 
-export const ARCH_STATES: Record<
-	ArchLayerId | "backupDone",
-	{
-		title: string;
-		target: string;
-		desc: string;
-		endpoint: string;
-		cloudText: string;
-		accentBar?: boolean;
-	}
-> = {
-	offline: {
-		title: "Zero-Wi-Fi OPD",
-		target: "OPD",
-		desc: "Search patients, repeat remedies, and record fees with zero internet.",
-		endpoint: "OFFLINE",
-		cloudText: "0 bytes sent to cloud",
-	},
-	sql: {
-		title: "Local SQL Vault",
-		target: ".mdf",
-		desc: "Encrypted local database running directly on your clinic workstation.",
-		endpoint: "127.0.0.1",
-		cloudText: "Localhost SQL Server only",
-	},
-	backup: {
-		title: "Local Snapshot",
-		target: ".bak",
-		desc: "One-click local export to your clinic drive or USB.",
-		endpoint: "OFFLINE",
-		cloudText: "0 bytes sent to cloud",
-	},
-	backupDone: {
-		title: "Snapshot Saved",
-		target: "Backup.bak",
-		desc: "Nuskha_2026.bak written to your local drive with zero cloud upload.",
-		endpoint: "SAVED LOCAL",
-		cloudText: "42 MB written · 0 uploaded",
-		accentBar: true,
-	},
-};
-
 export const COMPARISON_ROWS = [
 	{
-		label: "Offline speed",
-		paper: "Manual page flipping",
-		cloud: "Stalls when Wi-Fi drops",
-		nuskha: "0 ms local SQL search",
+		label: "Finding a patient",
+		paper: "Turning pages by hand",
+		cloud: "Stops when the internet does",
+		nuskha: "Results as you type, on your own PC",
 		nuskhaIcon: "check" as const,
 	},
 	{
-		label: "Potency history",
-		paper: "Scattered notebooks",
-		cloud: "Awkward generic forms",
-		nuskha: "Inline beside your Rx pad",
+		label: "Past remedies",
+		paper: "Spread across notebooks",
+		cloud: "General forms, not made for potencies",
+		nuskha: "Beside today’s prescription",
 		nuskhaIcon: "check" as const,
 	},
 	{
-		label: "Dues tracking",
-		paper: "End-of-day guesswork",
-		cloud: "Multi-click billing tabs",
-		nuskha: "Paid & pending in one view",
+		label: "Unpaid fees",
+		paper: "Worked out at the end of the day",
+		cloud: "Kept on separate billing screens",
+		nuskha: "Paid and due in one view",
 		nuskhaIcon: "check" as const,
 	},
 	{
-		label: "Ownership & cost",
-		paper: "No searchable backup",
-		cloud: "Monthly per-doctor fees",
-		nuskha: "100% local PC ownership",
+		label: "Your records",
+		paper: "One copy, easily lost",
+		cloud: "On someone else’s server",
+		nuskha: "On your PC, backed up daily",
 		nuskhaIcon: "verified" as const,
 	},
 ];
 
 export const FAQ_ITEMS = [
 	{
-		question: "Does Nuskha need internet?",
-		answer: "No. It runs 100% locally on your Windows PC with zero Wi-Fi required.",
+		question: "Can I download Nuskha today?",
+		answer: "Not yet. It is still being tested, and the download will be on this page when it is released.",
+	},
+	{
+		question: "Does Nuskha need the internet?",
+		answer: "No. The app and its database both run on your Windows PC.",
 	},
 	{
 		question: "Where is patient data stored?",
-		answer: "Inside a local SQL Server database (NuskhaDB) on your own computer.",
-		monoToken: "NuskhaDB",
+		answer: "In a Microsoft SQL Server database on your own computer. Nuskha does not send patient records anywhere.",
 	},
 	{
-		question: "How do I back up records?",
-		answer: "Press Ctrl + Shift + B anytime to export a timestamped .bak file.",
-		monoTokens: ["Ctrl + Shift + B", ".bak"],
+		question: "How are records backed up?",
+		answer: "Nuskha makes one backup a day and keeps the last 14. Press Ctrl + Shift + B for an extra one, or choose a USB drive for second copies. Backups are not encrypted, so keep them somewhere safe.",
 	},
 	{
-		question: "Does it support multiple doctors?",
-		answer: "Built for single-PC clinics today. Multi-branch sync is on our Stage 03 roadmap.",
+		question: "Can I print prescriptions?",
+		answer: "Yes. You can print a prescription slip for a visit, or a patient’s full history.",
 	},
 	{
-		question: "What does setup require?",
-		answer: "Windows 10 or 11. The installer guides you through local database and clinic setup.",
+		question: "Does it support more than one doctor?",
+		answer: "Nuskha is built for one doctor on one PC. Sharing between a doctor and receptionist, and between branches, is planned.",
+	},
+	{
+		question: "What will setup need?",
+		answer: "Windows 10 or 11 and Microsoft SQL Server; the free Express edition is enough. Nuskha asks for the database details the first time it opens, then sets up its own tables.",
 	},
 ];

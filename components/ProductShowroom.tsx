@@ -109,7 +109,7 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
 				<div className="max-w-2xl mb-10 sm:mb-14">
 					<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
-						One Workspace for the Whole Day
+						One workspace for the whole day
 					</h2>
 				</div>
 
@@ -131,16 +131,16 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 											: "border-border opacity-85 hover:opacity-100"
 									}`}
 								>
-									<button
-										type="button"
-										onClick={() => setActiveStep(chapter.id)}
+									<h3 className="mb-2 font-headline text-headline-md text-text-primary">
+										<button
+											type="button"
+											onClick={() => setActiveStep(chapter.id)}
 										aria-current={isActive ? "step" : undefined}
-										className="mb-2 min-h-11 inline-flex items-center text-left rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
-									>
-										<h3 className="font-headline text-headline-md text-text-primary">
+											className="min-h-11 inline-flex items-center text-left rounded-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+										>
 											{chapter.title}
-										</h3>
-									</button>
+										</button>
+									</h3>
 									<p className="font-body text-body-md text-text-secondary mb-4">
 										{chapter.description}
 									</p>
@@ -171,8 +171,9 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 										<ShowroomImage
 											src={chapter.image}
 											alt={chapter.alt}
-											width={1200}
-											height={750}
+											width={1920}
+											height={1200}
+											sizes="100vw"
 											fallbackLabel={chapter.title}
 											onClick={() =>
 												onPreviewImage(
@@ -231,8 +232,9 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 									<ShowroomImage
 										src={currentChapter.image}
 										alt={currentChapter.alt}
-										width={1400}
-										height={875}
+										width={1920}
+										height={1200}
+										sizes="(min-width: 1280px) 720px, 58vw"
 										fallbackLabel={currentChapter.title}
 										onClick={() =>
 											onPreviewImage(

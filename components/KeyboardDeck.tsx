@@ -11,14 +11,10 @@ import {
 } from "@/lib/showroom-data";
 
 interface KeyboardDeckProps {
-	onBackupShortcut: () => void;
 	modalOpen: boolean;
 }
 
-export function KeyboardDeck({
-	onBackupShortcut,
-	modalOpen,
-}: KeyboardDeckProps) {
+export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 	const [activeKey, setActiveKey] = useState<ShortcutKeyId>("save");
 	const [pressedKey, setPressedKey] = useState<ShortcutKeyId | null>(null);
 	const prefersReduced = useReducedMotion();
@@ -41,12 +37,6 @@ export function KeyboardDeck({
 					target.isContentEditable);
 			if (isEditable) return;
 
-			if (e.ctrlKey && e.shiftKey && (e.key === "b" || e.key === "B")) {
-				e.preventDefault();
-				onBackupShortcut();
-				return;
-			}
-
 			if (modalOpen) return;
 
 			if (e.ctrlKey && e.key === "Enter") {
@@ -67,7 +57,7 @@ export function KeyboardDeck({
 
 		document.addEventListener("keydown", handleKeyDown);
 		return () => document.removeEventListener("keydown", handleKeyDown);
-	}, [modalOpen, onBackupShortcut, triggerShortcut]);
+	}, [modalOpen, triggerShortcut]);
 
 	const activeState =
 		SHORTCUT_DEFINITIONS.find((s) => s.id === activeKey) ??
@@ -78,13 +68,9 @@ export function KeyboardDeck({
 		: BASE_REMEDIES;
 
 	return (
-		<motion.section
+		<section
 			id="features"
-			initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			viewport={{ once: true, amount: 0.15 }}
-			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-12 sm:py-16 md:py-24 bg-primary text-text-on-dark"
+			className="reveal py-12 sm:py-16 md:py-24 bg-primary text-text-on-dark"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
@@ -98,9 +84,8 @@ export function KeyboardDeck({
 								Hands on keys. Eyes on the patient.
 							</h2>
 							<p className="font-body text-body-lg text-text-on-dark-muted text-pretty max-w-prose">
-								Click a key below—or press it on your
-								keyboard—to run a consultation without the
-								mouse.
+								Try it: press one of these keys, or click it, and
+								watch the visit change.
 							</p>
 						</div>
 
@@ -151,7 +136,7 @@ export function KeyboardDeck({
 						</div>
 
 						{/* Active Key Feedback Line (Open, borderless) */}
-						<div className="pt-4 border-t border-primary flex items-start gap-3">
+						<div aria-live="polite" className="pt-4 border-t border-white/15 flex items-start gap-3">
 							<CornerDownLeft
 								className="w-4.5 h-4.5 text-surface-tint-terracotta shrink-0 mt-0.5"
 								aria-hidden="true"
@@ -168,7 +153,7 @@ export function KeyboardDeck({
 					{/* Right: 3D Floating OPD Command Console */}
 					<div className="lg:col-span-6 perspective-stage">
 						<div className="rounded-xl bg-surface text-text-primary p-6 md:p-7 shadow-2xl flex flex-col gap-5 card-3d-lift relative overflow-hidden">
-							<div className="flex items-center justify-between gap-4 pb-4 border-b border-border">
+							<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 pb-4 border-b border-border">
 								<div className="min-w-0">
 									<span className="font-mono text-mono-sm text-primary uppercase block">
 										OPD · Active Visit
@@ -323,6 +308,6 @@ export function KeyboardDeck({
 					</div>
 				</div>
 			</div>
-		</motion.section>
+		</section>
 	);
 }

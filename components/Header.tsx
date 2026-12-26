@@ -1,22 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Download, Menu, X } from "lucide-react";
+import { CalendarClock, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 interface HeaderProps {
-	onDownloadClick: () => void;
+	onReleaseClick: () => void;
 }
 
 const NAV_LINKS = [
 	{ href: "#product", label: "Features" },
 	{ href: "#architecture", label: "Offline" },
-	{ href: "#roadmap", label: "Vision" },
+	{ href: "#features", label: "Shortcuts" },
+	{ href: "#roadmap", label: "Roadmap" },
+	{ href: "#download", label: "FAQ" },
 ];
 
-export function Header({ onDownloadClick }: HeaderProps) {
+export function Header({ onReleaseClick }: HeaderProps) {
 	const [mobileOpen, setMobileOpen] = useState(false);
+	const headerRef = useRef<HTMLElement>(null);
 
 	useEffect(() => {
 		if (!mobileOpen) return;
@@ -25,12 +28,22 @@ export function Header({ onDownloadClick }: HeaderProps) {
 			if (event.key === "Escape") setMobileOpen(false);
 		};
 
+		const handlePointerDown = (event: PointerEvent) => {
+			if (!headerRef.current?.contains(event.target as Node)) {
+				setMobileOpen(false);
+			}
+		};
+
 		document.addEventListener("keydown", handleKeyDown);
-		return () => document.removeEventListener("keydown", handleKeyDown);
+		document.addEventListener("pointerdown", handlePointerDown);
+		return () => {
+			document.removeEventListener("keydown", handleKeyDown);
+			document.removeEventListener("pointerdown", handlePointerDown);
+		};
 	}, [mobileOpen]);
 
 	return (
-		<header className="sticky top-0 z-30 bg-bg-app/95 backdrop-blur-sm border-b border-border">
+		<header ref={headerRef} className="sticky top-0 z-30 bg-bg-app/95 backdrop-blur-sm border-b border-border">
 			<div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
 				<a
 					href="#hero"
@@ -38,10 +51,9 @@ export function Header({ onDownloadClick }: HeaderProps) {
 				>
 					<Image
 						src="/images/nuskha-logo-color.svg"
-						alt="Nuskha logo"
+						alt=""
 						width={36}
 						height={36}
-						referrerPolicy="no-referrer"
 						className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
 					/>
 					<div className="flex flex-col min-w-0">
@@ -56,7 +68,7 @@ export function Header({ onDownloadClick }: HeaderProps) {
 
 				<nav
 					aria-label="Primary navigation"
-					className="hidden md:flex hover:cursor-pointer items-center gap-8"
+					className="hidden md:flex items-center gap-6 lg:gap-8"
 				>
 					{NAV_LINKS.map((link) => (
 						<a
@@ -72,15 +84,15 @@ export function Header({ onDownloadClick }: HeaderProps) {
 				<div className="flex items-center gap-2 sm:gap-3 shrink-0">
 					<button
 						type="button"
-						onClick={onDownloadClick}
-						className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-11 w-11 sm:w-auto sm:px-5 rounded-full bg-transparent sm:bg-primary text-primary sm:text-on-primary active:bg-surface-subtle sm:active:bg-primary-hover hover:bg-primary/10 sm:hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer"
+						onClick={onReleaseClick}
+						className="inline-flex items-center justify-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer"
 					>
-						<Download
-							className="w-5 h-5 sm:w-4.5 sm:h-4.5 shrink-0"
+						<CalendarClock
+							className="hidden sm:block w-4.5 h-4.5 shrink-0"
 							aria-hidden="true"
 						/>
-						<span className="hidden sm:inline font-label text-label-lg">
-							Download
+						<span className="font-label text-label-lg">
+							Release status
 						</span>
 					</button>
 
@@ -102,18 +114,6 @@ export function Header({ onDownloadClick }: HeaderProps) {
 
 			<AnimatePresence>
 				{mobileOpen && (
-					<>
-						{/* Invisible click-outside backdrop */}
-						<motion.div
-							aria-hidden="true"
-							initial={{ opacity: 0 }}
-							animate={{ opacity: 1 }}
-							exit={{ opacity: 0 }}
-							transition={{ duration: 0.18 }}
-							onClick={() => setMobileOpen(false)}
-							className="md:hidden fixed inset-0 z-40"
-						/>
-
 						<motion.nav
 							aria-label="Mobile navigation"
 							initial={{ opacity: 0, y: -8 }}
@@ -123,7 +123,7 @@ export function Header({ onDownloadClick }: HeaderProps) {
 								duration: 0.18,
 								ease: [0.2, 0, 0, 1],
 							}}
-							className="md:hidden fixed top-[calc(4rem+env(safe-area-inset-top))] left-0 right-0 z-50 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-surface border-b border-border shadow-lg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 flex flex-col gap-1"
+							className="md:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-surface border-b border-border shadow-lg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 flex flex-col gap-1"
 						>
 							{NAV_LINKS.map((link) => (
 								<a
@@ -136,7 +136,6 @@ export function Header({ onDownloadClick }: HeaderProps) {
 								</a>
 							))}
 						</motion.nav>
-					</>
 				)}
 			</AnimatePresence>
 		</header>

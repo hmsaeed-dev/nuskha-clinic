@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import {
 	ArrowDown,
+	CalendarClock,
 	Database,
-	Download,
 	Keyboard,
 	WifiOff,
 } from "lucide-react";
@@ -13,14 +13,14 @@ import { SHOWROOM_IMAGES } from "@/lib/showroom-data";
 import { ShowroomImage } from "./ShowroomImage";
 
 interface HeroSectionProps {
-	onDownloadClick: () => void;
+	onReleaseClick: () => void;
 	onPreviewImage: (src: string, alt: string, title: string) => void;
 }
 
 const DEFAULT_TILT = { rotateX: 4, rotateY: -6 };
 
 export function HeroSection({
-	onDownloadClick,
+	onReleaseClick,
 	onPreviewImage,
 }: HeroSectionProps) {
 	const sectionRef = useRef<HTMLElement | null>(null);
@@ -43,7 +43,7 @@ export function HeroSection({
 	};
 
 	const heroAlt =
-		"Nuskha OPD Workspace showing patient list, longitudinal visit history, and active remedy prescription panel";
+		"Nuskha OPD Workspace with a patient’s past visits on the left and today’s consultation on the right";
 
 	return (
 		<section
@@ -56,51 +56,50 @@ export function HeroSection({
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 					{/* Left Column: Dual-Color Editorial Hook */}
-					<motion.div
-						initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
+					<div
 						className="lg:col-span-5 flex flex-col gap-5 sm:gap-6"
 					>
 						<h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
 							Built for your clinic.{" "}
-							<span className="text-brand-accent">
+							<span className="block text-brand-accent">
 								Not generic hospitals.
 							</span>
 						</h1>
 
 						<p className="font-body text-body-lg text-text-secondary text-pretty max-w-prose">
-							Keyboard-driven OPD, instant patient recall, and
-							local records. Zero internet required.
+							OPD software for homoeopathic doctors. Find a
+							patient, see every past remedy and write today’s
+							prescription without leaving the keyboard or going
+							online.
 						</p>
 
 						<div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-							<button
-								type="button"
-								onClick={onDownloadClick}
-								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full bg-primary text-on-primary active:bg-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
-							>
-								<Download
-									className="w-4.5 h-4.5 shrink-0"
-									aria-hidden="true"
-								/>
-								<span className="font-label text-label-lg">
-									Download for Windows
-								</span>
-							</button>
-
 							<a
 								href="#product"
-								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full text-brand-accent active:bg-surface-tint-terracotta hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap"
+								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap"
 							>
 								<ArrowDown
 									className="w-4.5 h-4.5 shrink-0"
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-lg">
-									See in action
+									See how it works
 								</span>
 							</a>
+
+							<button
+								type="button"
+								onClick={onReleaseClick}
+								className="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-5 sm:px-6 rounded-full text-brand-accent hover:bg-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer"
+							>
+								<CalendarClock
+									className="w-4.5 h-4.5 shrink-0"
+									aria-hidden="true"
+								/>
+								<span className="font-label text-label-lg">
+									Coming soon to Windows
+								</span>
+							</button>
 						</div>
 
 						{/* Dual-color capability strip (open, borderless) */}
@@ -133,7 +132,7 @@ export function HeroSection({
 								</span>
 							</div>
 						</div>
-					</motion.div>
+					</div>
 
 					{/* Right Column (~58%): Interactive 3D Perspective Stage */}
 					<div className="lg:col-span-7 perspective-stage py-4">
@@ -153,9 +152,10 @@ export function HeroSection({
 								<ShowroomImage
 									src={SHOWROOM_IMAGES.opd}
 									alt={heroAlt}
-									width={1400}
-									height={875}
-									priority
+									width={1920}
+									height={1200}
+									preload
+									sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw"
 									fallbackLabel="Nuskha OPD Workspace"
 									onClick={() =>
 										onPreviewImage(

@@ -115,7 +115,58 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Keep anchored sections clear of the sticky header */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Fade in on scroll, in CSS only: without support, sections are just visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Native modal dialog */
+.site-dialog {
+  margin: auto;
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 25px 50px -12px rgb(5 32 28 / 0.35);
+}
+
+.site-dialog::backdrop {
+  background: rgb(5 32 28 / 0.7);
+}
+
+@media (max-width: 639px) {
+  .site-dialog {
+    width: calc(100% - 1.5rem);
+  }
 }
 
 /* 3D Perspective & Depth Stage */

@@ -1,13 +1,7 @@
-"use client";
-
 import { Github } from "lucide-react";
 import { AUTHOR, GITHUB_URL } from "@/lib/site";
 
-interface FooterProps {
-	onDownloadClick?: () => void;
-}
-
-export function Footer({ onDownloadClick }: FooterProps) {
+export function Footer() {
 	return (
 		<footer className="bg-primary text-text-on-dark pt-16 md:pt-20 pb-0 overflow-hidden">
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -16,12 +10,11 @@ export function Footer({ onDownloadClick }: FooterProps) {
 					{/* Left: Editorial Statement & Primary Conversion */}
 					<div className="lg:col-span-5 flex flex-col items-start">
 						<h2 className="font-headline text-headline-lg text-text-on-dark mb-3 text-balance">
-							Nuskha Clinic
+							Nuskha
 						</h2>
 						<p className="font-body text-body-md text-text-on-dark-muted max-w-sm mb-6 text-pretty">
-							Offline-first homoeopathic OPD, longitudinal patient
-							archive, and local SQL backups—zero cloud
-							dependency.
+							Homoeopathic OPD software that keeps patient records
+							on your own PC.
 						</p>
 					</div>
 
@@ -45,7 +38,7 @@ export function Footer({ onDownloadClick }: FooterProps) {
 									href="#product"
 									className="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
-									Patient Archive
+									Patient Search
 								</a>
 								<a
 									href="#product"
@@ -92,7 +85,7 @@ export function Footer({ onDownloadClick }: FooterProps) {
 									href="#download"
 									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
-									Windows Installer
+									Release Status
 								</a>
 							</nav>
 						</div>
@@ -130,16 +123,9 @@ export function Footer({ onDownloadClick }: FooterProps) {
 							href={AUTHOR.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-text-on-dark whitespace-nowrap underline underline-offset-4 hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+							className="text-text-on-dark whitespace-nowrap underline underline-offset-4 hover:text-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
 						>
 							{AUTHOR.name}
-						</a>{" "}
-						<a
-							href={AUTHOR.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-text-on-dark-muted whitespace-nowrap hover:text-text-on-dark"
-						>
 						</a>
 					</p>
 					<a

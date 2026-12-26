@@ -1,148 +1,174 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { CloudOff, DatabaseBackup, Lock, WifiOff } from "lucide-react";
-import { ARCH_STATES, SHOWROOM_IMAGES } from "@/lib/showroom-data";
-import { ShowroomImage } from "./ShowroomImage";
+import {
+	ArrowDown,
+	CloudOff,
+	Database,
+	DatabaseBackup,
+	HardDrive,
+	Lock,
+	MonitorSmartphone,
+	WifiOff,
+} from "lucide-react";
 
 const LAYERS = [
 	{
-		id: "offline",
-		title: "Works without Wi-Fi",
-		description: "Search, prescribe, and bill offline with zero lag.",
+		icon: WifiOff,
 		iconBg: "bg-surface-tint-teal text-on-surface-tint-teal",
-		icon: "wifi",
-	},
-	{
-		id: "sql",
-		title: "Local SQL storage",
+		title: "Works without Wi-Fi",
 		description:
-			"Patient histories stay on your PC, never third-party servers.",
-		iconBg: "bg-surface-tint-terracotta text-on-surface-tint-terracotta",
-		icon: "lock",
+			"Search, prescribe and record fees with no internet connection.",
 	},
 	{
-		id: "backup",
-		title: "One-click backups",
+		icon: Lock,
+		iconBg: "bg-surface-tint-terracotta text-on-surface-tint-terracotta",
+		title: "No cloud account",
+		description:
+			"Patient histories stay in a database on your PC, not on someone else’s server.",
+	},
+	{
+		icon: DatabaseBackup,
+		iconBg: "bg-surface-tint-mint text-on-surface-tint-mint",
+		title: "A backup every day",
 		description: (
 			<>
-				Press{" "}
-				<span className="text-mono-sm text-text-primary">
-					Ctrl+Shift+B
-				</span>{" "}
-				anytime for a local snapshot.
+				Nuskha backs up once a day by itself. Press{" "}
+				<kbd className="font-mono text-mono-sm text-text-primary">
+					Ctrl + Shift + B
+				</kbd>{" "}
+				for an extra one.
 			</>
 		),
-		iconBg: "bg-surface-tint-mint text-on-surface-tint-mint",
-		icon: "backup",
 	},
-] as const;
+];
+
+const PC_PARTS = [
+	{
+		icon: MonitorSmartphone,
+		title: "Nuskha",
+		detail: "The Windows app you work in",
+	},
+	{
+		icon: Database,
+		title: "SQL Server database",
+		detail: "Patients, visits, remedies and fees",
+	},
+	{
+		icon: DatabaseBackup,
+		title: "Backups folder",
+		detail: "The last 14 daily backups, plus any you make",
+	},
+];
 
 export function ArchitectureSection() {
-	const prefersReduced = useReducedMotion();
-	const stage = ARCH_STATES.offline;
-
 	return (
-		<motion.section
+		<section
 			id="architecture"
-			initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			viewport={{ once: true, amount: 0.15 }}
-			transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-			className="py-12 sm:py-16 md:py-24 bg-surface"
+			className="reveal py-12 sm:py-16 md:py-24 bg-surface"
 		>
 			<div className="max-w-7xl mx-auto px-4 md:px-8">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
-					{/* Left Column: Static Editorial Copy & Architecture Layers */}
-					<div className="lg:col-span-5 flex flex-col">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-center">
+					<div className="lg:col-span-6 flex flex-col">
 						<h2 className="font-headline text-headline-lg text-text-primary mb-3 text-balance">
 							Your records stay on your PC.
 						</h2>
 						<p className="font-body text-body-lg text-text-secondary mb-8 text-pretty">
-							Self-contained Windows app. Local SQL Server. Zero
-							cloud dependency.
+							The app, the database and the backups all live on
+							your clinic’s computer.
 						</p>
 
-						<ul
-							className="divide-y divide-border border-y border-border"
-							aria-label="Local-first architecture layers"
-						>
-							{LAYERS.map((layer) => (
-								<li
-									key={layer.id}
-									className="py-4 flex items-start gap-4"
-								>
-									<span
-										className={`w-10 h-10 rounded-lg ${layer.iconBg} flex items-center justify-center shrink-0`}
+						<ul className="divide-y divide-border border-y border-border">
+							{LAYERS.map(
+								({ icon: Icon, iconBg, title, description }) => (
+									<li
+										key={title}
+										className="py-4 flex items-start gap-4"
 									>
-										{layer.icon === "wifi" && (
-											<WifiOff
+										<span
+											className={`w-10 h-10 rounded-lg ${iconBg} flex items-center justify-center shrink-0`}
+										>
+											<Icon
 												className="w-4.5 h-4.5"
 												aria-hidden="true"
 											/>
-										)}
-										{layer.icon === "lock" && (
-											<Lock
-												className="w-4.5 h-4.5"
-												aria-hidden="true"
-											/>
-										)}
-										{layer.icon === "backup" && (
-											<DatabaseBackup
-												className="w-4.5 h-4.5"
-												aria-hidden="true"
-											/>
-										)}
-									</span>
-									<div className="flex-1 min-w-0">
-										<h3 className="font-title text-title-md text-text-primary mb-0.5">
-											{layer.title}
-										</h3>
-										<p className="font-body text-body-md text-text-secondary">
-											{layer.description}
-										</p>
-									</div>
-								</li>
-							))}
+										</span>
+										<div className="flex-1 min-w-0">
+											<h3 className="font-title text-title-md text-text-primary mb-0.5">
+												{title}
+											</h3>
+											<p className="font-body text-body-md text-text-secondary">
+												{description}
+											</p>
+										</div>
+									</li>
+								),
+							)}
 						</ul>
 					</div>
 
-					{/* Right Column: Static Visual Stage */}
-					<div className="lg:col-span-7 perspective-stage">
-						<div className="relative preserve-3d">
-							{/* Main Bespoke 3D Studio Render */}
-							<div className="rounded-2xl overflow-hidden shadow-xl border border-border bg-bg-app">
-								<ShowroomImage
-									src={SHOWROOM_IMAGES.localVault}
-									alt="Nuskha local Windows workstation connected to a solid-state backup drive"
-									width={1400}
-									height={900}
-									fallbackLabel="Local SQL Server Vault"
-									className="w-full h-auto block object-cover"
-								/>
-							</div>
+					{/* Where the data lives */}
+					<div className="lg:col-span-6 flex flex-col gap-4">
+						<div className="rounded-2xl bg-primary text-text-on-dark p-5 sm:p-7">
+							<p className="font-title text-title-md mb-5">
+								Your clinic PC
+							</p>
+							<ol className="flex flex-col">
+								{PC_PARTS.map(
+									({ icon: Icon, title, detail }, index) => (
+										<li key={title}>
+											{index > 0 && (
+												<ArrowDown
+													className="w-5 h-5 my-2 ml-7 text-text-on-dark-muted"
+													aria-hidden="true"
+												/>
+											)}
+											<div className="flex items-center gap-4 rounded-xl bg-ink-surface p-4">
+												<Icon
+													className="w-6 h-6 ml-1 shrink-0 text-surface-tint-mint"
+													aria-hidden="true"
+												/>
+												<div>
+													<p className="font-title text-title-md">
+														{title}
+													</p>
+													<p className="font-body text-body-md text-text-on-dark-muted">
+														{detail}
+													</p>
+												</div>
+											</div>
+										</li>
+									),
+								)}
+							</ol>
+						</div>
 
-							{/* Static Top-Left Offline Seal */}
-							<div className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-xl bg-ink-surface text-text-on-dark shadow-lg border border-primary/40 absolute -top-4 left-6 z-layer-front">
-								<span className="w-8 h-8 rounded-lg bg-brand-accent text-on-brand-accent flex items-center justify-center shrink-0">
-									<CloudOff
-										className="w-4.5 h-4.5"
-										aria-hidden="true"
-									/>
-								</span>
-								<div className="leading-tight">
-									<span className="font-mono text-mono-sm text-text-on-dark block">
-										{stage.endpoint}
-									</span>
-									<span className="font-label text-label-sm text-text-on-dark-muted">
-										{stage.cloudText}
-									</span>
-								</div>
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+							<div className="rounded-xl border border-border p-4 flex items-start gap-3">
+								<HardDrive
+									className="w-5 h-5 mt-0.5 text-primary shrink-0"
+									aria-hidden="true"
+								/>
+								<p className="font-body text-body-md text-text-secondary">
+									<strong className="text-text-primary">
+										USB drive, if you want.
+									</strong>{" "}
+									Choose a second folder for copies.
+								</p>
+							</div>
+							<div className="rounded-xl border border-dashed border-border p-4 flex items-start gap-3">
+								<CloudOff
+									className="w-5 h-5 mt-0.5 text-brand-accent shrink-0"
+									aria-hidden="true"
+								/>
+								<p className="font-body text-body-md text-text-secondary">
+									<strong className="text-text-primary">
+										Cloud: not used.
+									</strong>{" "}
+									Nuskha does not upload records.
+								</p>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</motion.section>
+		</section>
 	);
 }

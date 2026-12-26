@@ -75,7 +75,7 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            Keyboard-driven OPD, instant patient recall, local SQL records — zero internet.
+            Offline OPD software for homoeopathic doctors. Records stay on your own PC.
           </div>
         </div>
 
