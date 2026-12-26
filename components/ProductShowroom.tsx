@@ -125,7 +125,7 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 										chapterRefs.current[chapter.id] = el;
 									}}
 									data-scroll-step={chapter.id}
-									className={`border-l-2 pl-6 py-2 transition-colors duration-control-switch ${
+									className={`border-l-2 pl-4 sm:pl-6 py-2 transition-colors duration-control-switch ${
 										isActive
 											? "border-brand-accent opacity-100"
 											: "border-border opacity-85 hover:opacity-100"
@@ -173,7 +173,12 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 											alt={chapter.alt}
 											width={1920}
 											height={1200}
-											sizes="100vw"
+											phoneFocus={
+												chapter.id === "registration"
+													? "center"
+													: "start"
+											}
+											sizes="(min-width: 640px) 100vw, 190vw"
 											fallbackLabel={chapter.title}
 											onClick={() =>
 												onPreviewImage(
@@ -234,7 +239,7 @@ export function ProductShowroom({ onPreviewImage }: ProductShowroomProps) {
 										alt={currentChapter.alt}
 										width={1920}
 										height={1200}
-										sizes="(min-width: 1280px) 720px, 58vw"
+										sizes="(min-width: 2400px) 1000px, (min-width: 1280px) 800px, 58vw"
 										fallbackLabel={currentChapter.title}
 										onClick={() =>
 											onPreviewImage(

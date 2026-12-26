@@ -84,7 +84,7 @@ export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 								Hands on keys. Eyes on the patient.
 							</h2>
 							<p className="font-body text-body-lg text-text-on-dark-muted text-pretty max-w-prose">
-								Try it: press one of these keys, or click it, and
+								Try it: press one of these keys, or tap it, and
 								watch the visit change.
 							</p>
 						</div>
@@ -152,13 +152,13 @@ export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 
 					{/* Right: 3D Floating OPD Command Console */}
 					<div className="lg:col-span-6 perspective-stage">
-						<div className="rounded-xl bg-surface text-text-primary p-6 md:p-7 shadow-2xl flex flex-col gap-5 card-3d-lift relative overflow-hidden">
-							<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 pb-4 border-b border-border">
+						<div className="rounded-xl bg-surface text-text-primary p-4 sm:p-6 md:p-7 shadow-2xl flex flex-col gap-5 card-3d-lift relative overflow-hidden">
+							<div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 pb-4 border-b border-border">
 								<div className="min-w-0">
 									<span className="font-mono text-mono-sm text-primary uppercase block">
 										OPD · Active Visit
 									</span>
-									<h3 className="font-headline text-headline-md text-text-primary truncate">
+									<h3 className="font-headline text-title-md sm:text-headline-md text-text-primary">
 										{activeState.patient}
 									</h3>
 								</div>
@@ -178,23 +178,23 @@ export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 							</div>
 
 							{/* Workflow Stepper Strip */}
-							<div className="grid grid-cols-1 sm:flex sm:items-center sm:justify-between gap-2 text-text-secondary pb-3 border-b border-border">
+							<div className="flex items-center justify-between gap-2 text-text-secondary pb-3 border-b border-border">
 								<span className="font-label text-label-sm text-primary whitespace-nowrap">
 									1. Recall
 								</span>
 								<ChevronRight
-									className="w-4 h-4 text-border shrink-0 place-self-center rotate-90 sm:rotate-0 sm:place-self-auto"
+									className="w-4 h-4 text-text-muted shrink-0"
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-sm text-primary whitespace-nowrap">
 									2. Prescribe
 								</span>
 								<ChevronRight
-									className="w-4 h-4 text-border shrink-0 place-self-center rotate-90 sm:rotate-0 sm:place-self-auto"
+									className="w-4 h-4 text-text-muted shrink-0"
 									aria-hidden="true"
 								/>
 								<span className="font-label text-label-sm text-brand-accent whitespace-nowrap">
-									3. Save (Ctrl+Enter)
+									3. Save
 								</span>
 							</div>
 
@@ -219,7 +219,7 @@ export function KeyboardDeck({ modalOpen }: KeyboardDeckProps) {
 														: { opacity: 0, y: -6 }
 												}
 												transition={{ duration: 0.2 }}
-												className="flex items-center justify-between gap-3 py-3"
+												className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 py-3"
 											>
 												<div className="flex items-center gap-3">
 													<span className="font-label text-label-lg text-text-primary">

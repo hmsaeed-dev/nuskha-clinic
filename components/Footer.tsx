@@ -20,93 +20,93 @@ export function Footer() {
 
 					{/* Right: 3-Column Navigation Index */}
 					<div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10 lg:pl-12 lg:pt-2">
-						<div className="flex flex-col gap-3">
+						<div className="flex flex-col gap-1.5">
 							<span className="text-mono-sm text-surface-tint-terracotta uppercase tracking-wide">
 								Workspace
 							</span>
 							<nav
 								aria-label="Workspace links"
-								className="flex flex-col gap-2.5"
+								className="flex flex-col items-start"
 							>
 								<a
 									href="#product"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									OPD Workspace
 								</a>
 								<a
 									href="#product"
-									className="font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Patient Search
 								</a>
 								<a
 									href="#product"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Practice Analytics
 								</a>
 								<a
 									href="#features"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Keyboard Shortcuts
 								</a>
 							</nav>
 						</div>
 
-						<div className="flex flex-col gap-3">
+						<div className="flex flex-col gap-1.5">
 							<span className="text-mono-sm text-surface-tint-terracotta uppercase tracking-wide">
 								Platform
 							</span>
 							<nav
 								aria-label="Platform links"
-								className="flex flex-col gap-2.5"
+								className="flex flex-col items-start"
 							>
 								<a
 									href="#architecture"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Local Database
 								</a>
 								<a
 									href="#architecture"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Offline Backups
 								</a>
 								<a
 									href="#roadmap"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Product Roadmap
 								</a>
 								<a
 									href="#download"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Release Status
 								</a>
 							</nav>
 						</div>
 
-						<div className="flex flex-col gap-3 col-span-2 sm:col-span-1">
+						<div className="flex flex-col gap-1.5 col-span-2 sm:col-span-1">
 							<span className="text-mono-sm text-surface-tint-terracotta uppercase tracking-wide">
 								Clinic
 							</span>
 							<nav
 								aria-label="Clinic links"
-								className="flex flex-col gap-2.5"
+								className="flex flex-col items-start"
 							>
 								<a
 									href="#download"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Setup &amp; FAQ
 								</a>
 								<a
 									href="#features"
-									className="font-label whitespace-nowrap text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
+									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
 									Shortcut Reference
 								</a>
@@ -123,7 +123,7 @@ export function Footer() {
 							href={AUTHOR.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-text-on-dark whitespace-nowrap underline underline-offset-4 hover:text-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+							className="inline-flex items-center min-h-11 text-text-on-dark whitespace-nowrap underline underline-offset-4 hover:text-surface-tint-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
 						>
 							{AUTHOR.name}
 						</a>
@@ -132,7 +132,7 @@ export function Footer() {
 						href={GITHUB_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex whitespace-nowrap items-center gap-1.5 font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark"
+						className="inline-flex min-h-11 whitespace-nowrap items-center gap-1.5 font-label text-label-sm text-text-on-dark-muted hover:text-text-on-dark"
 					>
 						<Github className="w-4 h-4" aria-hidden="true" />
 						View on GitHub

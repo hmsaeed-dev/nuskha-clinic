@@ -31,7 +31,7 @@ const LAYERS = [
 		description: (
 			<>
 				Nuskha backs up once a day by itself. Press{" "}
-				<kbd className="font-mono text-mono-sm text-text-primary">
+				<kbd className="whitespace-nowrap font-mono text-mono-sm text-text-primary">
 					Ctrl + Shift + B
 				</kbd>{" "}
 				for an extra one.

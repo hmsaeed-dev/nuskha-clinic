@@ -137,7 +137,7 @@ export function HeroSection({
 					{/* Right Column (~58%): Interactive 3D Perspective Stage */}
 					<div className="lg:col-span-7 perspective-stage py-4">
 						<div
-							className="relative preserve-3d hero-tilt-card group"
+							className="relative preserve-3d hero-tilt-card group max-lg:transform-none!"
 							style={
 								prefersReduced
 									? undefined
@@ -155,7 +155,8 @@ export function HeroSection({
 									width={1920}
 									height={1200}
 									preload
-									sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw"
+									phoneFocus="start"
+									sizes="(min-width: 2400px) 1000px, (min-width: 1280px) 800px, (min-width: 1024px) 58vw, (min-width: 640px) 100vw, 210vw"
 									fallbackLabel="Nuskha OPD Workspace"
 									onClick={() =>
 										onPreviewImage(

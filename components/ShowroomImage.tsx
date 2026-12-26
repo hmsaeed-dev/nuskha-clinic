@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MonitorSmartphone } from "lucide-react";
+import { Maximize2, MonitorSmartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ShowroomImageProps {
@@ -15,6 +15,8 @@ interface ShowroomImageProps {
 	sizes?: string;
 	onClick?: () => void;
 	fallbackLabel?: string;
+	/** On phones, enlarge this part of the screenshot so it can be read. */
+	phoneFocus?: "start" | "center";
 }
 
 export function ShowroomImage({
@@ -27,6 +29,7 @@ export function ShowroomImage({
 	sizes,
 	onClick,
 	fallbackLabel,
+	phoneFocus,
 }: ShowroomImageProps) {
 	const [hasError, setHasError] = useState(false);
 
@@ -76,7 +79,12 @@ export function ShowroomImage({
 			fetchPriority={preload ? "high" : undefined}
 			sizes={sizes}
 			onError={() => setHasError(true)}
-			className={cn(className, onClick && "cursor-zoom-in")}
+			className={cn(
+				className,
+				onClick && "cursor-zoom-in",
+				phoneFocus === "start" && "max-sm:w-[210%] max-sm:max-w-none max-sm:shrink-0",
+				phoneFocus === "center" && "max-sm:w-[145%] max-sm:max-w-none max-sm:shrink-0",
+			)}
 		/>
 	);
 
@@ -86,9 +94,23 @@ export function ShowroomImage({
 				type="button"
 				onClick={onClick}
 				aria-label={`Enlarge screenshot: ${alt}`}
-				className="w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+				className={cn(
+					"relative w-full min-h-11 text-left cursor-zoom-in active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus",
+					phoneFocus && "max-sm:flex max-sm:aspect-4/3 max-sm:overflow-hidden",
+					phoneFocus === "start" && "max-sm:items-start",
+					phoneFocus === "center" && "max-sm:items-center max-sm:justify-center",
+				)}
 			>
 				{image}
+				{phoneFocus && (
+					<span
+						aria-hidden="true"
+						className="sm:hidden absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-ink-surface/90 text-text-on-dark px-3 py-1.5 font-label text-label-sm"
+					>
+						<Maximize2 className="w-3.5 h-3.5" />
+						Full screen
+					</span>
+				)}
 			</button>
 		);
 	}

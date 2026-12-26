@@ -56,54 +56,54 @@
   --font-caption: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
   --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
 
-  --text-display-lg: 48px;
-  --text-display-lg--line-height: 56px;
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.5rem;
   --text-display-lg--letter-spacing: -0.75px;
   --text-display-lg--font-weight: 700;
 
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
   --text-display-lg-mobile--letter-spacing: -0.5px;
   --text-display-lg-mobile--font-weight: 700;
 
-  --text-headline-lg: 32px;
-  --text-headline-lg--line-height: 40px;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
   --text-headline-lg--letter-spacing: -0.4px;
   --text-headline-lg--font-weight: 700;
 
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
   --text-headline-md--letter-spacing: -0.25px;
   --text-headline-md--font-weight: 700;
 
-  --text-title-md: 18px;
-  --text-title-md--line-height: 26px;
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.625rem;
   --text-title-md--letter-spacing: -0.1px;
   --text-title-md--font-weight: 600;
 
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 26px;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
   --text-body-lg--font-weight: 400;
 
-  --text-body-md: 14px;
-  --text-body-md--line-height: 22px;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
   --text-body-md--font-weight: 400;
 
-  --text-label-lg: 14px;
-  --text-label-lg--line-height: 20px;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
   --text-label-lg--font-weight: 600;
 
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
   --text-label-sm--font-weight: 500;
 
-  --text-caption: 12px;
-  --text-caption--line-height: 14px;
-  --text-caption--letter-spacing: 0.6px;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 0.875rem;
+  --text-caption--letter-spacing: 0.0375rem;
   --text-caption--font-weight: 600;
 
-  --text-mono-sm: 13px;
-  --text-mono-sm--line-height: 18px;
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.125rem;
   --text-mono-sm--font-weight: 600;
 
   --transition-duration-state-change: 150ms;
@@ -116,6 +116,19 @@
 
 html {
   scrollbar-gutter: stable;
+}
+
+/* Type, spacing and page width are all in rem, so large monitors scale together. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 137.5%;
+  }
 }
 
 html:has(dialog[open]) {
@@ -261,8 +274,11 @@ section[id] {
   transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.card-3d-lift:hover {
-  transform: perspective(1000px) translateY(-6px) rotateX(2deg);
+/* Not on touch screens, where a tap would leave the card stuck raised. */
+@media (hover: hover) {
+  .card-3d-lift:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(2deg);
+  }
 }
 
 /* 3D Showroom Panel Enter */

@@ -54,6 +54,7 @@ export function Header({ onReleaseClick }: HeaderProps) {
 						alt=""
 						width={36}
 						height={36}
+						loading="eager"
 						className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
 					/>
 					<div className="flex flex-col min-w-0">
