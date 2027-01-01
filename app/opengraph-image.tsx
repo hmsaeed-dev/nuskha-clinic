@@ -5,7 +5,7 @@ import { AUTHOR, SITE_URL } from '@/lib/site';
  * Branded Open Graph card generated for the whole site.
  * Next.js emits <meta property="og:image" ... /> automatically from this file.
  */
-export const alt = 'Nuskha — Offline Homeopathic Clinic Software for Windows';
+export const alt = 'Nuskha — Offline OPD and Homoeopathic Reference Library';
 export const size = {
   width: 1200,
   height: 630,
@@ -64,7 +64,7 @@ export default function Image() {
               maxWidth: 960,
             }}
           >
-            Built for your clinic. Not generic hospitals.
+            Your OPD and your reference books.
           </div>
           <div
             style={{
@@ -75,7 +75,7 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            Offline OPD software for homoeopathic doctors. Records stay on your own PC.
+            Patient records, prescriptions and a searchable library. Offline on Windows.
           </div>
         </div>
 

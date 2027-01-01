@@ -19,12 +19,11 @@ export function ProblemMatrix() {
 				{/* Centered Heading */}
 				<header className="max-w-3xl mx-auto text-center mb-8 md:mb-16">
 					<h2 className="font-headline text-headline-lg text-text-primary mb-4 text-balance">
-						Paper slows you down. Cloud locks you out.
+						What did you prescribe last time?
 					</h2>
 
 					<p className="font-body text-body-lg text-text-secondary text-pretty max-w-2xl mx-auto">
-						Homoeopathic clinics need register-level speed without
-						internet dependency.
+						Find the last visit, check the prescription and see any outstanding fee before you start the next note.
 					</p>
 				</header>
 
@@ -98,7 +97,7 @@ export function ProblemMatrix() {
 						</div>
 
 						<p className="font-body text-body-md text-text-secondary mb-6">
-							Built for hospitals. Dependent on Wi-Fi.
+							Access depends on the service and connection.
 						</p>
 
 						<ul className="divide-y divide-border text-left">

@@ -6,9 +6,9 @@
 export const SITE_NAME = 'Nuskha';
 export const SITE_URL = 'https://nuskha.hmsaeed.com';
 
-export const SITE_TITLE = 'Nuskha — Offline Homeopathic Clinic Software';
+export const SITE_TITLE = 'Nuskha — Offline OPD & Homoeopathic Reference Library';
 export const SITE_DESCRIPTION =
-  'OPD software for homoeopathic doctors. Find patients, see past remedies and write prescriptions offline, with records kept on your own Windows PC.';
+  'Keep patient records, write prescriptions and search homoeopathic reference books offline on Windows. Look up symptoms in English, Urdu or Roman Urdu.';
 
 export const GITHUB_URL = 'https://github.com/hmsaeed-dev/nuskha-clinic';
 export const GITHUB_PROFILE_URL = 'https://github.com/hmsaeed-dev';

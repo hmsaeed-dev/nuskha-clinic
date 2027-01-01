@@ -11,14 +11,13 @@ interface HeaderProps {
 
 const NAV_LINKS = [
 	{ href: "#product", label: "Features" },
+	{ href: "#medicines", label: "Medicines" },
 	{ href: "#architecture", label: "Offline" },
 	{ href: "#features", label: "Shortcuts" },
 	{ href: "#roadmap", label: "Roadmap" },
 	{ href: "#download", label: "FAQ" },
 ];
 
-/** Phones have no keyboard shortcuts, so that section is hidden there. */
-const MOBILE_NAV_LINKS = NAV_LINKS.filter(({ href }) => href !== "#features");
 
 export function Header({ onReleaseClick }: HeaderProps) {
 	const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,7 +71,7 @@ export function Header({ onReleaseClick }: HeaderProps) {
 
 				<nav
 					aria-label="Primary navigation"
-					className="hidden md:flex items-center gap-6 lg:gap-8"
+					className="hidden lg:flex items-center gap-6 lg:gap-8"
 				>
 					{NAV_LINKS.map((link) => (
 						<a
@@ -105,7 +104,7 @@ export function Header({ onReleaseClick }: HeaderProps) {
 						aria-label={mobileOpen ? "Close menu" : "Open menu"}
 						aria-expanded={mobileOpen}
 						onClick={() => setMobileOpen((prev) => !prev)}
-						className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-text-primary active:bg-surface-tint-teal hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors cursor-pointer"
+						className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-text-primary active:bg-surface-tint-teal hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus transition-colors cursor-pointer"
 					>
 						{mobileOpen ? (
 							<X className="w-5 h-5" />
@@ -127,14 +126,14 @@ export function Header({ onReleaseClick }: HeaderProps) {
 								duration: 0.18,
 								ease: [0.2, 0, 0, 1],
 							}}
-							className="md:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-surface border-b border-border shadow-lg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 flex flex-col gap-1"
+							className="lg:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-surface border-b border-border shadow-lg px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 flex flex-col gap-1"
 						>
-							{MOBILE_NAV_LINKS.map((link) => (
+							{NAV_LINKS.map((link) => (
 								<a
 									key={link.href}
 									href={link.href}
 									onClick={() => setMobileOpen(false)}
-									className="min-h-11 px-3 flex items-center rounded-lg font-label text-label-lg text-text-secondary active:bg-surface-tint-teal hover:text-brand-accent hover:bg-bg-app transition-colors"
+									className={`min-h-11 px-3 ${link.href === "#features" ? "hidden md:flex" : "flex"} items-center rounded-lg font-label text-label-lg text-text-secondary active:bg-surface-tint-teal hover:text-brand-accent hover:bg-bg-app transition-colors`}
 								>
 									{link.label}
 								</a>

@@ -271,6 +271,14 @@ export const FAQ_ITEMS = [
 		answer: "No. The app and its database both run on your Windows PC.",
 	},
 	{
+		question: "Can I search symptoms in Urdu?",
+		answer: "Yes. The Medicines tab recognises selected phrases in Urdu and Roman Urdu and searches the English book entries. The reference books need to be loaded on the PC first.",
+	},
+	{
+		question: "Does a lookup change the prescription?",
+		answer: "No. The library has no access to the open patient. You decide what to enter in OPD.",
+	},
+	{
 		question: "Where is patient data stored?",
 		answer: "In a Microsoft SQL Server database on your own computer. Nuskha does not send patient records anywhere.",
 	},

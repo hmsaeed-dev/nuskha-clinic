@@ -5,6 +5,7 @@ import { Header } from './Header';
 import { HeroSection } from './HeroSection';
 import { ProblemMatrix } from './ProblemMatrix';
 import { ProductShowroom } from './ProductShowroom';
+import { MedicinesSection } from './MedicinesSection';
 import { KeyboardDeck } from './KeyboardDeck';
 import { ArchitectureSection } from './ArchitectureSection';
 import { RoadmapSection } from './RoadmapSection';
@@ -40,6 +41,7 @@ export function NuskhaShowroomClient() {
         />
         <ProblemMatrix />
         <ProductShowroom onPreviewImage={handlePreviewImage} />
+        <MedicinesSection />
         <KeyboardDeck modalOpen={releaseOpen || previewImage !== null} />
         <ArchitectureSection />
         <RoadmapSection />

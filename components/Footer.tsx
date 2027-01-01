@@ -13,8 +13,7 @@ export function Footer() {
 							Nuskha
 						</h2>
 						<p className="font-body text-body-md text-text-on-dark-muted max-w-sm mb-6 text-pretty">
-							Homoeopathic OPD software that keeps patient records
-							on your own PC.
+							Patient records, prescriptions and homoeopathic reference books on your own Windows PC.
 						</p>
 					</div>
 
@@ -35,10 +34,10 @@ export function Footer() {
 									OPD Workspace
 								</a>
 								<a
-									href="#product"
+									href="#medicines"
 									className="inline-flex items-center min-h-11 lg:min-h-8 font-label text-label-lg lg:text-label-sm text-text-on-dark-muted hover:text-text-on-dark transition-colors duration-state-change ease-state-change"
 								>
-									Patient Search
+									Medicines Library
 								</a>
 								<a
 									href="#product"

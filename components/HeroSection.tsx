@@ -60,17 +60,14 @@ export function HeroSection({
 						className="lg:col-span-5 flex flex-col gap-5 sm:gap-6"
 					>
 						<h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
-							Built for your clinic.{" "}
+							Your OPD and your{" "}
 							<span className="block text-brand-accent">
-								Not generic hospitals.
+								reference books.
 							</span>
 						</h1>
 
 						<p className="font-body text-body-lg text-text-secondary text-pretty max-w-prose">
-							OPD software for homoeopathic doctors. Find a
-							patient, see every past remedy and write today’s
-							prescription without leaving the keyboard or going
-							online.
+							Review past visits, look up a symptom and write today’s prescription. Nuskha keeps your homoeopathic practice on one Windows PC, offline.
 						</p>
 
 						<div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">

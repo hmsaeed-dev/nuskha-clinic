@@ -1,6 +1,6 @@
 # Nuskha
 
-Offline-first, keyboard-driven homoeopathic OPD workspace for Windows. Instant patient recall, longitudinal records, local SQL storage, and zero internet dependency.
+Nuskha combines a keyboard-first OPD and a searchable homoeopathic reference library on one Windows PC. The site demonstrates an offline follow-up visit and shows how selected English, Urdu and Roman Urdu phrases lead to English reference entries. The desktop build is in testing.
 
 - **Live site:** https://nuskha.hmsaeed.com
 - **Source code:** https://github.com/hmsaeed-dev/nuskha-clinic

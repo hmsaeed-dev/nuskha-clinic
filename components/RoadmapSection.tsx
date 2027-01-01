@@ -14,6 +14,7 @@ const STAGES = [
       'Fees, dues & analytics',
       'Prescription & history printing',
       'Automatic daily backups',
+      'Medicines library with multilingual symptom search',
     ],
   },
   {
@@ -22,7 +23,6 @@ const STAGES = [
     statusClass: 'text-brand-accent',
     items: [
       'Dispensary & tincture inventory',
-      'Repertory & Materia Medica lookup',
       'Smart case summaries',
     ],
   },
@@ -52,7 +52,7 @@ export function RoadmapSection() {
             What works now, and what comes next.
           </h2>
           <p className="font-body text-body-lg text-text-secondary text-pretty">
-            The daily OPD work is built. Dispensary, lookup and sync follow in stages.
+            The test build includes OPD and the Medicines library. Inventory and multi-branch sync are planned.
           </p>
         </div>
 
