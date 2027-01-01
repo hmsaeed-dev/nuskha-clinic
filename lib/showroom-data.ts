@@ -271,8 +271,8 @@ export const FAQ_ITEMS = [
 		answer: "No. The app and its database both run on your Windows PC.",
 	},
 	{
-		question: "Can I search symptoms in Urdu?",
-		answer: "Yes. The Medicines tab recognises selected phrases in Urdu and Roman Urdu and searches the English book entries. The reference books need to be loaded on the PC first.",
+		question: "How do I look up a symptom?",
+		answer: "Once the books are installed, open Medicines and select Symptoms. Search for headache, narrow the results by chapter and open a heading to check its source page.",
 	},
 	{
 		question: "Does a lookup change the prescription?",

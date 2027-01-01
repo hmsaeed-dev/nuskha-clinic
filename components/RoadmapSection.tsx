@@ -14,7 +14,7 @@ const STAGES = [
       'Fees, dues & analytics',
       'Prescription & history printing',
       'Automatic daily backups',
-      'Medicines library with multilingual symptom search',
+      'Medicines library with symptom search',
     ],
   },
   {

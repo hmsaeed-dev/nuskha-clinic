@@ -61,7 +61,6 @@ export const metadata: Metadata = {
     'homoeopathy OPD software',
     'offline clinic software',
     'homoeopathic repertory',
-    'Urdu symptom search',
     'Windows clinic software',
     'homeopathic practice management',
     'patient records software',

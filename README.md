@@ -1,6 +1,6 @@
 # Nuskha
 
-Nuskha combines a keyboard-first OPD and a searchable homoeopathic reference library on one Windows PC. The site demonstrates an offline follow-up visit and shows how selected English, Urdu and Roman Urdu phrases lead to English reference entries. The desktop build is in testing.
+Nuskha combines a keyboard-first OPD and a searchable homoeopathic reference library on one Windows PC. The site demonstrates an offline follow-up visit and shows how to find a symptom heading and its source page. The desktop build is in testing.
 
 - **Live site:** https://nuskha.hmsaeed.com
 - **Source code:** https://github.com/hmsaeed-dev/nuskha-clinic
